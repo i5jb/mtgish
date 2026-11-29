@@ -25,8 +25,6 @@ for scryfall_card in scryfall_cards:
     scryfall_card["name"] = "Joven and Chandler, Backup Buddies"
   if scryfall_card["name"] == "No Way Out" and scryfall_card["set"] == "ounk":
     scryfall_card["name"] = "No Way Out But Through"
-  if scryfall_card["name"] == "Artist Alley" and scryfall_card["set"] == "ounk":
-    scryfall_card["name"] = "Artist Alley at the Convention"
 
 # Fix annoying em-dash
 for scryfall_card in scryfall_cards:

@@ -8504,6 +8504,17 @@
     ]
   },
   {
+    "name": "Alesha's Arena",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Alesha's Arena",
+        "type": "Plane — Tarkir",
+        "text": "When you planeswalk here and at the beginning of your upkeep, You may mill three cards.\nWhenever you attack, return target creature card with power 2 or less from your graveyard to the battlefield tapped and attacking.\nWhenever chaos ensues, put three +1/+1 counters on target creature you control. It gains first strike until end of turn."
+      }
+    ]
+  },
+  {
     "name": "Alesha's Legacy",
     "layout": "single",
     "cards": [
@@ -20546,17 +20557,6 @@
     ]
   },
   {
-    "name": "Artist Alley at the Convention",
-    "layout": "single",
-    "cards": [
-      {
-        "name": "Artist Alley at the Convention",
-        "type": "Plane — MagicCon",
-        "text": "Whenever you planeswalk here and at the beginning of your upkeep, exile the top card of your library. You may play that card this turn.\nWhenever Chaos ensues, exile the top six cards of your library. An opponent or player outside the game chooses a nonland card with their favorite art. Then you may cast that spell without paying its mana cost."
-      }
-    ]
-  },
-  {
     "name": "Artist's Talent",
     "layout": "single",
     "cards": [
@@ -21320,7 +21320,7 @@
         "name": "Ashiok, Genderfear",
         "manaCost": "{2}{U}{B}",
         "type": "Legendary Planeswalker — Ashiok",
-        "text": "During your turn, you may cast cards your opponents own in exile with deceit counters on them by spending loyalty from planeswalkers you control as though it were mana of any color.\n[+1]: Exile the top two cards of each opponents' library. Put a deceit counter on each card exiled this way.\n[−3]: Exile target creature and put a deceit counter on it. Ashiok can be your commander.",
+        "text": "During your turn, you may cast cards your opponents own in exile with deceit counters on them by spending loyalty from planeswalkers you control as though it were mana of any color.\n[+1]: Exile the top two cards of each opponents' library. Put a deceit counter on each card exiled this way.\n[−3]: Exile target creature and put a deceit counter on it.\nAshiok can be your commander.",
         "loyalty": "4"
       }
     ]
@@ -27239,7 +27239,7 @@
         "name": "B'Elanna Torres, Scrapper",
         "manaCost": "{1}{U}{R}",
         "type": "Legendary Creature — Klingon Human Artificer",
-        "text": "Vigilance, trample\n{2}, {T}: Surveil 2, then you may reveal the top card of your library. Draw a card if it's an artifact card. If you don't draw a card this way, put two +1/+1 counters on B'Elanna Torres.",
+        "text": "Vigilance, trample\n{2}, {T}: Surveil 2, then you may reveal the top card of your library. If an artifact card is revealed this way, draw a card. If you don't draw a card this way, put two +1/+1 counters on B'Elanna Torres.",
         "power": "2",
         "toughness": "2"
       }
@@ -27817,6 +27817,17 @@
         "manaCost": "{1}{G}",
         "type": "Artifact",
         "text": "{4}{G}, {T}: Roll a d8. Reveal cards from the top of your library until you reveal a creature card with mana value equal to the result. Put that card onto the battlefield and the rest on the bottom of your library in a random order."
+      }
+    ]
+  },
+  {
+    "name": "Bagel Valley",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Bagel Valley",
+        "type": "Plane — Lorwyn",
+        "text": "When you planeswalk here and at the beginning of your upkeep, put an everything counter on target creature or land you control. (It has all creature types or all land types.)\nWhenever you attack, discover X, where X is number of everything counters among permanents.\nWhenever chaos ensues, for each permanent you control with an everything counter on it, create a token that's a copy of it."
       }
     ]
   },
@@ -56733,6 +56744,17 @@
     ]
   },
   {
+    "name": "Captain (Rank)",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Captain (Rank)",
+        "type": "Rank",
+        "text": "The Big Chair — You choose the starting player. You start the game with a Treasure token.\nCommand Codes — {4}: Gain control of target creature until end of turn. Untap that creature. Until end of turn, it gains haste and can't attack its owner. Activate only once."
+      }
+    ]
+  },
+  {
     "name": "Captain America's Motorcycle",
     "layout": "single",
     "cards": [
@@ -59126,6 +59148,17 @@
         "text": "{2}{B}, {T}: Target player discards a card. Activate only as a sorcery.",
         "power": "2",
         "toughness": "2"
+      }
+    ]
+  },
+  {
+    "name": "Cat Café",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Cat Café",
+        "type": "Plane — Amsterdam",
+        "text": "When you planeswalk here and at the beginning of your upkeep, create a Food token.\nWhenever you gain life, put that many +1/+1 counters on target creature you control. It gains trample until end of turn.\nWhenever chaos ensues, create an X/X red Cat creature token with haste, where X is the greatest number of counters on a permanent you control."
       }
     ]
   },
@@ -65373,6 +65406,17 @@
     ]
   },
   {
+    "name": "Chief Engineer (Rank)",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Chief Engineer (Rank)",
+        "type": "Rank",
+        "text": "Watchful Eye — At the beginning of combat on your turn, target creature you control gains vigilance until end of turn.\nMiracle Worker — {5}: Reveal cards from the top of your library until you reveal a nonland card. You may cast that card without paying its mana cost. Activate only once."
+      }
+    ]
+  },
+  {
     "name": "Chief Kyle, Transporter Tech",
     "layout": "single",
     "cards": [
@@ -65397,6 +65441,17 @@
         "text": "When Chief Magistrate of Mercadia enters, you become the monarch.\nAt the beginning of your upkeep, create a 2/1 red Goblin creature token with haste. Then if you're the monarch, for each creature token you control, create a token that's a copy of it.",
         "power": "3",
         "toughness": "3"
+      }
+    ]
+  },
+  {
+    "name": "Chief Medical Officer (Rank)",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Chief Medical Officer (Rank)",
+        "type": "Rank",
+        "text": "Bio-Filtration System — You start at 50 life.\nResuscitation Pack — {5}: Return target creature card from your graveyard to the battlefield. Activate only as a sorcery and only once."
       }
     ]
   },
@@ -68708,6 +68763,17 @@
         "manaCost": "{G}{G}{W}{W}{W}{U}{U}",
         "type": "Sorcery",
         "text": "Choose five permanents you control. For each of those permanents, you may search your library for a card with the same name as that permanent. Put those cards onto the battlefield tapped, then shuffle."
+      }
+    ]
+  },
+  {
+    "name": "Clash Me Outside",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Clash Me Outside",
+        "type": "Plane — Clashablanca",
+        "text": "When you planeswalk here and at the beginning of your upkeep, clash with each opponent. The winner creates an Omenpath enchantment token with \"Sacrifice this enchantment: Choose one - Planeswalk; or chaos ensues. Activate only as a sorcery.\" (Each clashing player reveals the top card of their library, then puts that card on their choice of the top or bottom. A player wins if their card had a greater mana value.)\nWhenever chaos ensues, clash with each opponent. The winner may cast the card they revealed without paying its mana cost."
       }
     ]
   },
@@ -72053,6 +72119,17 @@
         "manaCost": "{4}",
         "type": "Artifact",
         "text": "Each creature you control enters with an additional +1/+1 counter on it for each mana from an artifact source spent to cast it.\n{T}: Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+      }
+    ]
+  },
+  {
+    "name": "Cola Bottling Plant",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Cola Bottling Plant",
+        "type": "Plane — Atlanta",
+        "text": "When you planeswalk here and whenever a land you control enters, bottle the top card of your library. (Exile it. You may play it this turn.)\nWhenever chaos ensues and when you planeswalk away from here, each player puts each bottled card they own into their graveyard and creates that many 1/1 green Plant creature tokens."
       }
     ]
   },
@@ -80865,6 +80942,17 @@
         "text": "Whenever you sacrifice an artifact, put a +1/+1 counter on this creature and add {R}.",
         "power": "1",
         "toughness": "3"
+      }
+    ]
+  },
+  {
+    "name": "Crime Scene",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Crime Scene",
+        "type": "Plane — Ravnica",
+        "text": "While voting, you may vote an additional time.\nWhen you planeswalk here and whenever chaos ensues, each player secretly votes for a creature and then the results are revealed. Destroy each creature that received the most votes or tied for most votes. Put two +1/+1 counters on each other creature that received at least one vote."
       }
     ]
   },
@@ -94845,6 +94933,17 @@
         "text": "This spell costs {U} less to cast for each instant and sorcery spell you've cast this turn.\nWhenever this creature attacks, exile up to one target instant or sorcery card from your graveyard. Copy it. You may cast the copy.\nYou may cast this card from your graveyard by exiling four instant and/or sorcery cards from your graveyard in addition to paying its other costs.",
         "power": "4",
         "toughness": "3"
+      }
+    ]
+  },
+  {
+    "name": "Demo Tables",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Demo Tables",
+        "type": "Plane — MagicCon",
+        "text": "Play the Game, See the World — When you planeswalk here, each player may search their library for a basic land card, put it into their hand, then shuffle.\nHere I Rule — Whenever you play a basic land card or a card with a Foundations or core set expansion symbol (Alpha counts!), draw a card.\nIgnite Your Spark — Whenever chaos ensues, you gain life equal to the number of years you've played Magic. Then planeswalk."
       }
     ]
   },
@@ -117424,6 +117523,17 @@
     ]
   },
   {
+    "name": "Elvish Impersonation Contest (Phenomenon)",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Elvish Impersonation Contest (Phenomenon)",
+        "type": "Phenomenon",
+        "text": "When you encounter this phenomenon, each player creates an Elvish Impersonators token. You become the monarch. (It's a green Elf creature with \"As this creature enters, roll a six-sided die twice. Its base power becomes the first result and its base toughness becomes the second result.\" and flavor text \"Uh-hunh.\")\n(Then planeswalk away from this phenomenon.)"
+      }
+    ]
+  },
+  {
     "name": "Elvish Impersonators",
     "layout": "single",
     "cards": [
@@ -126974,6 +127084,17 @@
         "manaCost": "{1}{G}",
         "type": "Sorcery",
         "text": "You may play an additional land this turn.\nDraw a card."
+      }
+    ]
+  },
+  {
+    "name": "Explore the Local Scene",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Explore the Local Scene",
+        "type": "Phenomenon",
+        "text": "When you encounter this phenomenon, starting with you, each player in turn order may suggest a local restaurant or tourist attraction. Each player who made a suggestion creates a Map token.\n(Then planeswalk away from this phenomenon.)"
       }
     ]
   },
@@ -137947,6 +138068,17 @@
     ]
   },
   {
+    "name": "First Officer (Rank)",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "First Officer (Rank)",
+        "type": "Rank",
+        "text": "Executive Authority — Your starting and maximum hand size is eight.\nSecond in Command — {2}: You may activate another player's rank ability this turn (even if they already have). Activate only once."
+      }
+    ]
+  },
+  {
     "name": "First Pick",
     "layout": "single",
     "cards": [
@@ -138940,6 +139072,17 @@
     ]
   },
   {
+    "name": "Flamekin Village Square",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Flamekin Village Square",
+        "type": "Plane — Lorwyn",
+        "text": "Each creature spell you cast has evoke. Its evoke cost is equal to its mana cost reduced by {3}. (You may cast a spell for its evoke cost. If you do, it's sacrificed when it enters.)\nWhenever chaos ensues, return target creature card from your graveyard to the battlefield."
+      }
+    ]
+  },
+  {
     "name": "Flamerush Rider",
     "layout": "single",
     "cards": [
@@ -139903,6 +140046,17 @@
         "text": "{3}{G}{W}: Monstrosity 1. (If this creature isn't monstrous, put a +1/+1 counter on it and it becomes monstrous.)\nAs long as this creature is monstrous, it has hexproof and indestructible.",
         "power": "3",
         "toughness": "3"
+      }
+    ]
+  },
+  {
+    "name": "Fleem-for-All",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Fleem-for-All",
+        "type": "Plane — The Edge",
+        "text": "When you planeswalk here and at the beginning of your upkeep, take Fleem and wake Fleem. If no Fleem, make Fleem. (Gain control of a creature named Fleem, Goben's Creation. Untap it. If no player controls one, create a Fleem, Goben's Creation token. It gains haste.)\nWhenever chaos ensues, create ten 1/1 green Goblin creature tokens named Follower of Fleem."
       }
     ]
   },
@@ -142832,6 +142986,17 @@
     ]
   },
   {
+    "name": "Forbidden Peach Orchard",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Forbidden Peach Orchard",
+        "type": "Plane — Atlanta",
+        "text": "When you planeswalk here, each player draws a card. Then each player may put a land card from their hand onto the battlefield.\nWhenever you tap a nonbasic land for mana, each opponent creates a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\nWhenever chaos ensues, create an 0/0 green Worm creature token with trample. Put X +1/+1 counters on it, where X is the number of Foods on the battlefield."
+      }
+    ]
+  },
+  {
     "name": "Forbidden Ritual",
     "layout": "single",
     "cards": [
@@ -145110,6 +145275,17 @@
         "manaCost": "{2}",
         "type": "Artifact",
         "text": "{T}: Add {C}.\n{T}: Roll the planar die. Activate only as a sorcery."
+      }
+    ]
+  },
+  {
+    "name": "Fractured Realities",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Fractured Realities",
+        "type": "Phenomenon",
+        "text": "When you encounter this phenomenon, reveal cards from the top of your planar deck until you reveal two plane cards. Simultaneously planeswalk to both of them. Put all other cards revealed this way on the bottom of your planar deck in a random order. For each of those planes, if a triggered ability of that plane triggers, that ability triggers an additional time. (This includes abilities that trigger when you planeswalk there.)"
       }
     ]
   },
@@ -153159,6 +153335,17 @@
     ]
   },
   {
+    "name": "Georgia Technical Institute",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Georgia Technical Institute",
+        "type": "Plane — Atlanta",
+        "text": "Spells with the letter T in their names cost {1} less to cast.\nCreatures with the letter T in their names have trample.\nWhenever chaos ensues, this plane deals X damage to up to one target creature and you gain X life, where X is the number of Ts among names of permanents you control."
+      }
+    ]
+  },
+  {
     "name": "Georgiou, Terran Emperor",
     "layout": "single",
     "cards": [
@@ -156470,7 +156657,7 @@
         "name": "Gigi Wellplayed",
         "manaCost": "{4}{Z}",
         "type": "Legendary Creature — Human Performer",
-        "text": "({Z} is rainbow mana, one mana from any source that could add two or more colors of mana. This card is all colors.)\nAt the beginning of combat on your tumn, flip a coin until you lose a flip.\nWhenever a player wins a coin flip, create a Treasure token.",
+        "text": "({Z} is rainbow mana, one mana from any source that could add two or more colors of mana. This card is all colors.)\nAt the beginning of combat on your turn, flip a coin until you lose a flip.\nWhenever a player wins a coin flip, create a Treasure token.",
         "power": "3",
         "toughness": "4"
       }
@@ -163998,6 +164185,17 @@
     ]
   },
   {
+    "name": "Goldengrave",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Goldengrave",
+        "type": "Plane — Tarkir",
+        "text": "When you planeswalk here, each player secretly chooses a Tarkir clan. Reveal the choices, then each player joins the clan they chose for as long you are on this plane.\nWhenever you attack a player not in your clan, creatures attacking that player get +2/+0 until end of turn.\nWhenever chaos ensues, each player in your clan draws two cards and creates a Treasure token."
+      }
+    ]
+  },
+  {
     "name": "Goldenhide Ox",
     "layout": "single",
     "cards": [
@@ -165745,6 +165943,17 @@
     ]
   },
   {
+    "name": "Grachtengordel",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Grachtengordel",
+        "type": "Plane — Amsterdam",
+        "text": "When you planeswalk here, each player creates a 3/2 Rondvaartboot Vehicle artifact token with crew 1.\nAll Vehicles have islandwalk and \"Whenever this creature deals combat damage to a player, draw a card.\"\nWhenever chaos ensues, put a flood counter on target land. It becomes an Island in addition to its other types. Then draw a card for each flood counter among permanents on the battlefield."
+      }
+    ]
+  },
+  {
     "name": "Graduation Day",
     "layout": "single",
     "cards": [
@@ -167372,6 +167581,17 @@
         "power": "4",
         "toughness": "4",
         "colorIndicator": "B"
+      }
+    ]
+  },
+  {
+    "name": "Gravitational Capture",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Gravitational Capture",
+        "type": "Phenomenon",
+        "text": "When you encounter this phenomenon, each player reveals cards from the top of their library until they reveal a nonland permanent card with mana value 5 or less. Each player puts that card onto the battlefield under the control of the player on their left and the other cards they revealed on the bottom of their library in a random order.\n(Then planeswalk away from this phenomenon)."
       }
     ]
   },
@@ -178423,6 +178643,17 @@
     ]
   },
   {
+    "name": "Head of Security (Rank)",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Head of Security (Rank)",
+        "type": "Rank",
+        "text": "Weapons Hot — Attacking nontoken creatures you control get +1/+0.\nConfine to Quarters — {2}: Remove all attacking creatures from combat. Activate only once."
+      }
+    ]
+  },
+  {
     "name": "Head of the Class",
     "layout": "single",
     "cards": [
@@ -184408,7 +184639,7 @@
         "name": "Hit It!",
         "manaCost": "{1}{R}{G}",
         "type": "Enchantment",
-        "text": "Creatures you control have haste.\nWhen this enchantment enters, look at the top five cards of your library. Put a land card from among them onto the battlefield tapped and the rest into your graveyard."
+        "text": "Creatures you control have haste.\nWhen this enchantment enters, reveal the top five cards of your library. Put a land card from among them onto the battlefield tapped and the rest into your graveyard."
       }
     ]
   },
@@ -192030,6 +192261,17 @@
         "text": "Level up {4} ({4}: Put a level counter on this. Level up only as a sorcery.)\nLEVEL 1-3\n2/6\nVigilance\nLEVEL 4+\n3/10\nVigilance",
         "power": "1",
         "toughness": "2"
+      }
+    ]
+  },
+  {
+    "name": "Ikori-All-You-Can-Eat",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Ikori-All-You-Can-Eat",
+        "type": "Plane — Ikoria",
+        "text": "When you planeswalk here and at the beginning of your upkeep, reveal cards from the top of your library until you reveal a non-Human creature card. Put that card into your hand. It perpetually gains mutate {4}. Put the rest on the bottom of your library in a random order.\nWhenever chaos ensues, destroy all Humans. They can't be regenerated."
       }
     ]
   },
@@ -203269,6 +203511,28 @@
     ]
   },
   {
+    "name": "Jace's Bloomburrow",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Jace's Bloomburrow",
+        "type": "Plane — Bloomburrow",
+        "text": "Creatures you control with power 4 or greater can't be blocked by creatures with lesser power.\nAs an additional cost to cast creature spells, you may pay {3}. If you do, when that creature enters, it bites target creature an opponent controls. (It deals damage equal to its power to that creature.)\nWhenever chaos ensues, each creature your opponents control has base power and toughness 1/1 until end of turn."
+      }
+    ]
+  },
+  {
+    "name": "Jace's Capenna",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Jace's Capenna",
+        "type": "Plane — New Capenna",
+        "text": "When you planeswalk here and at the beginning of your upkeep, create a 3/3 white Angel creature token with flying.\nWhenever an Angel dies, its controller chooses up to one target noncreature permanent. Destroy it.\nWhenever chaos ensues, create a 3/3 white Angel creature token with flying for each time the planar die was rolled this turn."
+      }
+    ]
+  },
+  {
     "name": "Jace's Defeat",
     "layout": "single",
     "cards": [
@@ -203420,6 +203684,17 @@
     ]
   },
   {
+    "name": "Jace's Thuuuuunder Junction",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Jace's Thuuuuunder Junction",
+        "type": "Plane — Thunder Junction",
+        "text": "When you planeswalk here, exile all outlaws until the game leaves this plane. (Assassins, Mercenaries, Pirates, Rogues, and Warlocks are outlaws.)\nPlayers can't commit crimes. (Targeting opponents, anything they control, and/or cards in their graveyards is a crime.)\nWhenever chaos ensues, put a +1/+1 counter on each creature you control, then put an additional +1/+1 counter on those creatures for each outlaw card exiled with this plane."
+      }
+    ]
+  },
+  {
     "name": "Jace's Triumph",
     "layout": "single",
     "cards": [
@@ -203428,6 +203703,17 @@
         "manaCost": "{2}{U}",
         "type": "Sorcery",
         "text": "Draw two cards. If you control a Jace planeswalker, draw three cards instead."
+      }
+    ]
+  },
+  {
+    "name": "Jace's Zendikar",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Jace's Zendikar",
+        "type": "Plane — Zendikar",
+        "text": "Whenever a player taps a permanent for mana, they add one mana of any type that permanent produced.\nA player losing unspent mana causes that player to lose that much life.\nWhenever chaos ensues, drain target player's mana. (They untap each land they control, then activate a mana ability of each of those lands, then they lose all unspent mana. Burn! You add the mana they lost this way.)"
       }
     ]
   },
@@ -204382,6 +204668,17 @@
         "name": "Jalira's Show",
         "type": "Plane — Las Vegas",
         "text": "Whenever you attack, create a 1/1 red Performer creature token with flying.\nWhenever you planeswalk here or chaos ensues, destroy up to one target creature. When you do, its controller reveals cards from the top of their library until they reveal a creature card. The player puts that card onto the battlefield, then puts the rest on the bottom of their library in a random order."
+      }
+    ]
+  },
+  {
+    "name": "Jalira's Showroom",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Jalira's Showroom",
+        "type": "Plane — Las Vegas",
+        "text": "Whenever you cast a creature spell, draw a card, then discard a card.\nWhenever chaos ensues, destroy up to one target creature. Its controller reveals cards from the top of their library until they reveal a creature card. That player puts that card onto the battlefield, then puts the rest on the bottom of their library in a random order."
       }
     ]
   },
@@ -231495,6 +231792,17 @@
     ]
   },
   {
+    "name": "LobbyCon",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "LobbyCon",
+        "type": "Plane — MagicCon",
+        "text": "When you planeswalk here and at the beginning of your upkeep, create a Sleep Deprived token. (It's an artifact token with \"{2}, {T}, Sacrifice this token: Tap target creature and put a stun counter on it.\")\nWhenever chaos ensues, put X +1/+1 counters on up to one target creature, where X is the number of hours of sleep you got last night. (Be honest. We can see your eyes.)"
+      }
+    ]
+  },
+  {
     "name": "Lobe Lobber",
     "layout": "single",
     "cards": [
@@ -233336,6 +233644,17 @@
         "text": "Whenever Lorthos attacks, you may pay {8}. If you do, tap up to eight target permanents. Those permanents don't untap during their controllers' next untap steps.",
         "power": "8",
         "toughness": "8"
+      }
+    ]
+  },
+  {
+    "name": "Lorwyn Arena",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Lorwyn Arena",
+        "type": "Plane — Lorwyn",
+        "text": "When you planeswalk here, and at the beginning of your upkeep, clash with target opponent. (Each clashing player reveals the top card of their library, then puts that card on their choice of the top or bottom. A player wins if their card had a greater mana value.)\nWhenever you win a clash, draw a card. Then you may cast a spell from your hand without paying its mana cost.\nWhenever chaos ensues, clash with target opponent."
       }
     ]
   },
@@ -261049,6 +261368,17 @@
     ]
   },
   {
+    "name": "Multiversal Field Trip",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Multiversal Field Trip",
+        "type": "Phenomenon",
+        "text": "When you encounter this phenomenon, search the planar deck for a plane you've never planeswalked to before (like, ever), shuffle the planar deck, then planeswalk to that plane."
+      }
+    ]
+  },
+  {
     "name": "Multiversal High Council",
     "layout": "single",
     "cards": [
@@ -263165,6 +263495,17 @@
     ]
   },
   {
+    "name": "Mysterious Planet",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Mysterious Planet",
+        "type": "Plane — Sothera System",
+        "text": "Station (Tap another creature you control: Put charge counters equal to its power on this Planet. Station only as a sorcery.)\n6+: Whenever you attack a player, create a Lander token. (It's an artifact with {2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\")\nWhenever chaos ensues, put a +1/+1 counter on each creature you control. Untap those creatures."
+      }
+    ]
+  },
+  {
     "name": "Mysterious Stranger",
     "layout": "single",
     "cards": [
@@ -265274,6 +265615,17 @@
     ]
   },
   {
+    "name": "National Museum",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "National Museum",
+        "type": "Plane — Amsterdam",
+        "text": "When you planeswalk here, each player searches their library for a nonland permanent card with their favorite art, shows it off to the table, puts that card into their hand, then shuffles.\nAs you cast your first spell each turn, describe your favorite thing about it in your best museum curator voice. It costs 2 less to cast.\nWhenever chaos ensues, choose a Magic artist. For each nontoken permanent you control by that artist, create a token that's a copy of it."
+      }
+    ]
+  },
+  {
     "name": "Natural Affinity",
     "layout": "single",
     "cards": [
@@ -265745,6 +266097,17 @@
         "manaCost": "{3}",
         "type": "Artifact",
         "text": "{2}, {T}, Sacrifice this artifact: Search your library for up to two basic land cards and/or Gate cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle."
+      }
+    ]
+  },
+  {
+    "name": "Navigator (Rank)",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Navigator (Rank)",
+        "type": "Rank",
+        "text": "Evasive Maneuvers — Prevent the first 2 damage that would be dealt to you each turn.\nHyper Thrusters — {1}: Put a flying counter on target creature. Activate only once."
       }
     ]
   },
@@ -267374,6 +267737,17 @@
     ]
   },
   {
+    "name": "Neon Graveyard",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Neon Graveyard",
+        "type": "Plane — Las Vegas",
+        "text": "During your turn, for each color, you may cast a spell of that color from your graveyard. If a spell cast this way would be put into a graveyard, exile it instead. If you cast a permanent spell this way, it enters with a finality counter on it.\nWhen chaos ensues, add {W}{U}{B}{R}{G}. Spend this mana only to cast spells from your graveyard."
+      }
+    ]
+  },
+  {
     "name": "Neonate's Rush",
     "layout": "single",
     "cards": [
@@ -268495,6 +268869,17 @@
         "manaCost": "{2}{B}{B}",
         "type": "Sorcery",
         "text": "As an additional cost to cast this spell, tap an untapped Vampire you control.\nGain control of target creature. Change the text of that creature by replacing all instances of one creature type with Vampire."
+      }
+    ]
+  },
+  {
+    "name": "New Coopenna",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "New Coopenna",
+        "type": "Kindred Plane — New Coopenna Pigeon",
+        "text": "When you planeswalk here and at the beginning of your upkeep, create three 1/1 white Pigeon creature tokens with flying.\nWhenever chaos ensues, Pigeons you control gain annihilator 2 until end of turn. (Whenever a Pigeon you control attacks, defending player sacrifices two permanents of their choice.)"
       }
     ]
   },
@@ -277809,6 +278194,17 @@
     ]
   },
   {
+    "name": "Omega-Level Threat",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Omega-Level Threat",
+        "type": "Phenomenon",
+        "text": "When you encounter this phenomenon, for each unique piece of Super Hero media a player has consumed in the last month, that player may save up to that many creatures. Destroy each creature not saved this way.\n(Then planeswalk away from this phenomenon.)"
+      }
+    ]
+  },
+  {
     "name": "Omen",
     "layout": "single",
     "cards": [
@@ -283452,6 +283848,17 @@
         "text": "Protection from blue, from black, and from red",
         "power": "5",
         "toughness": "5"
+      }
+    ]
+  },
+  {
+    "name": "Overstuffed Bicycle Rack",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Overstuffed Bicycle Rack",
+        "type": "Plane — Amsterdam",
+        "text": "When you planeswalk here and at the beginning of each upkeep, you may draw a card. If you do, discard a card.\nCards in each player's hand have cycling 2.\nWhenever chaos ensues, creatures you control get +X/+X until end of turn, where X is the number of cards you've drawn this turn."
       }
     ]
   },
@@ -290788,6 +291195,17 @@
     ]
   },
   {
+    "name": "Phoenix Nest",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Phoenix Nest",
+        "type": "Plane — Atlanta",
+        "text": "When you planeswalk here, this plane deals 4 damage to each creature without flying.\nCreatures you control with flying have lifelink.\nWhenever chaos ensues, return up to three target creature cards in your graveyard to the battlefield with a flying counter on each of them. Creatures you control gain haste until end of turn."
+      }
+    ]
+  },
+  {
     "name": "Phoenix of Ash",
     "layout": "single",
     "cards": [
@@ -294005,6 +294423,17 @@
         "text": "When Pizza Face enters, create a Food token.\nDisappear — At the beginning of your end step, if a permanent left the battlefield under your control this turn, put three +1/+1 counters on up to one other target artifact or creature. If it isn't a creature, it becomes a 0/0 Mutant creature in addition to its other types.\n{10}, {T}, Sacrifice Pizza Face: You gain 15 life.",
         "power": "2",
         "toughness": "4"
+      }
+    ]
+  },
+  {
+    "name": "Pizza Parlor",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Pizza Parlor",
+        "type": "Plane — New York",
+        "text": "Whenever a nontoken creature you control enters, create a Food token.\nWhenever chaos ensues, you may sacrifice any number of artifacts. Creatures you control get +X/+X and gain haste until end of turn, where X is the number of artifacts sacrificed this way."
       }
     ]
   },
@@ -300529,7 +300958,7 @@
       {
         "name": "Probability Flux",
         "type": "Phenomenon",
-        "text": "Until your next turn, if a player would roll one or more dice, instead they roll that many dice plus one and ignore one."
+        "text": "When you encounter this phenomenon, until your next turn, if a player would roll one or more dice, instead they roll that many dice plus one and ignore one of the results.\n(Then planeswalk away from this phenomenon.)"
       }
     ]
   },
@@ -330217,6 +330646,17 @@
     ]
   },
   {
+    "name": "Rule 104.3a",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Rule 104.3a",
+        "type": "Plane — City in a Bottle",
+        "text": "When you planeswalk here and at the beginning of your upkeep, flip a coin. If you win the flip, create a Mana Crypt token. If you lose the flip, each opponent creates a Treasure token.\nWhenever chaos ensues, all players may agree to play a subgame. Each player who doesn't win the subgame loses half their life, rounded up. (Planar decks also go to the subgame, but this plane stays here. Rule 104.3a always applies, even after MagicCon is over.)"
+      }
+    ]
+  },
+  {
     "name": "Rule of Law",
     "layout": "single",
     "cards": [
@@ -334716,6 +335156,17 @@
     ]
   },
   {
+    "name": "Samut's Training Grounds",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Samut's Training Grounds",
+        "type": "Plane — Amonkhet",
+        "text": "Creature spells cost {1} less to cast.\nCreatures you control have haste.\nWhenever chaos ensues, until end of turn, creatures you control can't be blocked except by creatures with haste."
+      }
+    ]
+  },
+  {
     "name": "Samut, Hazoret's Champion",
     "layout": "single",
     "cards": [
@@ -335417,6 +335868,17 @@
         "manaCost": "{2}{W}",
         "type": "Instant",
         "text": "Sandblast deals 5 damage to target attacking or blocking creature."
+      }
+    ]
+  },
+  {
+    "name": "Sandbox Black Market",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Sandbox Black Market",
+        "type": "Plane — Schoolyard",
+        "text": "When you planeswalk here and at the beginning of your upkeep, exile target nontoken creature an opponent controls. You may cast that card without paying its mana cost.\nWhenever chaos ensues, exile all creatures. Starting with you, each player may cast a creature card exiled with this plane without paying its mana cost."
       }
     ]
   },
@@ -343862,6 +344324,17 @@
     ]
   },
   {
+    "name": "Secret Lair",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Secret Lair",
+        "type": "Plane — Unknown",
+        "text": "When you planeswalk here, each player searches their library for a shiny card, reveals it, puts it into their hand, then shuffles. (Foil cards and Secret Lair cards are shiny.)\nShiny cards have protection from non-shiny cards.\nWhenever chaos ensues, reveal cards from the top of your library until you reveal a shiny nonland card. You may cast it without paying its mana cost. If you don't, put it into your hand. Put the other revealed cards on the bottom of your library in a random order."
+      }
+    ]
+  },
+  {
     "name": "Secret Passage",
     "layout": "single",
     "cards": [
@@ -347573,6 +348046,17 @@
     ]
   },
   {
+    "name": "Serra's Jace's Realm",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Serra's Jace's Realm",
+        "type": "Plane — Serra's Jace's Realm",
+        "text": "When you planeswalk here, each player mills four cards, then they return an instant or sorcery card from their graveyard to their hand.\nWhenever you cast an instant or sorcery spell, create a 4/4 blue Angel Illusion creature token named Phantasmal Angel with flying and \"When this token becomes the target of a spell or ability, sacrifice it.\"\nWhenever chaos ensues, untap up to X target permanents, where X is 1 plus the number of Illusions you control."
+      }
+    ]
+  },
+  {
     "name": "Serra's Liturgy",
     "layout": "single",
     "cards": [
@@ -350384,7 +350868,7 @@
         "name": "Sharp Eraser",
         "manaCost": "{6}",
         "type": "Artifact",
-        "text": "{2}, {T}: Reveal cards from the top of your library until you reveal a nonland card. You may erase any number of words on the card, including flavor text, as long as the card still makes sense. Then cast the revised card without paying its mana cost. Put all other cards revealed this way on the bottom of your library in a random order."
+        "text": "{2}, {T}: Reveal cards from the top of your library until you reveal a nonland card. You may erase any number of words on that card such that the remaining text makes sense. Then you may cast the revised card without paying its mana cost. Put the rest on the bottom of your library in a random order. (You can't erase symbols or this text using another Sharp Eraser. I see what you're thinking. Stop it! Shoo!)"
       }
     ]
   },
@@ -353520,6 +354004,17 @@
         "manaCost": "{2}{R}{W}",
         "type": "Enchantment — Saga",
         "text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Exile the top four cards of your library. Until the end of your next turn, you may play those cards.\nII, III — Whenever you cast a spell this turn, put a +1/+1 counter on target creature you control."
+      }
+    ]
+  },
+  {
+    "name": "Showdown of the Supers",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Showdown of the Supers",
+        "type": "Plane — Earth",
+        "text": "When you planeswalk here, each player secretly chooses to be a Super Hero or a Super Villain for as long as this plane is face up, then the choices are revealed.\nWhenever a creature a Super Hero controls attacks a Super Villain, it gets +2/+0 and gains first strike until end of turn.\nWhenever a Super Villain commits a crime, each Super Hero loses 2 life."
       }
     ]
   },
@@ -385303,6 +385798,17 @@
     ]
   },
   {
+    "name": "Strixhaven Rivalry",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Strixhaven Rivalry",
+        "type": "Plane — Arcavios",
+        "text": "When you planeswalk here, each player enrolls in a Strixhaven college for as long this plane remains face up.\nWhenever you cast a spell that shares a color with your college, put a +1/+1 counter on up to one target creature.\nWhenever chaos ensues, double the number of each kind of counter on any number of target permanents you control."
+      }
+    ]
+  },
+  {
     "name": "Strixhaven Skycoach",
     "layout": "single",
     "cards": [
@@ -401058,6 +401564,17 @@
     ]
   },
   {
+    "name": "Terminus, End of the Line",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Terminus, End of the Line",
+        "type": "Plane — Atlanta",
+        "text": "When you planeswalk here, each player puts all creatures they control on the bottom of their deck in a random order.\nEach card in your hand has miracle. Its miracle cost is equal to its mana cost minus {4}. (You may cast a card for its miracle cost when you draw it if it's the first card you drew this turn.)"
+      }
+    ]
+  },
+  {
     "name": "Teroh's Faithful",
     "layout": "single",
     "cards": [
@@ -403017,8 +403534,8 @@
     "cards": [
       {
         "name": "That's Enough Slices",
-        "type": "Phenome-nom",
-        "text": "When you encounter this phenome-nom, each player creates a Pizza token. If that player has the least life or is tied for the least life, they create two Pizza tokens instead. Then planeswalk away from this phenome-nom. (A Pizza token is a Food artifact with \"{2}, {T}, Sacrifice this token: You gain 6 life.\")"
+        "type": "Phenomenon",
+        "text": "When you encounter this phenomenon, each player creates a Pizza token. If that player has the least life or is tied for the least life, they create two Pizza tokens instead. (A Pizza token is a Food artifact with \"{2}, {T}, Sacrifice this token: You gain 6 life.\")\n(Then planeswalk away from this phenomenon.)"
       }
     ]
   },
@@ -403235,7 +403752,7 @@
       {
         "name": "The Alien Spellslayer",
         "manaCost": "{3}{Z}",
-        "type": "Legendary Creature — Alien Perfomer",
+        "type": "Legendary Creature — Alien Performer",
         "text": "({Z} is rainbow mana, one mana from any source that could add two or more colors of mana. This card is all colors.)\nWhenever The Alien Spellslayer enters or attacks, put a transformation counter on up to one target non-Alien creature. It becomes an Alien that's all colors.\nWhenever an Alien you control attacks, it can't be blocked this combat.",
         "power": "1",
         "toughness": "5"
@@ -403359,6 +403876,17 @@
         "manaCost": "{2}{W}",
         "type": "Sorcery — Adventure",
         "text": "Search your library for a legendary creature card, reveal it, put it into your hand, then shuffle. (Then exile this card. You may cast the artifact later from exile.)"
+      }
+    ]
+  },
+  {
+    "name": "The Art of Magic",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "The Art of Magic",
+        "type": "Plane — MagicCon",
+        "text": "Whenever you planeswalk here and at the beginning of your upkeep, exile the top card of your library. You may play that card this turn.\nWhenever Chaos ensues, exile the top six cards of your library. An opponent or player outside the game chooses a nonland card with their favorite art. Then you may cast that spell without paying its mana cost."
       }
     ]
   },
@@ -403688,6 +404216,17 @@
         "name": "The Biblioplex",
         "type": "Land",
         "text": "{T}: Add {C}.\n{2}, {T}: Look at the top card of your library. If it's an instant or sorcery card, you may reveal it and put it into your hand. If you don't put the card into your hand, you may put it into your graveyard. Activate only if you have exactly zero or seven cards in hand."
+      }
+    ]
+  },
+  {
+    "name": "The Big Aquarium",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "The Big Aquarium",
+        "type": "Plane — Atlanta",
+        "text": "Marine animals can't block or be blocked by non-marine animals. (Marine animals live in the ocean or other salt- water environments.)\nWhenever you attack, for each player you're attacking, create a 1/1 blue Fish creature token that's tapped and attacking that player. If chaos ensued this turn, instead create a 5/5 blue Whale Shark creature token that's tapped and attacking that player."
       }
     ]
   },
@@ -407632,6 +408171,17 @@
     ]
   },
   {
+    "name": "The Merch Booth",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "The Merch Booth",
+        "type": "Plane — MagicCon",
+        "text": "When you planeswalk here, at the beginning of your upkeep, and whenever you roll the planar die, you get ❖. Spend ❖ only during your turn.\n❖ — Create a Food token.\n❖ ❖ — Create a 1/1 colorless Toy artifact creature token named Fblthp.\n❖ ❖ ❖ ❖ — Draw two cards."
+      }
+    ]
+  },
+  {
     "name": "The Mightstone and Weakstone",
     "layout": "meld_piece",
     "melded": "Urza, Planeswalker",
@@ -410552,7 +411102,7 @@
         "name": "The Wondrous Architect",
         "manaCost": "{7}",
         "type": "Legendary Artifact Creature — Construct",
-        "text": "If The Wondrous Architect is your commander, your deck may have any number of cards named Urza's Mine, Urza's Power Plant, and Urza's Tower. For each one that isn't in your deck, you may choose a basic land card to become that card before the game begins. (For example, each Mountain in your deck is an Urza's Mine and each Forest is an Urza's Tower.)\nWhenever The Wonderous Architect enters or attacks, create a token that's a copy of one of the following, chosen at random: Dark Sphere, Aladdin's Lamp, Jayemdae Tome, Chaos Orb, Time Vault, or Sol Ring.",
+        "text": "If The Wondrous Architect is your commander, your deck may have any number of cards named Urza's Mine, Urza's Power Plant, and Urza's Tower. For each one that isn't in your deck, you may choose a basic land card to become that card before the game begins. (For example, each Mountain in your deck is an Urza's Mine and each Forest is an Urza's Tower.)\nWhenever The Wondrous Architect enters or attacks, create a token that's a copy of one of the following, chosen at random: Dark Sphere, Aladdin's Lamp, Jayemdae Tome, Chaos Orb, Time Vault, or Sol Ring.",
         "power": "2",
         "toughness": "2"
       }
@@ -414571,6 +415121,17 @@
         "manaCost": "{6}{G}{G}",
         "type": "Sorcery",
         "text": "Look at the top twenty cards of your library, put any number of land cards from among them onto the battlefield tapped, then shuffle. You gain 8 life."
+      }
+    ]
+  },
+  {
+    "name": "Through the Wormhole",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Through the Wormhole",
+        "type": "Phenomenon",
+        "text": "When you encounter this phenomenon, the player who is farthest from their home draws three cards. Each other player creates a Lander token. (It's an artifact with \"{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\"\n(Then planeswalk away from this phenomenon.)"
       }
     ]
   },
@@ -429643,6 +430204,17 @@
     ]
   },
   {
+    "name": "Ultimate Team-Up",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Ultimate Team-Up",
+        "type": "Plane — Earth",
+        "text": "Noncreature spells you cast have teamwork 4. (As an additional cost to cast a noncreature spell, you may tap any number of creatures you control with total power 4 or more.)\nWhenever you cast a spell that one or more creatures you control helped to cast, you may copy that spell and choose new targets for the copy. Do this only once each turn. (Tapping a creature to pay a cost or for mana counts as helping. So does sacrificing it, if you're a monster.)"
+      }
+    ]
+  },
+  {
     "name": "Ultimecia, Temporal Threat",
     "layout": "single",
     "cards": [
@@ -434384,6 +434956,17 @@
         "manaCost": "{6}{U}",
         "type": "Sorcery",
         "text": "This spell costs {1} less to cast for each Dragon card in your library.\nSeek a Dragon card.\nHarmonize {8}{R}{R}"
+      }
+    ]
+  },
+  {
+    "name": "Ureni's Lair",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Ureni's Lair",
+        "type": "Plane — Tarkir",
+        "text": "Whenever one or more creatures you control enter during your turn, put a flying counter on one of them. It becomes a Spirit Dragon with base power and toughness 5/5 in addition to its other types. This ability triggers only once each turn.\nWhenever chaos ensues, Dragons you control gain menace and haste until end of turn."
       }
     ]
   },
@@ -447811,6 +448394,17 @@
         "text": "Vigilance\nWhenever you attack with your commander, if you control an artifact with mana value 4 or greater, create a 4/4 green Rhino creature token with trample.",
         "power": "2",
         "toughness": "3"
+      }
+    ]
+  },
+  {
+    "name": "Waffle Hovel",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Waffle Hovel",
+        "type": "Plane — Atlanta",
+        "text": "Whenever you attack and whenever a creature you control fights, create a Food token.\n{5}: Target creature you control fights target creature an opponent controls.\nWhen you planeswalk away from here, each player who controls the most Food tokens draws two cards."
       }
     ]
   },
@@ -466047,6 +466641,17 @@
     ]
   },
   {
+    "name": "You Encounter a Beholder!",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "You Encounter a Beholder!",
+        "type": "Phenomenon",
+        "text": "When you encounter this phenomenon, starting with you, each player rolls a d20. Players who control their commander roll with advantage. (They roll 2d20 and ignore the lower roll.)\n1-9 | Create a Treasure token.\n10-19 | Draw a card.\n20 | Create a Treasure token, draw a card, then you may cast a spell from your hand without paying its mana cost.\n(Then planeswalk away from this phenomenon.)"
+      }
+    ]
+  },
+  {
     "name": "You Exist Only to Amuse",
     "layout": "single",
     "cards": [
@@ -466559,6 +467164,17 @@
         "manaCost": "{2}{W}",
         "type": "Instant",
         "text": "Choose one —\n• Pray for Protection — Creatures you control gain indestructible until end of turn.\n• Strike a Deal — You and target opponent each draw two cards."
+      }
+    ]
+  },
+  {
+    "name": "Your Turn at the Merch Booth",
+    "layout": "single",
+    "cards": [
+      {
+        "name": "Your Turn at the Merch Booth",
+        "type": "Phenomenon",
+        "text": "When you encounter this phenomenon, each player gets @@@. Starting with you, each player may spend their @.\n@@ — Draw a card.\n@ — Create a 1/1 Fblthp Toy artifact creature token.\n(Then planeswalk away from this phenomenon.)"
       }
     ]
   },

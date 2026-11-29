@@ -1,84 +1,78 @@
 [
-  // 73ae654b6f181e2a110a664a83bac517b1a5e84e
-  "Act of Aggression",                    // Fixed previously, missing haste
-  "Act of Treason",                       // Fixed previously, missing haste
-  "Claim the Firstborn",                  // Fixed previously, missing haste
-  "Limits of Solidarity",                 // Fixed previously, missing haste
-  "Spreading Insurrection",               // Fixed previously, missing haste
-  "Song-Mad Treachery // Song-Mad Ruins", // Fixed previously, missing haste
-  "Take for a Ride",                      // Fixed previously, missing haste
-  "Tentative Connection",                 // Fixed previously, missing haste
-  "Turn Against",                         // Fixed previously, missing haste
-  "Wrangle",                              // Fixed previously, missing haste
-  "Kessig Wolf Run",                      // Fixed previously, missing trample
-  "Tovolar, Dire Overlord // Tovolar, the Midnight Scourge", // Fixed previously, missing trample
-  // 24fd2b8f6990ae3a8691e8b417a1fa927577770e
-  "Brilliance Unleashed",                 // Fixed previously, mssing flying
-  "Favored Enemy",                        // Fixed previously, missing middle trigger effect
-  "Idris, Soul of the TARDIS",            // Fixed previously, missing Vanishing
-  "Infernal Offering",                    // Fixed previously, missing draw *two* cards
-  "Ogre Chitterlord",                     // Fixed previously, missing "if ..., each"
-  // 1553384c9a970a02514b337db9c86697313530e8
-  "Dralnu's Crusade",                     // Fixed previously, missing Black, missing Zombie
-  // 4f6512cfb08500617b6304ae1b5baf131f158a12
-  "Healing Grace",                        // Fixed previously, move gain life outside prevent
-
-  "Agatha's Soul Cauldron",               // Fixed, was applied to ThisPermanent rather than {{Creatures}}
-  "Al-abara's Carpet",                    // Fixed, missing damage source
-  "Scarecrow",                            // Fixed, missing damage source
-  "Allies at Last",                       // Fixed, had {{Creatures[0]}} duplicated rather than {{Creature[0]}}
-  "Avenge",                               // Fixed, missing life amount for each (NEW)
-  "Fracturing Gust",                      // Fixed, missing life amount for each
-  "Fumigate",                             // Fixed, missing life amount for each (NEW)
-  "Multani's Decree",                     // Fixed, missing life amount for each
-  "Paraselene",                           // Fixed, missing life amount for each (NEW)
-  "Righteous Fury",                       // Fixed, missing life amount for each
-  "Back for Seconds",                     // Fixed, missing "with mana value {{Digits}} or less"
-  "Baki's Curse",                         // Fixed, missing damage amount for each
-  "Beorn the Fierce",                     // Fixed, had DrawACard rather than DrawNumberCards
-  "Blex, Vexing Pest // Search for Blex", // Fixed, missing life amount for each
-  "Breathstealer's Crypt",                // Fixed, missing "unless they pay 3 life"
-  "Burn at the Stake",                    // Fixed, missing "three times"
-  "Caught Red-Handed",                    // Fixed, missing haste
-  "Chandra, Pyromaster",                  // Fixed, missing "instant or sorcery"
-  "Clear the Stage",                      // Fixed, missing If(Condition, ...)
-  "Darigaaz, Shivan Champion",            // Fixed, missing "with three egg counters on it"
-  "Dark Deal",                            // Fixed, missing "minus one"
-  "Desert Warfare",                       // Fixed, missing haste
-  "Disa the Restless",                    // Fixed, missing "a Lhurgoyf permanent card"
-  "Dragonhawk, Fate's Tempest",           // Fixed, missing damage amount for each
-  "Felonious Rage",                       // Fixed, missing haste
-  "Fortune Teller's Talent",              // Fixed, missing "as long as ..."
-  "Furgul, Quag Nurturer",                // Fixed, messed up "you control no <creatures>"
-  "Mark of the Oni",                      // Fixed, messed up "you control no <creatures>"
-  "Ophiomancer",                          // Fixed, messed up "you control no <creatures>"
-  "Sarkhan's Rage",                       // Fixed, messed up "you control no <creatures>"
-  "Stenchskipper",                        // Fixed, messed up "you control no <creatures>"
-  "Hazel's Brewmaster",                   // Fixed, was applied to ThisPermanent rather than {{Permanents}}
-  "Kor Blademaster",                      // Fixed, missing Warriors
-  "Lazav, Dimir Mastermind",              // Fixed, missing "has hexproof"
-  "Liliana the Faultless",                // Fixed, missing "discard a card"
-  "Lukka, Coppercoat Outcast",            // Fixed, missing "creature cards"
-  "Menacing Ogre",                        // Fixed, messed up "put two +1/+1 counters"
-  "Nim Deathmantle",                      // Fixed, missing "pay {4}"
-  "Pack's Betrayal",                      // Fixed, missing haste
-  "Phyrexian Portal",                     // Fixed, missing "If <Condition>, ..."
-  "Portent of Betrayal",                  // Fixed, missing haste
-  "Press into Service",                   // Fixed, missing haste
-  "Puppeteer Clique",                     // Fixed, missing haste
-  "Quicksilver Dragon",                   // Fixed, missing "creature"
-  "Rabble-Rouser",                        // Fixed, had ThisPermanent instead of Attacking creatures
-  "Revival Experiment",                   // Fixed, missing life amount for each
-  "Riding the Dilu Horse",                // Fixed, missing horsemanship, incorrec regenrate
-  "Robber of the Rich",                   // Fixed, missing "with a Rogue"
-  "Steward of the Harvest",               // Fixed, was applied to ThisPermanent rather than {{Permanents}}
-  "Summoner's Sending",                   // Fixed, missing flying
-  "Thought Hemorrhage",                   // Fixed, missing damage amount for each
-  "Thundermane Dragon",                   // Fixed, missing "with power 4 or greater"
-  "Touch of Moonglove",                   // Fixed, missing deathtouch
-  "Unexpected Request",                   // Fixed, missing haste
-  "Worzel, the Protector",                // Fixed, missing Plains
-
+  "Bellowing Bruiser // Beat a Path",
+  "Abandon Reason",
+  "Abandon the Post",
+  "Abomination, Terrifying Titan",
+  "Ace, Fearless Rebel",
+  "Ajani Steadfast",
+  "Arni Slays the Troll",
+  "Back for More",
+  "Boros Battleshaper",
+  "Burning Sun's Fury",
+  "Burrog Barrage",
+  "Chandra, Hope's Beacon",
+  "Chandra, the Firebrand",
+  "Coordinated Assault",
+  "Craig Boone, Novac Guard",
+  "Cutthroat Maneuver",
+  "Daring Discovery",
+  "Dauntless Onslaught",
+  "Demonic Junker",
+  "Disorienting Choice",
+  "Dragonspark Reactor",
+  "Earth Rumble",
+  "Everything Pizza",
+  "Fear of Immobility",
+  "Gargos, Vicious Watcher",
+  "Ghost of Ramirez DePietro",
+  "Ghostform",
+  "Ghostly Keybearer",
+  "Gold Rush",
+  "Jeska, Thrice Reborn",
+  "Jon Irenicus, Shattered One",
+  "Lethal Protection",
+  "Markov Enforcer",
+  "Meltstrider's Resolve",
+  "Mischief and Mayhem",
+  "Nahiri's Stoneblades",
+  "Nightbird's Clutches",
+  "Nissa's Judgment",
+  "Novel Nunchaku",
+  "Obuun, Mul Daya Ancestor",
+  "Panic Attack",
+  "Pitiless Fists",
+  "Press the Advantage",
+  "Primal Might",
+  "Rally the Monastery",
+  "Reasonable Doubt",
+  "River's Grasp",
+  "Season of the Bold",
+  "Seize Opportunity",
+  "Stunning Shot",
+  "Subtlety",
+  "Summon: Kujata",
+  "Summon: Magus Sisters",
+  "Surly Badgersaur",
+  "Talion's Throneguard",
+  "Terastodon",
+  "The Balrog of Moria",
+  "Thorn Mammoth",
+  "Unearthly Blizzard",
+  "Venom Blast",
+  "Voldaren Ambusher",
+  "Warbriar Blessing",
+  "You Come to the Gnoll Camp",
+  "Baldur's Gate Wilderness",
+  "The Doctor's Childhood Barn",
+  "There Is No Refuge",
+  "Aang, Swift Savior // Aang and La, Ocean's Fury",
+  "Huntmaster of the Fells // Ravager of the Fells",
+  "Oko, Lorwyn Liege // Oko, Shadowmoor Scion",
+  // Fixed previously - 8574fbd8163c389b8e8577cb25206a1da50d417d
+  "Abigale, Eloquent First-Year",
+  "Lizard, Connors's Curse",
+  // Fixed previously - bdac5ca64c01f1acb02405839e3633c98c48bcf3
+  "Cost of Brilliance",
 /*
   // Multi-player actions for cleanup
   "Acererak the Archlich",

@@ -54,13 +54,6 @@ alt__card["name"] = "No Way Out But Through"
 atomic_cards["data"]["No Way Out"]             = [norm_card]
 atomic_cards["data"]["No Way Out But Through"] = [alt__card]
 
-card = atomic_cards["data"].pop("Artist Alley")
-alt__card_a = list(filter(lambda x: x["text"].startswith("{T}: Add {C}"), card))[0]
-alt__card_b = list(filter(lambda x: x["text"].startswith("Whenever you"), card))[0]
-alt__card_b["name"] = "Artist Alley at the Convention"
-atomic_cards["data"]["Artist Alley"]                   = [alt__card_a]
-atomic_cards["data"]["Artist Alley at the Convention"] = [alt__card_b]
-
 # Fix annoying em-dash
 card = atomic_cards["data"].pop("Human—Time Lord Meta-Crisis")
 card[0]["name"] = card[0]["name"].replace("—", "-")
