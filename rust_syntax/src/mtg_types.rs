@@ -2019,6 +2019,9 @@ pub enum PlayerEffect {
   CantGetCounters,
   CantGetCountersOfType(CounterType),
 
+  MayAddCastEffectToASpellOnce(Box<Spells>, Vec<SpellEffect>),
+  MayCastASpellFromAmongCardsInGraveyardsAndMaySpendManaAsThoughAnyColorToCastOnce(Box<Spells>, Box<CardsInGraveyards>),
+
   MayCastExiledCardForAlternateCostIf(Box<CardInExile>, Box<Cost>, Box<Condition>),
   MayPlayALandFromAmongCardsInGraveyardsOnceEachTurn(Box<CardsInGraveyards>),
   MayCastASpellFromAmongCardsInGraveyardsOnceEachTurn(Box<Spells>, Box<CardsInGraveyards>),
@@ -2196,7 +2199,6 @@ pub enum PlayerEffect {
   MayAttackOnlyPlayerOrPlaneswalkersControlledBy(Box<Player>),
   MayCastASpellForAlternateCostOnceDuringEachPlayersTurn(Box<Spells>, Box<Cost>, Box<Players>),
   MayCastASpellFromGraveyard(Box<Spells>, Box<Player>),
-  MayCastASpellFromGraveyardIntoExileAndMaySpendManaAsThoughAnyColorToCastOnce(Box<Spells>, Box<Player>),
   MayCastASpellFromGraveyardIntoExileWithAdditionalCostOnceEachPlayersTurn(Box<Spells>, Vec<Action>, Box<Player>),
   MayCastASpellFromGraveyardOnceEachPlayersTurn(Box<Spells>, Box<Player>),
   MayCastASpellFromHandOrTopOfLibraryWithoutPayingOnceEachPlayersTurn(Box<Spells>),
@@ -4068,7 +4070,7 @@ pub enum FutureEventPreventDamage {
 
   NextAmountOfCombatDamageThatWouldBeDealtThisTurnToRecipient(Box<GameNumber>, Box<SingleDamageRecipient>),
   NextTimeCombatDamageWouldBeDealtThisTurnByCreature(Box<Permanent>),
-  NextTimeCombatDamageWouldBeDealtThisTurnByCreatureToAnyNumberOfRecipients(Box<Permanent>, Box<DamageRecipientsList>),
+  NextTimeCombatDamageWouldBeDealtThisCombatByCreatureToAnyNumberOfRecipients(Box<Permanent>, Box<DamageRecipientsList>),
   NextTimeCombatDamageWouldBeDealtThisTurnByCreatureToRecipient(Box<Permanent>, Box<SingleDamageRecipient>),
   NextTimeDamageWouldBeDealtThisTurnByAPermanentToRecipient(Box<Permanents>, Box<SingleDamageRecipient>),
   NextTimeDamageWouldBeDealtThisTurnByPermanent(Box<Permanent>),
@@ -6379,7 +6381,7 @@ pub enum Player {
   OpponentToTheLeftOfYou,
   OwnerOfDeadPermanent,
   OwnerOfExiledCard(Box<CardInExile>),
-  OwnerOfGraveyrdCard(Box<CardInGraveyards>),
+  OwnerOfCardInGraveyards(Box<CardInGraveyards>),
   OwnerOfPermanent(Box<Permanent>),
   OwnerOfTargetPermanent,
   PlayerAction_ThatPlayer,
@@ -6724,7 +6726,6 @@ pub enum Spells {
   WasCastForItsWarpCost,
   WasCastUsingTeamwork,
   DoesntHaveAbility(CheckHasable),
-  DoesntShareANameWithACardInPlayersLibrary(Box<Player>),
   HasAbility(CheckHasable),
   ManaSpentIsLessThanManaValue,
   HasAnAdventure,
@@ -6764,7 +6765,6 @@ pub enum Spells {
   SharesACardtypeWithSpell(Box<Spell>),
   SharesACardtypeWithTopOfAnyPlayersLibrary(Box<Players>),
   SharesAColorWith(Color),
-  SharesAColorWithACardInPlayersGraveyard(Box<Cards>, Box<Player>),
   SharesAColorWithAPermanent(Box<Permanents>),
   SharesAColorWithExiledCard(Box<CardInExile>),
   SharesAColorWithSpell(Box<Spell>),
@@ -6780,6 +6780,9 @@ pub enum Spells {
   SharesANameWithCardInPlayersGraveyard(Box<Cards>, Box<Player>),
   SharesANameWithExiled(Box<CardInExile>),
   SharesANameWithPermanent(Box<Permanent>),
+  SharesACreatureTypeWithACardInLibraries(Box<CardsInLibrary>),
+  SharesACreatureTypeWithAPermanent(Box<Permanents>),
+  SharesACreatureTypeWithACardInGraveyards(Box<CardsInGraveyards>),
   SharesANameWithTheCardRevealedThisWay,
   ToughnessIs(Box<Comparison>),
   AdditionalCostWasPaid,
@@ -8106,6 +8109,7 @@ pub enum CardsInLibrary {
   DoesntShareANameWithSpell(Box<Spell>),
 
   OwnedByAPlayer(Box<Players>),
+  InAPlayersLibrary(Box<Players>),
 
   RevealedFromLibraryThisWay,
   RevealedFromPlayersLibraryThisWay(Box<Player>),
@@ -8442,6 +8446,10 @@ pub enum PuttableInHand {
 #[ts(export)]
 #[cfg_attr(feature = "write_out_json", serde(tag = "_PuttableOnBattlefield", content = "args"))]
 pub enum PuttableOnBattlefield {
+  EachCardInExile(Box<CardsInExile>),
+  EachCardOfTypeMilledThis(Box<CardsInLibrary>),
+  TheTopNumberCardsOfPlayersLibrary(Box<GameNumber>, Box<Player>),
+
   UptoNumberGroupCardsInGraveyards(Box<GameNumber>, Box<CardsInGraveyards>, Box<GroupFilter>),
   TheCardsOfTypeRevealedFromTheTopOfTheLibraryThisWay(Box<CardsInLibrary>),
   AnyNumberOfCardsFromLibrary(Box<CardsInLibrary>),
@@ -9138,7 +9146,6 @@ pub enum Action {
   Bolster(Box<GameNumber>),
   BoonDealsDamage(Boon, Box<GameNumber>, Box<DamageRecipient>),
   CastACopiedCardWithoutPaying,
-  CastASpellAndMaySpendManaAsThoughAnyTypeToCast(Box<Spells>),
   CastASpellDrawnThisWayWithoutPaying,
   CastASpellFromAPlayersGraveyardWithoutPayingIntoExile(Box<Spells>, Box<Players>),
   CastASpellFromExile(Box<Spells>, CardsInExile),
@@ -9872,17 +9879,14 @@ pub enum Action {
   PutEachCardInGraveyardOntoBottomOfLibraryInRandomOrder(Box<Cards>),
   PutEachCardOfTypeMilledThisWayIntoHand(Box<Cards>),
   PutEachCardOfTypeMilledThisWayOntoTheBattlefield(Box<CardsInLibrary>, Vec<EnterFlag>),
-  PutEachCardOfTypeMilledThisWayOntoTheBattlefieldAsFaceDownArtifactCreatures(Box<Cards>, PT, CreatureType),
   PutEachCommanderFromCommandZoneIntoHand(Commanders),
   PutEachCommanderFromCommandZoneOntoBattlefield(Commanders, Vec<EnterFlag>),
   PutEachCommanderFromGraveyardIntoHand,
   PutEachExiledCardOnTheBottomOfTheirOwnersLibraryInARandomOrder(Box<CardsInExile>),
   PutEachExiledCardOnTheBottomOfTheirOwnersLibraryInAnyOrder(Box<CardsInExile>),
   PutEachExiledCardOntoTheBattlefield(CardsInExile, Vec<EnterFlag>),
-  PutEachExiledCardOntoTheBattlefieldFaceDownAsAnArtifactCreature(CardsInExile, PT, CreatureType),
   PutEachGraveyardCardIntoHand(Box<CardsInGraveyards>),
   PutEachGraveyardCardOntoBattlefield(Box<CardsInGraveyards>, Vec<EnterFlag>),
-  PutEachGraveyardCardOntoBattlefieldFaceDownAsAnArtifactCreature(Box<CardsInGraveyards>, Vec<EnterFlag>, PT, CreatureType),
   PutEachPermanentInOwnersLibraryNthFromTheTop(Box<Permanents>, Box<GameNumber>),
   PutEachPermanentIntoItsOwnersHand(Box<Permanents>),
   PutEachPermanentOnBottomOfOwnersLibraryInOrderOfOwnersChoice(Box<Permanents>),
@@ -9925,7 +9929,6 @@ pub enum Action {
   PutTheTopCardOfPlayersLibraryInGraveyard(Box<Player>),
   PutTheTopCardOfPlayersLibraryOnTheBottomOfTheirLibrary(Box<Player>),
   PutTheTopNumberCardsOfLibraryInHand(Box<GameNumber>),
-  PutTheTopNumberCardsOfPlayersLibraryOntoBattlefieldAsFaceDownArtifactCreatures(Box<GameNumber>, PT, CreatureType),
   PutTopCardOfLibraryOfTypeOnBattlefield(Box<Cards>, Vec<EnterFlag>),
   PutTopOfLibraryInGraveyard,
   PutTopOfLibraryInHand,
@@ -10429,6 +10432,7 @@ pub enum DistributedTarget {
   AnyNumberOfAnyTargets,
   BetweenOneAndNumberAnyTargets(Box<GameNumber>),
   UptoNumberTargetPermanents(Box<GameNumber>, Box<Permanents>),
+  UptoNumberTargetPermanentsOfPlayersChoice(Box<GameNumber>, Box<Permanents>, Box<Player>),
 }
 
 #[derive(Clone, Debug, serde::Deserialize, serde::Serialize, bincode::Encode, bincode::Decode, ts_rs::TS)]
@@ -10436,6 +10440,7 @@ pub enum DistributedTarget {
 #[cfg_attr(feature = "write_out_json", serde(tag = "_Distribution", content = "args"))]
 pub enum Distribution {
   DistributeNumberAmongAnyTargets(Box<GameNumber>),
+  DistributeNumberAmongTargetsOfPlayersChoice(Box<GameNumber>, Box<Player>),
   DistributeNumberAmongTargets(Box<GameNumber>),
   IfElse(Condition, Box<Distribution>, Box<Distribution>),
 }
@@ -10558,6 +10563,8 @@ pub enum SpellEffect {
   EntersWithLayerEffectUntil(Vec<LayerEffect>, Box<Expiration>),
   WebSlinging(Box<Cost>),
   AdjustPT(i32, i32),
+
+  MaySpendManaAsThoughAnyTypeToCast,
 
   Assist,
   ReplaceCreatureTypeVariableWithNewCreatureTypeVariable(CreatureTypeVariable, CreatureTypeVariable),

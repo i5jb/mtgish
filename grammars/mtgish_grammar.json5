@@ -326,12 +326,21 @@
   },
 
   "{{PUTTABLE_ON_BATTLEFIELD}}": {
+    // Cards in Graveyards
     "CardInGraveyards({{CARD_IN_GRAVEYARDS}})": "",
     "EachCardInGraveyards({{CARDS_IN_GRAVEYARDS}})": "",
     "ACardInGraveyards({{CARDS_IN_GRAVEYARDS}})": "",
     "UptoNumberGroupCardsInGraveyards({{NUMBER}}, {{CARDS_IN_GRAVEYARDS}}, {{GROUP_FILTER}})": "",
     "AnyNumberOfGroupCardsInGraveyards({{CARDS_IN_GRAVEYARDS}}, {{GROUP_FILTER}})": "",
 
+    // Cards in Libraries
+    "TheTopNumberCardsOfPlayersLibrary({{NUMBER}}, {{PLAYER}})": "",
+
+    // Cards in Exile
+    "EachCardInExile({{CARDS_IN_EXILE}})": "",
+
+    // Cards in Public Zones
+    "EachCardOfTypeMilledThis({{CARDS_IN_LIBRARY}})": "",
     "Trigger_ThatSacrificedCard": ""
   },
   "{{PUTTABLE_ON_BATTLEFIELD_LIST}}": {
@@ -407,7 +416,7 @@
     "PutEachCommanderFromCommandZoneOntoBattlefield({{COMMANDER_FILTER}}, {{ENTER_FLAGS}})": "",
     "PutEachExiledCardOntoTheBattlefield({{CARDS_IN_EXILE}}, {{ENTER_FLAGS}})": "",
     "PutEachGraveyardCardOntoBattlefield({{CARDS_IN_GRAVEYARDS}}, {{ENTER_FLAGS}})": "",
-    "PutEachGraveyardCardOntoBattlefieldFaceDownAsAnArtifactCreature({{GRAVEYARD_CARDS}}, {{ENTER_FLAGS}}, {{PT}}, {{ZOMBIE}})": "",
+    //"PutEachGraveyardCardOntoBattlefieldFaceDownAsAnArtifactCreature({{GRAVEYARD_CARDS}}, {{ENTER_FLAGS}}, {{PT}}, {{ZOMBIE}})": "",
     "PutExiledCardOntoBattlefield({{CARD_IN_EXILE}}, {{ENTER_FLAGS}})": "",
     "PutGraveyardCardIntoHandOrOntoBattlefield({{CARD_IN_GRAVEYARDS}}, {{ENTER_FLAGS}})": "",
     "PutGraveyardCardOntoBattlefield({{CARD_IN_GRAVEYARDS}}, {{ENTER_FLAGS}})": "",
@@ -1207,12 +1216,10 @@
     "PutEachCardFromAnteInGraveyard(OwnedByAPlayer({{PLAYERS}}))": "",
     "PutEachCardInGraveyardOntoBottomOfLibraryInRandomOrder({{CARDS}})": "",
     "PutEachCardOfTypeMilledThisWayIntoHand({{CARDS}})": "",
-    "PutEachCardOfTypeMilledThisWayOntoTheBattlefieldAsFaceDownArtifactCreatures({{CARDS}}, {{PT}}, {{ZOMBIE}})": "",
     "PutEachCommanderFromCommandZoneIntoHand({{COMMANDER_FILTER}})": "",
     "PutEachCommanderFromGraveyardIntoHand": "",
     "PutEachExiledCardOnTheBottomOfTheirOwnersLibraryInARandomOrder({{CARDS_IN_EXILE}})": "",
     "PutEachExiledCardOnTheBottomOfTheirOwnersLibraryInAnyOrder({{CARDS_IN_EXILE}})": "",
-    "PutEachExiledCardOntoTheBattlefieldFaceDownAsAnArtifactCreature({{CARDS_IN_EXILE}}, {{PT}}, {{ZOMBIE}})": "",
     "PutEachGraveyardCardIntoHand({{CARDS_IN_GRAVEYARDS}})": "",
     "PutEachPermanentInOwnersLibraryNthFromTheTop({{PERMANENTS}}, {{NUMBER}})": "",
     "PutEachPermanentIntoItsOwnersHand({{PERMANENTS}})": "",
@@ -1247,7 +1254,7 @@
     "PutTheTopCardOfPlayersLibraryInGraveyard({{PLAYER}})": "",
     "PutTheTopCardOfPlayersLibraryOnTheBottomOfTheirLibrary({{PLAYER}})": "",
     "PutTheTopNumberCardsOfLibraryInHand({{NUMBER}})": "",
-    "PutTheTopNumberCardsOfPlayersLibraryOntoBattlefieldAsFaceDownArtifactCreatures({{NUMBER}}, {{PT}}, {{ZOMBIE}})": "",
+    //"PutTheTopNumberCardsOfPlayersLibraryOntoBattlefieldAsFaceDownArtifactCreatures({{NUMBER}}, {{PT}}, {{ZOMBIE}})": "",
     "PutTopOfLibraryInGraveyard": "",
     "PutTopOfLibraryInHand": "",
     "PutTopOfLibraryOnBottomOfLibrary": "",
@@ -1749,6 +1756,7 @@
     "Not({{CARDS_IN_LIBRARY}})": "",
 
     "OwnedByAPlayer({{PLAYERS}})": "", // Only used when searching library and outside game
+    "InAPlayersLibrary({{PLAYERS}})": "",
 
     "AnyCardInLibrary": "",
 
@@ -2953,7 +2961,7 @@
     "NextAmountOfDamageThatWouldBeDealtThisTurnToRecipient({{NUMBER}}, {{SINGLE_DAMAGE_RECIPIENT_FILTER}})": "",
     "NextDistributedDamageThisTurn": "",
     "NextTimeCombatDamageWouldBeDealtThisTurnByCreature({{PERMANENT}})": "",
-    "NextTimeCombatDamageWouldBeDealtThisTurnByCreatureToAnyNumberOfRecipients({{PERMANENT}}, {{DAMAGE_RECIPIENTS_LIST}})": "",
+    "NextTimeCombatDamageWouldBeDealtThisCombatByCreatureToAnyNumberOfRecipients({{PERMANENT}}, {{DAMAGE_RECIPIENTS_LIST}})": "",
     "NextTimeCombatDamageWouldBeDealtThisTurnByCreatureToRecipient({{PERMANENT}}, {{SINGLE_DAMAGE_RECIPIENT_FILTER}})": "",
     "NextTimeDamageWouldBeDealtThisTurnByAPermanentToRecipient({{PERMANENTS}}, {{SINGLE_DAMAGE_RECIPIENT_FILTER}})": "",
     "NextTimeDamageWouldBeDealtThisTurnByPermanent({{PERMANENT}})": "",
@@ -4738,7 +4746,7 @@
     "NumPlayers_ThatPlayer": "",
     "OpponentToTheLeftOfYou": "",
     "OwnerOfDeadPermanent": "",
-    "OwnerOfGraveyrdCard({{CARD_IN_GRAVEYARDS}})": "",
+    "OwnerOfCardInGraveyards({{CARD_IN_GRAVEYARDS}})": "",
     "OwnerOfPermanent({{PERMANENT}})": "",
     "OwnerOfSpell({{SPELL}})": "",
     "OwnerOfTargetPermanent": "",
@@ -5232,6 +5240,7 @@
     "[EntersFaceDown, EntersUnderPlayersControl({{PLAYER}})]": "",
     "[MayActions([EntersFaceDown])]": "",
     "[EntersAsFaceDownArtifactCreature({{PT}}, {{ZOMBIE}}), EntersTapped]": "",
+    "[EntersAsFaceDownArtifactCreature({{PT}}, {{ZOMBIE}}), EntersUnderPlayersControl({{PLAYER}})]": "",
     "[EntersAsFaceDownCreatureWithAbilitiesAndNotedName({{PT}}, {{RULES}}, NameOfGraveyardCard({{CARD_IN_GRAVEYARDS}}))]": "",
     "[EntersUnderOwnersControl, EntersAsFaceDownLand({{SWAMP}})]": "",
 
@@ -5769,6 +5778,17 @@
     "TargetsPermanent({{PERMANENT}})": ""
   },
   "{{SPELLS}}": {
+    "AnySpell": "",
+
+    "And({{SPELLS_LIST}})": "",
+    "Or({{SPELLS_LIST}})": "",
+    "Not({{SPELLS}})": "",
+
+    "ExceptFor({{SPELLS}})": "", // FIXME: Remove this eventually
+    "Other({{SPELL}})": "",
+
+    "SingleSpell({{SPELL}})": "",
+
     "WasPrepared": "",
     "APlayerSpentManaToCastIt({{PLAYERS}})": "",
     "WasCastUsingTeamwork": "",
@@ -5778,17 +5798,13 @@
     "AmongCardsDrawByPlayerThisTurn({{PLAYER}})": "",
     "AnAmountOfManaFromPermanentSpentWasToCastIt({{COMPARISON}}, {{PERMANENTS}})": "",
     "AnAmountOfManaWasSpentToCastIt({{COMPARISON}})": "",
-    "And({{SPELLS_LIST}})": "",
-    "AnySpell": "",
     "CanTargetOnly({{PERMANENTS}})": "",
     "CastByAPlayer({{PLAYERS}})": "",
     "CastByPlayer({{PLAYER}})": "",
     "CastByPlayerFromHand({{PLAYER}}, {{PLAYER}})": "",
     "ControlledByAPlayer({{PLAYERS}})": "",
     "DoesntHaveAbility({{CHECK_HASABLE}})": "",
-    "DoesntShareANameWithACardInPlayersLibrary({{PLAYER}})": "",
     "DoesntTargetAPermanent({{PERMANENTS}})": "",
-    "ExceptFor({{SPELLS}})": "",
     "HasASingleTarget": "",
     "HasAbility({{CHECK_HASABLE}})": "",
     "HasAnAdventure": "",
@@ -5846,9 +5862,6 @@
     "ManaWasntSpentToCastIt({{MANA_PRODUCE_SYMBOL}})": "",
     "NoColoredManaWasSpentToCastIt": "",
     "NoManaWasSpentToCastIt": "",
-    "Not({{SPELLS}})": "",
-    "Or({{SPELLS_LIST}})": "",
-    "Other({{SPELL}})": "",
     "OwnedByAPlayer({{PLAYERS}})": "",
     "NotInAPlayersStartingDeck({{PLAYERS}})": "",
     "PlayerChoseAPermanentAsCast({{PLAYER}}, {{PERMANENTS}})": "",
@@ -5858,30 +5871,32 @@
     "PowerIsLessThanToughness": "",
     "ProwlCostWasPaid": "",
     "Ref_TargetSpells": "",
+
     "SharesACardtypeWithAnExiledCard({{CARDS_IN_EXILE}})": "",
     "SharesACardtypeWithExiledCard({{CARD_IN_EXILE}})": "",
     "SharesACardtypeWithSpell({{SPELL}})": "",
     "SharesACardtypeWithTopOfAnyPlayersLibrary({{PLAYERS}})": "",
     "SharesAColorWith(TheChosenColors)": "",
-    "SharesAColorWithACardInPlayersGraveyard({{CARDS}}, {{PLAYER}})": "",
     "SharesAColorWithAPermanent({{PERMANENTS}})": "",
     "SharesAColorWithExiledCard({{CARD_IN_EXILE}})": "",
     "SharesAColorWithSpell({{SPELL}})": "",
+    "SharesACreatureTypeWithACardInGraveyards({{CARDS_IN_GRAVEYARDS}})": "",
+    "SharesACreatureTypeWithACardInLibraries({{CARDS_IN_LIBRARY}})": "",
+    "SharesACreatureTypeWithAPermanent({{PERMANENTS}})": "",
     "SharesACreatureTypeWithPermanent({{PERMANENT}})": "",
     "SharesACreatureTypeWithYourCommander": "",
     "SharesAManaValueWithExiledCard({{CARD_IN_EXILE}})": "",
     "SharesAManaValueWithSpell({{SPELL}})": "",
     "SharesANameOriginallyPrintedInArabianNights": "",
+    "SharesANameWithAGraveyardCard({{CARDS_IN_GRAVEYARDS}})": "",
+    "SharesANameWithAnExiled({{CARDS_IN_EXILE}})": "",
     "SharesANameWithAPermanent({{PERMANENTS}})": "",
     "SharesANameWithASpellCastThisTurn": "",
-    "SharesANameWithAnExiled({{CARDS_IN_EXILE}})": "",
     "SharesANameWithCardInPlayersGraveyard({{CARDS}}, {{PLAYER}})": "",
-    "SharesANameWithAGraveyardCard({{CARDS_IN_GRAVEYARDS}})": "",
     "SharesANameWithExiled({{CARD_IN_EXILE}})": "",
     "SharesANameWithPermanent({{PERMANENT}})": "",
-    //"SharesANameWithSpell({{SPELL}})": "",
     "SharesANameWithTheCardRevealedThisWay": "",
-    "SingleSpell({{SPELL}})": "",
+
     "SneakCostWasPaid": "",
     "SnowManaOfSpellsColorWasSpentToCastIt": "",
     "SurgeCostWasPaid": "",
@@ -6387,6 +6402,7 @@
     "TargetedDistributed([UptoNumberAnyTargets({{NUMBER}}), TargetPlayer({{PLAYERS}})], DistributeNumberAmongAnyTargets({{NUMBER}}), {{TOP_LEVEL_ACTIONS}})": "",
     "TargetedDistributed([UptoNumberAnyTargets({{NUMBER}})], DistributeNumberAmongTargets({{NUMBER}}), {{TOP_LEVEL_ACTIONS}})": "",
     "TargetedDistributed([TargetPermanent({{PERMANENTS}}), UptoNumberTargetPermanents({{NUMBER}}, {{PERMANENTS}})], DistributeNumberAmongTargets({{NUMBER}}), {{TOP_LEVEL_ACTIONS}})": "",
+    "TargetedDistributed([UptoNumberTargetPermanentsOfPlayersChoice({{NUMBER}}, {{PERMANENTS}}, {{PLAYER}})], DistributeNumberAmongTargetsOfPlayersChoice({{NUMBER}}, {{PLAYER}}), {{TOP_LEVEL_ACTIONS}})": "",
     "TargetedDistributed([UptoNumberTargetPermanents({{NUMBER}}, {{PERMANENTS}})], DistributeNumberAmongTargets({{NUMBER}}), {{TOP_LEVEL_ACTIONS}})": "",
     "TargetedDistributed([UptoNumberTargetPermanents({{NUMBER}}, {{PERMANENTS}})], IfElse({{CONDITION}}, DistributeNumberAmongTargets({{NUMBER}}), DistributeNumberAmongTargets({{NUMBER}})), {{TOP_LEVEL_ACTIONS}})": "",
     "Targeted_DifferentTargets({{TARGET_LIST}}, {{TOP_LEVEL_ACTIONS}})": "",
@@ -7752,7 +7768,7 @@
     "IncreaseSpellCostForEach({{SPELLS}}, {{COST}}, {{NUMBER}})": "",
     "IncreaseSpellCostForEachTarget({{SPELLS}}, {{COST}})": "",
     "LifeTotalCantChange": "",
-    "MayActionOnce(CastASpellAndMaySpendManaAsThoughAnyTypeToCast({{SPELLS}}))": "",
+    "MayAddCastEffectToASpellOnce(AnySpell, [MaySpendManaAsThoughAnyTypeToCast])": "",
     "MayActionOnce(CastASpellFromExile({{SPELLS}}, {{CARDS_IN_EXILE}}))": "",
     "MayActionOnce(CastASpellFromExileWithEffect({{SPELLS}}, {{CARDS_IN_EXILE}}, {{SPELL_EFFECT_LIST}}))": "",
     "MayActionOnce(CastASpellFromExileWithoutPaying({{SPELLS}}, {{CARDS_IN_EXILE}}))": "",
@@ -7769,6 +7785,7 @@
     "MayActivateLoyaltyAbilityOfPlanewalkerAnAdditionalTime({{PERMANENT}})": "",
     "MayActivateLoyaltyAbilityOfPlanewalkersAnAdditionalTime({{PERMANENTS}})": "",
     "MayAttackOnlyPlayerOrPlaneswalkersControlledBy({{PLAYER}})": "",
+    "MayCastASpellFromAmongCardsInGraveyardsAndMaySpendManaAsThoughAnyColorToCastOnce({{SPELLS}}, {{CARDS_IN_GRAVEYARDS}})": "",
     "MayCastASpellForAlternateCostOnceDuringEachPlayersTurn({{SPELLS}}, {{COST}}, {{PLAYERS}})": "",
     "MayCastASpellFromAmongCardsInPlayersGraveyardOnceEachTurn({{SPELLS}}, {{CARDS_IN_GRAVEYARDS}}, {{PLAYER}})": "",
     "MayCastASpellOfEachPermanentFromAmongCardsInGraveyardsOnceEachTurn({{CARDS_IN_GRAVEYARDS}})": "",
@@ -7777,7 +7794,6 @@
     "MayCastASpellFromAmongExiledCardsAndMaySpendManaAsThoughAnyTypeToCastOnceEachPlayersTurn({{SPELLS}}, {{CARDS_IN_EXILE}}, {{PLAYER}})": "",
     "MayCastASpellFromAmongExiledCardsWithEffect({{SPELLS}}, {{CARDS_IN_EXILE}}, {{SPELL_EFFECT_LIST}})": "",
     "MayCastASpellFromGraveyard({{SPELLS}}, {{PLAYER}})": "",
-    "MayCastASpellFromGraveyardIntoExileAndMaySpendManaAsThoughAnyColorToCastOnce({{SPELLS}}, {{PLAYER}})": "",
     "MayCastASpellFromGraveyardIntoExileWithAdditionalCostOnceEachPlayersTurn({{SPELLS}}, {{ACTION_LIST}}, {{PLAYER}})": "",
     "MayCastASpellFromGraveyardOnceEachPlayersTurn({{SPELLS}}, {{PLAYER}})": "",
     "MayCastASpellFromGraveyardWithAdditionalCostOnceEachPlayersTurn({{SPELLS}}, {{COST}}, {{PLAYER}})": "",

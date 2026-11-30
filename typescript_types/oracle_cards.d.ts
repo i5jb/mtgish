@@ -1941,6 +1941,7 @@ type CardsInLibrary =
 | { "_CardsInLibrary": "SharesANameWithGraveyardCard", "args": CardInGraveyards }
 | { "_CardsInLibrary": "DoesntShareANameWithSpell", "args": Spell }
 | { "_CardsInLibrary": "OwnedByAPlayer", "args": Players }
+| { "_CardsInLibrary": "InAPlayersLibrary", "args": Players }
 | { "_CardsInLibrary": "RevealedFromLibraryThisWay" }
 | { "_CardsInLibrary": "RevealedFromPlayersLibraryThisWay", "args": Player }
 | { "_CardsInLibrary": "CanEnchantPermanent", "args": Permanent }
@@ -3463,9 +3464,11 @@ type DistributedTarget =
 | { "_DistributedTarget": "UptoNumberAnyTargets", "args": GameNumber }
 | { "_DistributedTarget": "AnyNumberOfAnyTargets" }
 | { "_DistributedTarget": "BetweenOneAndNumberAnyTargets", "args": GameNumber }
-| { "_DistributedTarget": "UptoNumberTargetPermanents", "args": [GameNumber, Permanents] };
+| { "_DistributedTarget": "UptoNumberTargetPermanents", "args": [GameNumber, Permanents] }
+| { "_DistributedTarget": "UptoNumberTargetPermanentsOfPlayersChoice", "args": [GameNumber, Permanents, Player] };
 type Distribution =
 | { "_Distribution": "DistributeNumberAmongAnyTargets", "args": GameNumber }
+| { "_Distribution": "DistributeNumberAmongTargetsOfPlayersChoice", "args": [GameNumber, Player] }
 | { "_Distribution": "DistributeNumberAmongTargets", "args": GameNumber }
 | { "_Distribution": "IfElse", "args": [Condition, Distribution, Distribution] };
 type DoorInfo =
@@ -3773,6 +3776,7 @@ type FutureEventPreventDamage =
 | { "_FutureEventPreventDamage": "NextAmountOfCombatDamageThatWouldBeDealtThisTurnToRecipient", "args": [GameNumber, SingleDamageRecipient] }
 | { "_FutureEventPreventDamage": "NextTimeCombatDamageWouldBeDealtThisTurnByCreature", "args": Permanent }
 | { "_FutureEventPreventDamage": "NextTimeCombatDamageWouldBeDealtThisTurnByCreatureToAnyNumberOfRecipients", "args": [Permanent, DamageRecipientsList] }
+| { "_FutureEventPreventDamage": "NextTimeCombatDamageWouldBeDealtThisCombatByCreatureToAnyNumberOfRecipients", "args": [Permanent, DamageRecipientsList] }
 | { "_FutureEventPreventDamage": "NextTimeCombatDamageWouldBeDealtThisTurnByCreatureToRecipient", "args": [Permanent, SingleDamageRecipient] }
 | { "_FutureEventPreventDamage": "NextTimeDamageWouldBeDealtThisTurnByAPermanentToRecipient", "args": [Permanents, SingleDamageRecipient] }
 | { "_FutureEventPreventDamage": "NextTimeDamageWouldBeDealtThisTurnByPermanent", "args": Permanent }
@@ -5683,7 +5687,7 @@ type Player =
 | { "_Player": "OpponentToTheLeftOfYou" }
 | { "_Player": "OwnerOfDeadPermanent" }
 | { "_Player": "OwnerOfExiledCard", "args": CardInExile }
-| { "_Player": "OwnerOfGraveyrdCard", "args": CardInGraveyards }
+| { "_Player": "OwnerOfCardInGraveyards", "args": CardInGraveyards }
 | { "_Player": "OwnerOfPermanent", "args": Permanent }
 | { "_Player": "OwnerOfTargetPermanent" }
 | { "_Player": "PlayerAction_ThatPlayer" }
@@ -5734,6 +5738,8 @@ type Player =
 type PlayerEffect =
 | { "_PlayerEffect": "CantGetCounters" }
 | { "_PlayerEffect": "CantGetCountersOfType", "args": CounterType }
+| { "_PlayerEffect": "MayAddCastEffectToASpellOnce", "args": [Spells, Array<SpellEffect>] }
+| { "_PlayerEffect": "MayCastASpellFromAmongCardsInGraveyardsAndMaySpendManaAsThoughAnyColorToCastOnce", "args": [Spells, CardsInGraveyards] }
 | { "_PlayerEffect": "MayCastExiledCardForAlternateCostIf", "args": [CardInExile, Cost, Condition] }
 | { "_PlayerEffect": "MayPlayALandFromAmongCardsInGraveyardsOnceEachTurn", "args": CardsInGraveyards }
 | { "_PlayerEffect": "MayCastASpellFromAmongCardsInGraveyardsOnceEachTurn", "args": [Spells, CardsInGraveyards] }
@@ -6400,6 +6406,9 @@ type PuttableInHand =
 | { "_PuttableInHand": "Trigger_ThatDiscardedCard" }
 | { "_PuttableInHand": "ConjuredDuplicateOfPermanent", "args": Permanent };
 type PuttableOnBattlefield =
+| { "_PuttableOnBattlefield": "EachCardInExile", "args": CardsInExile }
+| { "_PuttableOnBattlefield": "EachCardOfTypeMilledThis", "args": CardsInLibrary }
+| { "_PuttableOnBattlefield": "TheTopNumberCardsOfPlayersLibrary", "args": [GameNumber, Player] }
 | { "_PuttableOnBattlefield": "UptoNumberGroupCardsInGraveyards", "args": [GameNumber, CardsInGraveyards, GroupFilter] }
 | { "_PuttableOnBattlefield": "TheCardsOfTypeRevealedFromTheTopOfTheLibraryThisWay", "args": CardsInLibrary }
 | { "_PuttableOnBattlefield": "AnyNumberOfCardsFromLibrary", "args": CardsInLibrary }
@@ -7645,6 +7654,7 @@ type SpellEffect =
 | { "_SpellEffect": "EntersWithLayerEffectUntil", "args": [Array<LayerEffect>, Expiration] }
 | { "_SpellEffect": "WebSlinging", "args": Cost }
 | { "_SpellEffect": "AdjustPT", "args": [number, number] }
+| { "_SpellEffect": "MaySpendManaAsThoughAnyTypeToCast" }
 | { "_SpellEffect": "Assist" }
 | { "_SpellEffect": "ReplaceCreatureTypeVariableWithNewCreatureTypeVariable", "args": [CreatureTypeVariable, CreatureTypeVariable] }
 | { "_SpellEffect": "ResolvesIntoExileInsteadOfGraveyardWithACounter", "args": CounterType }
@@ -7806,6 +7816,9 @@ type Spells =
 | { "_Spells": "SharesANameWithCardInPlayersGraveyard", "args": [Cards, Player] }
 | { "_Spells": "SharesANameWithExiled", "args": CardInExile }
 | { "_Spells": "SharesANameWithPermanent", "args": Permanent }
+| { "_Spells": "SharesACreatureTypeWithACardInLibraries", "args": CardsInLibrary }
+| { "_Spells": "SharesACreatureTypeWithAPermanent", "args": Permanents }
+| { "_Spells": "SharesACreatureTypeWithACardInGraveyards", "args": CardsInGraveyards }
 | { "_Spells": "SharesANameWithTheCardRevealedThisWay" }
 | { "_Spells": "ToughnessIs", "args": Comparison }
 | { "_Spells": "AdditionalCostWasPaid" }

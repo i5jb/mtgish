@@ -1,78 +1,108 @@
 [
-  "Bellowing Bruiser // Beat a Path",
-  "Abandon Reason",
-  "Abandon the Post",
-  "Abomination, Terrifying Titan",
-  "Ace, Fearless Rebel",
-  "Ajani Steadfast",
-  "Arni Slays the Troll",
-  "Back for More",
-  "Boros Battleshaper",
-  "Burning Sun's Fury",
-  "Burrog Barrage",
-  "Chandra, Hope's Beacon",
-  "Chandra, the Firebrand",
-  "Coordinated Assault",
-  "Craig Boone, Novac Guard",
-  "Cutthroat Maneuver",
-  "Daring Discovery",
-  "Dauntless Onslaught",
-  "Demonic Junker",
-  "Disorienting Choice",
-  "Dragonspark Reactor",
-  "Earth Rumble",
-  "Everything Pizza",
-  "Fear of Immobility",
-  "Gargos, Vicious Watcher",
-  "Ghost of Ramirez DePietro",
-  "Ghostform",
-  "Ghostly Keybearer",
-  "Gold Rush",
-  "Jeska, Thrice Reborn",
-  "Jon Irenicus, Shattered One",
-  "Lethal Protection",
-  "Markov Enforcer",
-  "Meltstrider's Resolve",
-  "Mischief and Mayhem",
-  "Nahiri's Stoneblades",
-  "Nightbird's Clutches",
-  "Nissa's Judgment",
-  "Novel Nunchaku",
-  "Obuun, Mul Daya Ancestor",
-  "Panic Attack",
-  "Pitiless Fists",
-  "Press the Advantage",
-  "Primal Might",
-  "Rally the Monastery",
-  "Reasonable Doubt",
-  "River's Grasp",
-  "Season of the Bold",
-  "Seize Opportunity",
-  "Stunning Shot",
-  "Subtlety",
-  "Summon: Kujata",
-  "Summon: Magus Sisters",
-  "Surly Badgersaur",
-  "Talion's Throneguard",
-  "Terastodon",
-  "The Balrog of Moria",
-  "Thorn Mammoth",
-  "Unearthly Blizzard",
-  "Venom Blast",
-  "Voldaren Ambusher",
-  "Warbriar Blessing",
-  "You Come to the Gnoll Camp",
-  "Baldur's Gate Wilderness",
-  "The Doctor's Childhood Barn",
-  "There Is No Refuge",
-  "Aang, Swift Savior // Aang and La, Ocean's Fury",
-  "Huntmaster of the Fells // Ravager of the Fells",
-  "Oko, Lorwyn Liege // Oko, Shadowmoor Scion",
-  // Fixed previously - 8574fbd8163c389b8e8577cb25206a1da50d417d
-  "Abigale, Eloquent First-Year",
-  "Lizard, Connors's Curse",
-  // Fixed previously - bdac5ca64c01f1acb02405839e3633c98c48bcf3
-  "Cost of Brilliance",
+  "Decadent Drago // Expensive Taste", // #319 - DONE
+  "Angelic Aberration", // #322 - DONE
+  "Anya, Merciless Angel", // #309 - DONE
+  "Apathy", // #304 - DONE
+  "Ardoz, Cobbler of War", // Combined triggers
+  "Arvinox, the Mind Flail", // #318 - DONE
+  "Benevolent Blessing", // #323 - DONE
+  "Blighted Nightmare", // Missed ActivateOnlyAsASorcery (#306)
+  "Blinkmoth Urn", // #306 - DONE
+  "Blood Clock", // #307 - DONE
+  "Canyon Vaulter", // #306 - DONE
+  "Cheering Crowd", // #307 - DONE
+  "Coveted Falcon", // #315 - DONE
+  "Cruel Reality", // #307 - DONE
+  "Cybership", // #312 - DONE
+  "Dance of the Dead", // #304 - DONE
+  "Death in Heaven", // #312 - DONE
+  "Decree of Annihilation", // #315 - DONE
+  "Desynchronization", // #317 - DONE
+  "Elder Brain", // #318 - DONE
+  "Emrakul, the Aeons Torn", // Fix misspelling of OwnerOfGraveyrdCard -> OwnerOfCardInGraveyards
+  "Endless Detour", // #311 - DONE
+  "Evolving Adaptive", // #322 - DONE
+  "Expedited Inheritance", // #320 - DONE
+  "Expose the Culprit", // #320 - DONE
+  "Extirpate", // Fix misspelling of OwnerOfGraveyrdCard -> OwnerOfCardInGraveyards
+  "Favor of the Mighty", // Minor cleanup of APermanentWithTheHighestManaValue
+  "Focus Fire", // #315 - DONE
+  "Fraying Line", // #307 - DONE
+  "Funeral Pyre", // Fix misspelling of OwnerOfGraveyrdCard -> OwnerOfCardInGraveyards
+  "Geth, Lord of the Vault", // Fix misspelling of OwnerOfGraveyrdCard -> OwnerOfCardInGraveyards
+  "Guild Summit", // #323 - DONE
+  "Gyrus, Waker of Corpses", // #316 - DONE
+  "Haktos the Unscarred", // #317 - DONE
+  "Hama, the Bloodbender", // #315 - DONE
+  "High Score", // #324 - DONE
+  "Highcliff Felidar", // #324 - DONE
+  "Infernal Genesis", // #307 - DONE
+  "Iridian Maelstrom", // #317 - DONE
+  "Jackdaw Savior", // #316 - DONE
+  "Jasmine Boreal of the Seven", // #323 - DONE
+  "Katara, Water Tribe's Hope", // #306 - DONE
+  "Katsumasa, the Animator", // #317 - DONE
+  "Kozilek, Butcher of Truth", // Fix misspelling of OwnerOfGraveyrdCard -> OwnerOfCardInGraveyards
+  "Lizard, Connors's Curse ", // #305 - DONE
+  "Menagerie Curator", // #314 - DONE
+  "Mentor's Guidance", // #315 - DONE
+  "Might Makes Right", // #324 - DONE
+  "Minas Tirith Garrison", // #323 - DONE
+  "Mirror of the Forebears", // #323 - DONE
+  "Molten Lavamancer", // #306 - DONE
+  "Monument to Perfection", // #324 - DONE
+  "Mordant Dragon", // #323 - DONE
+  "Noble Banneret", // #323 - DONE
+  "North Star", // #318 - DONE
+  "Nurgle's Conscription", // Fix misspelling of OwnerOfGraveyrdCard -> OwnerOfCardInGraveyards
+  "Oko, the Trickster", // #313 - DONE
+  "Opal-Eye, Konda's Yojimbo", // #313 - DONE
+  "Orzhov Advokist", // #323 - DONE
+  "Padeem, Consul of Innovation", // Minor cleanup of APermanentWithTheHighestManaValue
+  "Paralyze", // #304 - DONE
+  "Paroxysm", // #304 - DONE
+  "Peer Pressure", // Clarify ControlsMorePermanentsThanEachPlayer (#310)
+  "Penregon Besieged", // #324 - DONE
+  "Pharika, God of Affliction", // Fix misspelling of OwnerOfGraveyrdCard -> OwnerOfCardInGraveyards
+  "Phytotitan", // Fix misspelling of OwnerOfGraveyrdCard -> OwnerOfCardInGraveyards
+  "Primal Empathy", // #324 - DONE
+  "Providence of Night", // #315 - DONE
+  "Purging Scythe", // #324 - DONE
+  "Radagast the Brown", // #317 - DONE
+  "Reckless Velocitaur", // #306 - DONE
+  "Ria Ivor, Bane of Bladehold", // #313 - DONE
+  "Scrap Trawler", // #316 - DONE
+  "Shaun, Father of Synths", // #323 - DONE
+  "Sheoldred's Assimilator", // #320 - DONE
+  "Sleep", // #308 - DONE
+  "Slime Against Humanity", // #315 - DONE
+  "Surgical Extraction", // Fix misspelling of OwnerOfGraveyrdCard -> OwnerOfCardInGraveyards
+  "Swine Rebellion", // #324 - DONE
+  "Szat's Will", // #324 - DONE
+  "Telim'Tor's Edict", // Add Null-op IsPermanent to match english
+  "The Cyber-Controller", // #312 - DONE
+  "Thirsting Axe", // #317 - DONE
+  "Tifa, Martial Artist", // #306 - DONE
+  "Trade Secrets", // #320 - DONE
+  "Trial of Agony", // #323 - DONE
+  "Ulamog, the Infinite Gyre", // Fix misspelling of OwnerOfGraveyrdCard -> OwnerOfCardInGraveyards
+  "Volo, Guide to Monsters", // #314 - DONE
+  "Vraska, Betrayal's Sting", // #316 - DONE
+  "Wheel of Misfortune", // #321 - DONE
+  "Whispersteel Dagger", // #318 - DONE
+  "Wilhelt, the Rotcleaver", // #317 - DONE
+  "Woebringer Demon", // Change Unless(CostWasPaid, ...) to If(CostWasntPaid, ...) to match english
+  "Éomer of the Riddermark", // #324 - DONE
+  "Nezumi Graverobber //  Nighteyes the Desecrator", // Fix misspelling of OwnerOfGraveyrdCard -> OwnerOfCardInGraveyards
+  "Glimmervoid Basin", // #307 - DONE
+  "Grand Ossuary", // #323 - DONE
+  "The Moonbase", // Cleanup of AsFaceDownAsAnArtifactCreature style actions (#312)
+  "Discovery // Dispersal", // #324 - DONE
+  "Ludevic, Necrogenius // Olag, Ludevic's Hubris", // #324 - DONE
+  "Damping Engine", // #310 - REJECTED - Clarified meaning, fixed Peer Pressure instead
+  "Thoughtbound Primoc", // #310 - REJECTED - Clarified meaning, fixed Peer Pressure instead
+  "Wild Mammoth", // #310 - REJECTED - Clarified meaning, fixed Peer Pressure instead
+  "Not Forgotten", // #311 - REJECTED - Clarified meaning, fixed Endless Detour instead
 /*
   // Multi-player actions for cleanup
   "Acererak the Archlich",
