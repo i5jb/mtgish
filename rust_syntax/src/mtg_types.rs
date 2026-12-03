@@ -5266,7 +5266,6 @@ pub enum Permanents {
   HasAnArtSticker,
   HasAnAttachment(Box<Permanents>),
   HasBeenGoaded,
-  HasDealtDamageThisGame,
   HasExiledCards,
   HasExiledNumCards(Box<Comparison>),
   HasNoAbilities,
@@ -5485,7 +5484,7 @@ pub enum Permanents {
   WasCastByAPlayer(Box<Players>),
   WasCastForItsWarpCost,
   WasCastFromAPlayersGraveyard(Box<Players>),
-  WasCastFromTheirHand,
+  WasCastFromPlayersHand(Box<Player>),
   WasCastThisTurn,
   WasCastUsingWebSlinging,
   WasCrewedByACreatureThisTurn(Box<Permanents>),
@@ -6364,7 +6363,6 @@ pub enum Player {
   ControllerOfSpell(Box<Spell>),
   ControllerOfSpellOrAbility(SpellOrAbility),
   ControllerOfTargetPermanent,
-  ControllerOfTargetPermanent2,
   ControllerOfTargetSpell,
   ControllerOfTriggeredAbility(Ability),
   DealsDamage_ThatPlayer,
@@ -6665,7 +6663,6 @@ pub enum Players {
   WasDealtCombatDamageByPermanentThisTurn(Box<Permanent>),
   WasDealtCombatDamageThisTurn,
   WasDealtDamageByNumPermantsThisTurn(Box<Comparison>, Box<Permanents>),
-  WasDealtDamageByPermanentThisCombat(Box<Permanent>),
   WasDealtDamageByPermanentThisGame(Box<Permanent>),
   WasDealtDamageByPermanentThisTurn(Box<Permanent>),
   WasDealtDamageBySpellThisTurn(Box<Spells>),
@@ -7058,6 +7055,7 @@ pub enum SpellsAndAbilities {
   HasASingleTarget,
   HasOneOrMoreTargets,
   TargetsAPermanent(Box<Permanents>),
+  TargetsAPlayer(Box<Players>),
   TargetsOnlyASinglePermanentOrPlayer,
   TargetsPermanent(Box<Permanent>),
   TargetsPlayer(Box<Player>),
@@ -7115,10 +7113,19 @@ pub enum ActivatedAbilities {
 
 #[derive(Clone, Debug, serde::Deserialize, serde::Serialize, bincode::Encode, bincode::Decode, ts_rs::TS)]
 #[ts(export)]
+#[cfg_attr(feature = "write_out_json", serde(tag = "_AbilitySource", content = "args"))]
+pub enum AbilitySource {
+  ThisPermanentSource
+}
+
+#[derive(Clone, Debug, serde::Deserialize, serde::Serialize, bincode::Encode, bincode::Decode, ts_rs::TS)]
+#[ts(export)]
 #[cfg_attr(feature = "write_out_json", serde(tag = "_AbilitySources", content = "args"))]
 pub enum AbilitySources {
   And(Vec<AbilitySources>),
   Or(Vec<AbilitySources>),
+
+  Other(Box<AbilitySource>),
 
   IsAnOutlaw,
   IsCreatureType(CreatureType),
@@ -8149,6 +8156,7 @@ pub enum CardsInLibrary {
   IsNonSupertype(SuperType),
   IsNotNamed(NameFilter),
   IsPermanent,
+  IsHistoric,
   IsSpellType(SpellType),
   IsSupertype(SuperType),
   ManaValueIs(Box<Comparison>),
@@ -8259,8 +8267,6 @@ pub enum RevealTheTopNumberCardsOfLibraryAction {
   PutAGenericCardOnBottomOfLibrary,
   PutRemainingCardsInHand,
 
-  LoseLife(Box<GameNumber>),
-
   ForEachColorAmongPermanentsYouMayExileACardOfThatColorFoundThisWay(Box<Permanents>),
   PutAnyNumberOfFoundCardsOntoBattlefield(Vec<EnterFlag>),
   ChooseAPlayer(Box<Players>),
@@ -8346,6 +8352,8 @@ pub enum RevealTheTopNumberCardsOfLibraryAction {
 #[cfg_attr(feature = "write_out_json", serde(tag = "_AnteCards", content = "args"))]
 pub enum AnteCards {
   OwnedByAPlayer(Box<Players>),
+  And(Vec<AnteCards>),
+  Other(Box<AnteCard>),
 }
 
 #[derive(Clone, Debug, serde::Deserialize, serde::Serialize, bincode::Encode, bincode::Decode, ts_rs::TS)]
@@ -8447,19 +8455,25 @@ pub enum PuttableInHand {
 #[cfg_attr(feature = "write_out_json", serde(tag = "_PuttableOnBattlefield", content = "args"))]
 pub enum PuttableOnBattlefield {
   EachCardInExile(Box<CardsInExile>),
-  EachCardOfTypeMilledThis(Box<CardsInLibrary>),
-  TheTopNumberCardsOfPlayersLibrary(Box<GameNumber>, Box<Player>),
 
-  UptoNumberGroupCardsInGraveyards(Box<GameNumber>, Box<CardsInGraveyards>, Box<GroupFilter>),
-  TheCardsOfTypeRevealedFromTheTopOfTheLibraryThisWay(Box<CardsInLibrary>),
-  AnyNumberOfCardsFromLibrary(Box<CardsInLibrary>),
-  AnyNumberOfGroupCardsInGraveyards(Box<CardsInGraveyards>, Box<GroupFilter>),
-  ACardOfTypeFromLibrary(Box<CardsInLibrary>),
-  ACardInGraveyards(Box<CardsInGraveyards>),
-  EachCardInGraveyards(Box<CardsInGraveyards>),
+  EachCardOfTypeMilledThisWay(Box<CardsInLibrary>),
+
   CardInGraveyards(Box<CardInGraveyards>),
+  EachCardInGraveyards(Box<CardsInGraveyards>),
+
+  ACardInGraveyards(Box<CardsInGraveyards>),
+  UptoNumberGroupCardsInGraveyards(Box<GameNumber>, Box<CardsInGraveyards>, Box<GroupFilter>),
+  AnyNumberOfGroupCardsInGraveyards(Box<CardsInGraveyards>, Box<GroupFilter>),
+
   CardInHand(Box<CardInHand>),
+
+  AnyNumberOfCardsFromLibrary(Box<CardsInLibrary>),
+  ACardOfTypeFromLibrary(Box<CardsInLibrary>),
   TheTopCardOfLibrary,
+  TheTopNumberCardsOfPlayersLibrary(Box<GameNumber>, Box<Player>),
+  TheSpecificCardFromTheTopOfLibraryRevealedThisWay,
+  TheCardsOfTypeRevealedFromTheTopOfTheLibraryThisWay(Box<CardsInLibrary>),
+
   Trigger_ThatSacrificedCard,
 }
 
@@ -8941,6 +8955,13 @@ pub enum PerpetualEffected {
   Trigger_ThatSacrificedCard,
 }
 
+#[derive(Clone, Debug, serde::Deserialize, serde::Serialize, bincode::Encode, bincode::Decode, ts_rs::TS)]
+#[ts(export)]
+#[cfg_attr(feature = "write_out_json", serde(tag = "_PuttableInLibrary", content = "args"))]
+pub enum PuttableInLibrary {
+  TheCardsFromTheTopOfLibraryRevealedThisWay,
+}
+
 
 #[derive(Clone, Debug, serde::Deserialize, serde::Serialize, bincode::Encode, bincode::Decode, ts_rs::TS)]
 #[ts(export)]
@@ -8958,6 +8979,7 @@ pub enum Action {
   PutInOwnersHand(Vec<PuttableInHand>),
   PutOnBattlefield(Vec<PuttableOnBattlefield>, Vec<EnterFlag>),
   PutInGraveyard(Vec<PuttableInGraveyard>),
+  PutOnBottomOfLibraryInARandomOrder(Vec<PuttableInLibrary>),
 
   ConjureDuplicateOfARandomCardOfTypeIntoExile(Box<Cards>),
   DraftAbilitiesFromAbilityBook(Vec<Cost>, SpellBookName),
@@ -9632,6 +9654,7 @@ pub enum Action {
   ForEachPlayerSearchLibrary(Box<Players>, Vec<SearchLibraryAction>),
   ForEachValueInRangeConjureDuplicateOfARandomCardOfTypeOntoBattlefield(Box<GameNumber>, Box<GameNumber>, Box<Cards>, Vec<EnterFlag>),
   Forage,
+  GainControlOfAPermanent(Box<Permanents>),
   GainControlOfAPermanentControlledByEachPlayerUntil(Box<Permanents>, Box<Players>, Box<Expiration>),
   GainControlOfAPermanentUntil(Box<Permanents>, Expiration),
   GainControlOfEachPermanent(Box<Permanents>),
@@ -10047,6 +10070,7 @@ pub enum Action {
   RevealCardFromHand(CardInHand),
   RevealCardFromOutsideGameAndPutInHand(Box<Cards>),
   RevealCardFromOutsideGameAndPutInHandOrPutAnExiledCardInOwnersHand(Box<Cards>, CardsInExile),
+  RevealCardsFromTheTopOfLibraryUntilACardOfTypeIsRevealedNEW(Box<CardsInLibrary>),
   RevealCardsFromTheTopOfLibraryUntilACardOfTypeIsRevealed(Box<Cards>, Vec<RevealTheTopNumberCardsOfLibraryAction>),
   RevealCardsFromTheTopOfLibraryUntilACardOfTypeIsRevealedOrUntilNumberCardsAreRevealed(Box<Cards>, Box<GameNumber>),
   RevealCardsFromTheTopOfLibraryUntilANumberOfCardsOfTypeAreRevealed(Box<GameNumber>, Box<Cards>, Vec<RevealTheTopNumberCardsOfLibraryAction>),
@@ -10333,6 +10357,7 @@ pub enum GroupFilter {
 #[ts(export)]
 #[cfg_attr(feature = "write_out_json", serde(tag = "_AnteCard", content = "args"))]
 pub enum AnteCard {
+  ThisAnteCard,
   Ref_TargetAnteCard,
 }
 

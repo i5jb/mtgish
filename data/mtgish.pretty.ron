@@ -36607,7 +36607,7 @@ Card(
       ActionList([
         GetEnergy(Integer(2)),
         If(
-          EnteringPermanentPassesFilter(WasCastFromTheirHand),
+          EnteringPermanentPassesFilter(WasCastFromPlayersHand(You)),
           [
             Exile(
               [
@@ -37456,7 +37456,7 @@ Planar(
         CreateExiledCardEffect(
           TheSpecificCardExiledThisWay,
           [
-            AddAbility([
+            AddAbilityIfItDoesntHaveIt([
               BasicSuspend,
             ]),
           ],
@@ -103239,7 +103239,7 @@ Card(
         ])),
         TargetPermanent(And([
           IsCardtype(Creature),
-          ControlledByPlayer(OpponentToTheLeftOfYou),
+          ControlledByAPlayer(SinglePlayer(OpponentToTheLeftOfYou)),
         ])),
       ],
       ActionList([
@@ -103248,7 +103248,7 @@ Card(
           Ref_TargetPermanent2,
         ),
         PlayerMayAction(
-          ControllerOfTargetPermanent2,
+          OpponentToTheLeftOfYou,
           CopySpellAndMayChooseNewTargets(ThisSpell),
         ),
       ]),
@@ -211744,7 +211744,7 @@ Card(
             IsCardtype(Planeswalker),
             ControlledByAPlayer(SinglePlayer(You)),
           ]),
-          AnyPlayer,
+          Opponent,
         ),
       ]),
       ActionList([
@@ -238480,6 +238480,7 @@ Card(
       ActionList([
         CreatePerpetualEachPermanentEffect(
           And([
+            Other(ThisPermanent),
             IsCardtype(Creature),
             ControlledByAPlayer(SinglePlayer(You)),
             IsCreatureTypeVariable(TheChosenCreatureType),
@@ -313870,7 +313871,7 @@ Card(
           Integer(3),
           TimeCounter,
           [
-            AddAbility([
+            AddAbilityIfItDoesntHaveIt([
               BasicSuspend,
             ]),
           ],
@@ -343153,7 +343154,7 @@ Card(
               CreateExiledCardEffect(
                 TheCardExiledThisWay,
                 [
-                  AddAbility([
+                  AddAbilityIfItDoesntHaveIt([
                     BasicSuspend,
                   ]),
                 ],
@@ -396598,7 +396599,10 @@ Card(
               Ref_TargetSpellOrAbility,
               And([
                 ControlledByAPlayer(SinglePlayer(TheChosenPlayer)),
-                TargetsAPermanent(ControlledByAPlayer(SinglePlayer(You))),
+                Or([
+                  TargetsAPlayer(SinglePlayer(You)),
+                  TargetsAPermanent(ControlledByAPlayer(SinglePlayer(You))),
+                ]),
               ]),
             ),
             [
@@ -498338,7 +498342,7 @@ Card(
                 Integer(3),
                 TimeCounter,
                 [
-                  AddAbility([
+                  AddAbilityIfItDoesntHaveIt([
                     BasicSuspend,
                   ]),
                 ],
@@ -521040,32 +521044,37 @@ Card(
             APermanent(And([
               Other(Trigger_ThatCreature),
               IsNonCardtype(Land),
+              IsPermanent,
             ])),
           ],
           ActionList([
-            EachPlayerAction(
+            ActionForEachPlayer(
               Opponent,
-              Exile(
-                [
-                  APermanent(And([
-                    And([
-                      IsNonCardtype(Land),
-                      IsNonToken,
-                    ]),
-                    ControlledByAPlayer(SinglePlayer(EachablePlayer)),
-                  ])),
-                  ACardOfTypeFromPlayersLibraryAtRandom(
-                    IsNonCardtype(Land),
-                    EachablePlayer,
+              [
+                PlayerAction(
+                  EachablePlayer,
+                  Exile(
+                    [
+                      APermanent(And([
+                        IsNonCardtype(Land),
+                        IsNonToken,
+                        IsPermanent,
+                        ControlledByAPlayer(SinglePlayer(EachablePlayer)),
+                      ])),
+                      ACardOfTypeFromPlayersLibraryAtRandom(
+                        IsNonCardtype(Land),
+                        EachablePlayer,
+                      ),
+                    ],
+                    [],
                   ),
-                ],
-                [],
-              ),
-            ),
-            PermanentDealsDamage(
-              ThisPermanent,
-              TotalManaValueOfExiledCards(TheCardsExiledThisWay),
-              Player(EachablePlayer),
+                ),
+                PermanentDealsDamage(
+                  ThisPermanent,
+                  TotalManaValueOfExiledCards(TheCardsExiledByPlayerThisWay(EachablePlayer)),
+                  Player(EachablePlayer),
+                ),
+              ],
             ),
           ]),
         )),
@@ -527219,7 +527228,7 @@ Planar(
           ])),
           TargetPermanent(And([
             IsCardtype(Creature),
-            ControlledByAPlayer(WasDealtDamageByPermanentThisCombat(Ref_TargetPermanent1)),
+            ControlledByAPlayer(SinglePlayer(ControllerOfPermanent(Ref_TargetPermanent1))),
           ])),
         ],
         ActionList([
@@ -665421,6 +665430,7 @@ Transforming(
                 1,
               ),
               And([
+                Other(Trigger_ThatCreature),
                 IsCardtype(Creature),
                 ControlledByAPlayer(SinglePlayer(You)),
                 SharesACreatureTypeWithPermanent(Trigger_ThatCreature),
@@ -665808,7 +665818,10 @@ Transforming(
       Prowess,
       ReplaceWouldDealDamage(
         DamageWouldBeDealtByASourceToARecipient(
-          IsNonCardtype(Creature),
+          And([
+            IsNonCardtype(Creature),
+            ControlledByAPlayer(SinglePlayer(You)),
+          ]),
           APlayerOrAPermanent(
             Opponent,
             Or([
@@ -686966,7 +686979,10 @@ Card(
         If(
           CostWasPaid,
           [
-            PutEachCardFromAnteInGraveyard(OwnedByAPlayer(SinglePlayer(You))),
+            PutEachCardFromAnteInGraveyard(And([
+              Other(ThisAnteCard),
+              OwnedByAPlayer(SinglePlayer(You)),
+            ])),
             DrawACard,
           ],
         ),
@@ -687316,7 +687332,7 @@ Card(
         CreateExiledCardEffect(
           TheCardExiledThisWay,
           [
-            AddAbility([
+            AddAbilityIfItDoesntHaveIt([
               BasicSuspend,
             ]),
           ],
@@ -687672,19 +687688,25 @@ Card(
         ActionList([
           PlayerAction(
             Ref_TargetPlayer,
-            RevealCardsFromTheTopOfLibraryUntilACardOfTypeIsRevealed(
-              And([
-                IsHistoric,
-                IsPermanent,
-              ]),
-              [
-                PutTheCardFoundThisWayOntoTheBattlefield([
-                  EntersUnderPlayersControl(You),
-                ]),
-                LoseLife(ManaValueOfTheFoundCard),
-                PutTheRemainingCardsOnTheBottomOfLibraryInARandomOrder,
-              ],
-            ),
+            RevealCardsFromTheTopOfLibraryUntilACardOfTypeIsRevealedNEW(And([
+              IsHistoric,
+              IsPermanent,
+            ])),
+          ),
+          PutOnBattlefield(
+            [
+              TheSpecificCardFromTheTopOfLibraryRevealedThisWay,
+            ],
+            [
+              EntersUnderPlayersControl(You),
+            ],
+          ),
+          LoseLife(ManaValueOfTheFoundCard),
+          PlayerAction(
+            Ref_TargetPlayer,
+            PutOnBottomOfLibraryInARandomOrder([
+              TheCardsFromTheTopOfLibraryRevealedThisWay,
+            ]),
           ),
         ]),
       ),
@@ -688339,8 +688361,8 @@ Card(
         ],
         ActionList([
           PutPermanentIntoItsOwnersHand(Ref_TargetPermanent1),
-          PermanentDealsDamage(
-            Ref_TargetPermanent1,
+          SpellDealsDamage(
+            ThisSpell,
             Integer(2),
             Permanent(Ref_TargetPermanent2),
           ),
@@ -701805,7 +701827,7 @@ Card(
         CreateExiledCardEffect(
           TheSpecificCardExiledThisWay,
           [
-            AddAbility([
+            AddAbilityIfItDoesntHaveIt([
               BasicSuspend,
             ]),
           ],
@@ -702563,7 +702585,7 @@ Card(
     If(
       PermanentPassesFilter(
         ThisPermanent,
-        HasDealtDamageThisGame,
+        HasntDealtDamageThisGame,
       ),
       [
         PermanentLayerEffect(
@@ -741799,7 +741821,10 @@ Card(
           ),
         ),
         EachPlayerAction(
-          DidntTakeAction,
+          And([
+            Opponent,
+            DidntTakeAction,
+          ]),
           DrawACard,
         ),
       ]),
@@ -758605,7 +758630,10 @@ Card(
   Rules: [
     SpellActions_AdditionalCostOptions([
       AdditionalCost(
-        SacrificeAPermanent(IsCardtype(Creature)),
+        SacrificeAPermanent(And([
+          IsModified,
+          IsCardtype(Creature),
+        ])),
         Targeted(
           [
             TargetPermanent(Or([
@@ -785601,7 +785629,10 @@ Card(
             ),
           )),
           If(
-            CostWasPaid,
+            APlayerPassesFilter(
+              Opponent,
+              CreatedATokenThisWay,
+            ),
             [
               DrawACard,
             ],
@@ -802973,7 +803004,10 @@ Card(
               SinglePlayer(You),
               SinglePlayer(Ref_TargetPlayer),
             ]),
-            SecretlyChooseAPermanent(ControlledByAPlayer(SinglePlayer(Ref_TargetPlayer))),
+            SecretlyChooseAPermanent(And([
+              IsCardtype(Creature),
+              ControlledByAPlayer(SinglePlayer(Ref_TargetPlayer)),
+            ])),
           ),
           RevealSecretlyChosenPermanents,
           PlayerAction(
@@ -894772,7 +894806,7 @@ Card(
           1,
           1,
           TheNumberOfPermanentsOnTheBattlefield(And([
-            Other(ThisPermanent),
+            Other(EachablePermanent),
             IsCreatureType(Nephilim),
             ControlledByAPlayer(SinglePlayer(You)),
           ])),
@@ -900660,7 +900694,10 @@ Card(
       ThisPermanent,
       [
         AddAbilityFromEachPermanentHasable(
-          IsCardtype(Planeswalker),
+          And([
+            Other(ThisPermanent),
+            IsCardtype(Planeswalker),
+          ]),
           [
             LoyaltyAbility,
           ],
@@ -942631,8 +942668,8 @@ Card(
         ],
         ActionList([
           DestroyPermanent(Ref_TargetPermanent1),
-          PermanentDealsDamage(
-            Ref_TargetPermanent1,
+          SpellDealsDamage(
+            ThisSpell,
             ManaValueOfPermanent(Ref_TargetPermanent1),
             Permanent(Ref_TargetPermanent2),
           ),
@@ -951777,7 +951814,7 @@ Card(
     If(
       PermanentPassesFilter(
         ThisPermanent,
-        HasDealtDamageThisGame,
+        HasntDealtDamageThisGame,
       ),
       [
         PermanentLayerEffect(
@@ -955496,7 +955533,7 @@ Card(
     If(
       PermanentPassesFilter(
         ThisPermanent,
-        HasDealtDamageThisGame,
+        HasntDealtDamageThisGame,
       ),
       [
         PermanentLayerEffect(
@@ -1050352,7 +1050389,7 @@ Card(
         ),
         PlayerAction(
           ControllerOfPermanent(Ref_TargetPermanent),
-          ManifestTheTopCardOfPlayersLibrary(You),
+          ManifestTheTopCardOfPlayersLibrary(ControllerOfPermanent(Ref_TargetPermanent)),
         ),
       ]),
     )),
@@ -1196656,7 +1196693,7 @@ Card(
               CreateEachExiledCardEffect(
                 TheCardsExiledThisWay,
                 [
-                  AddAbility([
+                  AddAbilityIfItDoesntHaveIt([
                     BasicSuspend,
                   ]),
                 ],
@@ -1227944,7 +1227981,7 @@ Card(
               CreateExiledCardEffect(
                 Ref_TargetExiledCard,
                 [
-                  AddAbility([
+                  AddAbilityIfItDoesntHaveIt([
                     BasicSuspend,
                   ]),
                 ],
@@ -1235466,7 +1235503,9 @@ Transforming(
                     Colors([
                       Black,
                     ]),
-                    [],
+                    [
+                      Legendary,
+                    ],
                     [
                       Artifact,
                       Creature,
@@ -1235507,7 +1235546,9 @@ Transforming(
                     Colors([
                       Blue,
                     ]),
-                    [],
+                    [
+                      Legendary,
+                    ],
                     [
                       Artifact,
                       Creature,
@@ -1294030,7 +1294071,7 @@ Card(
                 [],
               ),
               If(
-                ACardOfTypeWasExiledThisTurn(ManaValueIs(GreaterThanOrEqualTo(Integer(4)))),
+                ACardWasExiledThisWay(ManaValueIs(GreaterThanOrEqualTo(Integer(4)))),
                 [
                   PutCounters([
                     ACounterOfTypeOnEachPermanent(
@@ -1304052,7 +1304093,7 @@ Card(
             CreateEachExiledCardEffect(
               TheCardsExiledThisWay,
               [
-                AddAbility([
+                AddAbilityIfItDoesntHaveIt([
                   BasicSuspend,
                 ]),
               ],
@@ -1316435,7 +1316476,7 @@ Card(
         CreateExiledCardEffect(
           TheCardExiledThisWay,
           [
-            AddAbility([
+            AddAbilityIfItDoesntHaveIt([
               BasicSuspend,
             ]),
           ],
@@ -1321241,7 +1321282,10 @@ Card(
   ],
   Rules: [
     TriggerA(
-      WhenASourceDealsDamage(IsNonCardtype(Creature)),
+      WhenASourceDealsDamage(And([
+        IsNonCardtype(Creature),
+        ControlledByAPlayer(SinglePlayer(You)),
+      ])),
       ActionList([
         GainLife(Trigger_ThatMuch),
       ]),
@@ -1350090,7 +1350134,7 @@ Card(
         ),
         PutOnBattlefield(
           [
-            EachCardOfTypeMilledThis(IsCardtype(Creature)),
+            EachCardOfTypeMilledThisWay(IsCardtype(Creature)),
           ],
           [
             EntersAsFaceDownArtifactCreature(
@@ -1361061,6 +1361105,7 @@ Card(
       And([
         Other(ThisPermanent),
         IsCardtype(Creature),
+        ControlledByAPlayer(SinglePlayer(You)),
         Not(Or([
           IsAttacking,
           IsBlocking,
@@ -1362066,10 +1362111,9 @@ Card(
             And([
               IsNonCardtype(Land),
               WasExiledThisWay,
-              DoesntHaveAbility(AnySuspend),
             ]),
             [
-              AddAbility([
+              AddAbilityIfItDoesntHaveIt([
                 BasicSuspend,
               ]),
             ],
@@ -1362140,6 +1362184,7 @@ Card(
             ]),
             ControlledByAPlayer(SinglePlayer(You)),
             AbilityOfASource(And([
+              Other(ThisPermanentSource),
               IsSupertype(Legendary),
               IsNotACommander,
             ])),
@@ -1366374,7 +1366419,7 @@ Card(
         CreateExiledCardEffect(
           TheSpecificCardExiledThisWay,
           [
-            AddAbility([
+            AddAbilityIfItDoesntHaveIt([
               BasicSuspend,
             ]),
           ],
@@ -1368984,7 +1369029,7 @@ Card(
           CreateExiledCardEffect(
             TheCardExiledThisWay,
             [
-              AddAbility([
+              AddAbilityIfItDoesntHaveIt([
                 BasicSuspend,
               ]),
             ],
@@ -1369011,7 +1369056,7 @@ Card(
             CreateExiledCardEffect(
               TheCardExiledThisWay,
               [
-                AddAbility([
+                AddAbilityIfItDoesntHaveIt([
                   BasicSuspend,
                 ]),
               ],
@@ -1373034,6 +1373079,7 @@ Card(
               PlayerAction(
                 ActionPlayer,
                 ShuffleAPermanentIntoLibrary(And([
+                  Other(Ref_TargetPermanent),
                   IsCardtype(Creature),
                   OwnedByAPlayer(SinglePlayer(ActionPlayer)),
                 ])),
@@ -1388989,6 +1389035,7 @@ Card(
             ControlledByAPlayer(SinglePlayer(You)),
           ])),
           TargetPermanent(And([
+            Other(Ref_TargetPermanent1),
             IsCardtype(Creature),
             ControlledByAPlayer(SinglePlayer(You)),
           ])),
@@ -1422350,7 +1422397,10 @@ Card(
       ),
       PlayerPassesFilter(
         Trigger_ThatPlayer,
-        HadAPermanentEnterTheBattlefieldUnderTheirControlThisTurn(Other(Trigger_ThatPermanent)),
+        HadAPermanentEnterTheBattlefieldUnderTheirControlThisTurn(And([
+          Other(Trigger_ThatPermanent),
+          IsCardtype(Land),
+        ])),
       ),
       ActionList([
         PermanentDealsDamage(
@@ -1423116,17 +1423166,14 @@ Card(
       ),
       ActionList([
         PlayerActions(
-          ControllerOfPermanent(Trigger_ThatCreature),
+          ControllerOfPermanent(Trigger_ThatPermanent),
           [
-            ChooseAPermanent(And([
-              And([
-                IsCardtype(Land),
-                HasACounterOfType(ContestedCounter),
-              ]),
-              ControlledByPlayer(PlayerAction_ThatPlayer),
+            GainControlOfAPermanent(And([
+              IsCardtype(Land),
+              HasACounterOfType(ContestedCounter),
+              ControlledByPlayer(Trigger_ThatPlayer),
             ])),
-            GainControlOfPermanent(TheChosenPermanent),
-            UntapPermanent(TheChosenPermanent),
+            UntapEachPermanent(ThePermanentsGainedControlOfThisWay),
           ],
         ),
       ]),
@@ -1448294,13 +1448341,12 @@ Card(
           ControlledByAPlayer(SinglePlayer(You)),
         ])),
         PutCounters([
-          NumberCountersOfTypeOnPermanent(
-            TheNumberOfPermanentsTappedThisWay,
+          ACounterOfTypeOnEachPermanent(
             PTCounter(
               1,
               1,
             ),
-            Ref_TargetPermanent,
+            ThePermanentsTappedThisWay,
           ),
         ]),
       ]),
@@ -1450557,7 +1450603,7 @@ MeldPiece(
             And([
               OwnsAndControls(ThisPermanent),
               OwnsAndControlsA(And([
-                IsCardtype(Creature),
+                IsCardtype(Artifact),
                 IsNamed(NamedCard("The Mightstone and Weakstone")),
               ])),
             ]),
@@ -1453755,8 +1453801,8 @@ Card(
           ],
           UntilEndOfTurn,
         ),
-        CreateFutureTrigger(
-          WhenPermanentLeavesTheBattlefield(Ref_TargetPermanent),
+        CreateTriggerUntil(
+          WhenAPermanentLeavesTheBattlefield(SinglePermanent(Ref_TargetPermanent)),
           ActionList([
             GetOneTimeBoon(
               WhenAPlayerCastsASpell(
@@ -1453776,6 +1453822,7 @@ Card(
               ]),
             ),
           ]),
+          UntilEndOfTurn,
         ),
         DrawACard,
       ]),
@@ -1560962,7 +1561009,7 @@ Card(
       You,
       [
         SpellsCastGainAbility(
-          AnySpell,
+          IsCardtype(Creature),
           [
             Offspring([
               ManaCostGeneric(2),

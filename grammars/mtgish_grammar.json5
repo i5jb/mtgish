@@ -29,7 +29,7 @@
   "{{ABILITY_SOURCES}}": {
     "And([IsCardtype(Creature), IsCreatureTypeVariable(TheChosenCreatureType)])": "",
     "And([IsNonColor({{COLOR}}), ControlledByAPlayer({{PLAYERS}})])": "",
-    "And([IsSupertype(Legendary), IsNotACommander])": "",
+    "And([Other(ThisPermanentSource), IsSupertype(Legendary), IsNotACommander])": "",
     "IsCreatureTypeVariable(TheChosenCreatureType)": "",
     "IsAnOutlaw": "",
     "IsCardtype({{CARDTYPE}})": "",
@@ -340,7 +340,7 @@
     "EachCardInExile({{CARDS_IN_EXILE}})": "",
 
     // Cards in Public Zones
-    "EachCardOfTypeMilledThis({{CARDS_IN_LIBRARY}})": "",
+    "EachCardOfTypeMilledThisWay({{CARDS_IN_LIBRARY}})": "",
     "Trigger_ThatSacrificedCard": ""
   },
   "{{PUTTABLE_ON_BATTLEFIELD_LIST}}": {
@@ -1038,6 +1038,7 @@
     "ForEachPlayerChooseAWord({{PLAYERS}}, [{{VOTE_OPTION}}, {{VOTE_OPTION}}])": "",
     "Forage": "",
     "Assimilate({{CARD_IN_GRAVEYARDS}})": "",
+    "GainControlOfAPermanent({{PERMANENTS}})": "",
     "GainControlOfAPermanentControlledByEachPlayerUntil({{PERMANENTS}}, {{PLAYERS}}, {{EXPIRATION}})": "",
     "GainControlOfAPermanentUntil({{PERMANENTS}}, {{EXPIRATION}})": "",
     "GainControlOfEachPermanent({{PERMANENTS}})": "",
@@ -1213,7 +1214,7 @@
     "PutDeadPermanentOnBottomOfLibrary": "",
     "PutDeadPermanentOnTopOfLibrary": "",
     "PutDeadPermanentOnTopOfLibraryOrOnBottomOfLibrary": "",
-    "PutEachCardFromAnteInGraveyard(OwnedByAPlayer({{PLAYERS}}))": "",
+    "PutEachCardFromAnteInGraveyard(And([Other(ThisAnteCard), OwnedByAPlayer({{PLAYERS}})]))": "",
     "PutEachCardInGraveyardOntoBottomOfLibraryInRandomOrder({{CARDS}})": "",
     "PutEachCardOfTypeMilledThisWayIntoHand({{CARDS}})": "",
     "PutEachCommanderFromCommandZoneIntoHand({{COMMANDER_FILTER}})": "",
@@ -2647,6 +2648,7 @@
     "And([IsColor({{COLOR}}), ControlledByAPlayer({{PLAYERS}})])": "",
     "And([IsCreatureType({{ZOMBIE}}), ControlledByAPlayer({{PLAYERS}})])": "",
     "And([IsCardtype({{CARDTYPE}}), ControlledByAPlayer({{PLAYERS}})])": "",
+    "And([IsNonCardtype({{CARDTYPE}}), ControlledByAPlayer({{PLAYERS}})])": "",
     "And([Or([IsCardtype({{CARDTYPE}}), IsCardtype({{CARDTYPE}})]), ControlledByAPlayer({{PLAYERS}})])": "",
     "And([Or([IsColor({{COLOR}}), IsCardtype({{CARDTYPE}})]), ControlledByAPlayer({{PLAYERS}})])": "",
     "And([Other(ThisDamageSource), ControlledByAPlayer({{PLAYERS}})])": "",
@@ -2659,7 +2661,6 @@
     "IsColor(TheChosenColor)": "",
     "IsColor({{COLOR}})": "",
     "IsNamed(TheChosenName)": "",
-    "IsNonCardtype({{CARDTYPE}})": "",
     "IsNonCreatureType({{ZOMBIE}})": "",
     "Or([IsCardtype(Instant), IsCardtype(Sorcery)])": "",
     "Or([IsColor({{COLOR}}), IsColor({{COLOR}})])": "",
@@ -2804,7 +2805,7 @@
     "TheNthSpellCastByPlayerThisTurn({{NUMBER}}, {{SPELLS}}, {{PLAYER}})": "",
     "TributeWasntPaid": "",
     "WasBargained": "",
-    "WasCastFromTheirHand": "",
+    "WasCastFromPlayersHand({{PLAYER}})": "",
     "WasKicked": "",
     "WasKickedTwice": "",
     "WasKickedWithKicker({{MANACOST}})": "",
@@ -4055,7 +4056,6 @@
     "HadToAttackThisCombat": "",
     "HasANameSticker": "",
     "HasAnAdventure": "",
-    "HasDealtDamageThisGame": "",
     "HasTheMostVotesOrTiedForTheMostVotes": "",
     "HasntBeenPhasedOutWithThisAbility": "",
     "HasntDealtDamageThisGame": "",
@@ -4690,7 +4690,6 @@
     "WasDealtCombatDamageByPermanentThisTurn({{PERMANENT}})": "",
     "WasDealtCombatDamageThisTurn": "",
     "WasDealtDamageByNumPermantsThisTurn({{COMPARISON}}, {{PERMANENTS}})": "",
-    "WasDealtDamageByPermanentThisCombat({{PERMANENT}})": "",
     "WasDealtDamageByPermanentThisGame({{PERMANENT}})": "",
     "WasDealtDamageByPermanentThisTurn({{PERMANENT}})": "",
     "WasDealtDamageBySpellThisTurn({{SPELLS}})": "",
@@ -4729,7 +4728,6 @@
     "ControllerOfSpell({{SPELL}})": "",
     "ControllerOfSpellOrAbility({{SINGLE_SPELL_OR_ABILITY_FILTER}})": "",
     "ControllerOfTargetPermanent": "",
-    "ControllerOfTargetPermanent2": "",
     "ControllerOfTargetSpell": "",
     "ControllerOfTriggeredAbility({{SINGLE_ABILITY_FILTER}})": "",
     "DealsDamage_ThatPlayer": "",
@@ -5756,7 +5754,7 @@
     "[{{SPELLS}}, {{SPELLS}}]": ""
   },
   "{{SPELLS_OR_ABILITIES}}": {
-    "And([ControlledByAPlayer({{PLAYERS}}), TargetsAPermanent({{PERMANENTS}})])": "",
+    "And([ControlledByAPlayer({{PLAYERS}}), Or([TargetsAPlayer({{PLAYERS}}), TargetsAPermanent({{PERMANENTS}})])])": "",
     "AnySpellOrAbility": "",
     "ControlledByAPlayer({{PLAYERS}})": "",
     "HasASingleTarget": "",
@@ -7419,7 +7417,7 @@
     "RevealCardsFromTheTopOfLibraryUntilACardOfTypeIsRevealed({{CARDS}}, [PutTheCardFoundThisWayOntoTheBattlefield({{ENTER_FLAGS}}), PutTheRemainingCardsIntoGraveyard])": "",
     "RevealCardsFromTheTopOfLibraryUntilACardOfTypeIsRevealed({{CARDS}}, [PutTheCardFoundThisWayOntoTheBattlefield({{ENTER_FLAGS}}), PutTheRemainingCardsOnTheBottomOfLibraryInARandomOrder])": "",
     "RevealCardsFromTheTopOfLibraryUntilACardOfTypeIsRevealed({{CARDS}}, [PutTheCardFoundThisWayOntoTheBattlefield({{ENTER_FLAGS}}), PutTheRemainingCardsOnTheBottomOfLibraryInAnyOrder])": "",
-    "RevealCardsFromTheTopOfLibraryUntilACardOfTypeIsRevealed({{CARDS}}, [PutTheCardFoundThisWayOntoTheBattlefield({{ENTER_FLAGS}}), LoseLife({{NUMBER}}), PutTheRemainingCardsOnTheBottomOfLibraryInARandomOrder])": "",
+    //"RevealCardsFromTheTopOfLibraryUntilACardOfTypeIsRevealed({{CARDS}}, [PutTheCardFoundThisWayOntoTheBattlefield({{ENTER_FLAGS}}), LoseLife({{NUMBER}}), PutTheRemainingCardsOnTheBottomOfLibraryInARandomOrder])": "",
     "RevealCardsFromTheTopOfLibraryUntilACardOfTypeIsRevealed({{CARDS}}, [PutTheCardsNotFoundThisWayIntoGraveyard, PutTheCardFoundThisWayOntoTheBattlefield({{ENTER_FLAGS}})])": "",
     "RevealCardsFromTheTopOfLibraryUntilACardOfTypeIsRevealed({{CARDS}}, [PutTheRemainingCardsIntoGraveyard])": "",
     "RevealCardsFromTheTopOfLibraryUntilACardOfTypeIsRevealed({{CARDS}}, [PutTheRemainingCardsIntoHand])": "",
@@ -7438,6 +7436,7 @@
     "RevealLibrary([APlayerChoosesMultipleCardsOfType({{PLAYERS}}, [{{CARDS}}, {{CARDS}}, {{CARDS}}]), PutTheChosenCardsIntoHand, PutTheRemainingCardsBackIntoLibraryAndShuffle])": "",
     "RevealLibrary([If({{CONDITION}}, [SpellDealsDamage({{SPELL}}, {{NUMBER}}, {{DAMAGE_RECIPIENT}})]), PutTheRemainingCardsBackIntoLibraryAndShuffle])": "",
 
+    "PlayerAction({{PLAYER}}, RevealCardsFromTheTopOfLibraryUntilACardOfTypeIsRevealedNEW({{CARDS}})), PutOnBattlefield([TheSpecificCardFromTheTopOfLibraryRevealedThisWay], {{ENTER_FLAGS}}), LoseLife({{NUMBER}}), PlayerAction({{PLAYER}}, PutOnBottomOfLibraryInARandomOrder([TheCardsFromTheTopOfLibraryRevealedThisWay]))": "",
     "RevealTheTopNumberCardsOfLibraryNEW({{NUMBER}})": "",
     "Reflexive_RevealTheTopNumberCardsOfLibrary_WhenAnyNumberOfCardsOfTypeRevealedThisWay({{NUMBER}}, {{CARDS_IN_LIBRARY}}, {{TOP_LEVEL_ACTIONS}}), PutLibraryCardsIntoHand({{CARDS_IN_LIBRARY}})": "",
 

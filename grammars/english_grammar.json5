@@ -1849,7 +1849,7 @@
     "Another target {{Permanent}} perpetually becomes {{a}} {{Zombie}} in addition to its other types. Then conjure a card named {{NamedCard}} into your hand":
       "Targeted([TargetPermanent(And([Other(ThisPermanent), {{Permanent[0]}}]))], ActionList([CreatePerpetualPermanentEffect(Ref_TargetPermanent, [AddCreatureType({{Zombie[0]}})]), ConjureCardIntoHand({{NamedCard[0]}})]))",
     "Ante this artifact. If you do, put all other cards you own from the ante into your graveyard, then draw a card":
-      "ActionList([MustCost(AnteAPermanent(SinglePermanent(ThisPermanent))), If(CostWasPaid, [PutEachCardFromAnteInGraveyard(OwnedByAPlayer(SinglePlayer(You))), DrawACard])])",
+      "ActionList([MustCost(AnteAPermanent(SinglePermanent(ThisPermanent))), If(CostWasPaid, [PutEachCardFromAnteInGraveyard(And([Other(ThisAnteCard), OwnedByAPlayer(SinglePlayer(You))])), DrawACard])])",
     "At the beginning of your next upkeep, choose a basic land type. This creature gains landwalk of the chosen type until the end of that turn":
       "ActionList([CreateFutureTrigger(AtTheBeginningOfPlayersNextUpkeep(You), ActionList([ChooseABasicLandType, CreatePermanentLayerEffectUntil(ThisPermanent, [AddAbility([Landwalk(IsLandTypeVariable(TheChosenLandType))])], UntilEndOfTurn)]))])",
     "Attach all {{Permanents}} to {{~Permanent}}":
@@ -2263,7 +2263,7 @@
     "If you both own and control this land and a creature named {{NamedCard}}, exile them, then meld them into {{NamedCard}}":
       "ActionList([If(PlayerPassesFilter(You, And([OwnsAndControls(ThisPermanent), OwnsAndControlsA(And([IsCardtype(Creature), IsNamed(NamedCard({{NamedCard[0]}}))]))])), [Exile([Permanent(ThisPermanent), APermanent(And([IsCardtype(Creature), IsNamed(NamedCard({{NamedCard[0]}}))]))], []), MeldExiledIntoNewPermanent(TheCardsExiledThisWay, {{NamedCard[1]}}, [EntersNormally])])])",
     "If you both own and control {{~Permanent}} and an artifact named {{NamedCard}}, exile them, then meld them into {{NamedCard}}":
-      "ActionList([If(PlayerPassesFilter(You, And([OwnsAndControls(ThisPermanent), OwnsAndControlsA(And([IsCardtype(Creature), IsNamed(NamedCard({{NamedCard[0]}}))]))])), [Exile([Permanent(ThisPermanent), APermanent(And([IsCardtype(Artifact), IsNamed(NamedCard({{NamedCard[0]}}))]))], []), MeldExiledIntoNewPermanent(TheCardsExiledThisWay, {{NamedCard[1]}}, [EntersNormally])])])",
+      "ActionList([If(PlayerPassesFilter(You, And([OwnsAndControls(ThisPermanent), OwnsAndControlsA(And([IsCardtype(Artifact), IsNamed(NamedCard({{NamedCard[0]}}))]))])), [Exile([Permanent(ThisPermanent), APermanent(And([IsCardtype(Artifact), IsNamed(NamedCard({{NamedCard[0]}}))]))], []), MeldExiledIntoNewPermanent(TheCardsExiledThisWay, {{NamedCard[1]}}, [EntersNormally])])])",
     "If {{Condition(~Permanent)}}, exile target {{SpecificCard}} from a graveyard and untap this creature":
       "Targeted([TargetGraveyardCard({{SpecificCard[0]}})], ActionList([If({{Condition(~Permanent=^~Permanent)[0]}}, [Exile([CardInGraveyards(Ref_TargetGraveyardCard)], []), UntapPermanent(ThisPermanent)])]))",
     "If {{Condition(~Permanent)}}, it becomes a legendary creature named {{NamedCard}}, it has base power and toughness {{PT}}, and it gains \"{{QuotedAbility}}\"":
@@ -3917,7 +3917,7 @@
     "Create {{Number}} tokens that are copies of the exiled card":
       "ActionList([CreateTokens([NumberTokens({{Number[0]}}, TokenCopyOfExiledCard(TheCardExiledThisWay, NoTokenCopyEffects))], [])])",
     "Put {{Number}} {{CounterType}} counters on the exiled card. If it doesn't have suspend, it gains suspend":
-      "ActionList([PutCounters([NumberCountersOfTypeOnCardInExile({{Number[0]}}, {{CounterType[0]}}, TheCardExiledThisWay)]), CreateExiledCardEffect(TheCardExiledThisWay, [AddAbility([BasicSuspend])])])",
+      "ActionList([PutCounters([NumberCountersOfTypeOnCardInExile({{Number[0]}}, {{CounterType[0]}}, TheCardExiledThisWay)]), CreateExiledCardEffect(TheCardExiledThisWay, [AddAbilityIfItDoesntHaveIt([BasicSuspend])])])",
     "Return target card from your graveyard to your hand if it shares a card type with the card exiled this way":
       "Targeted([TargetGraveyardCard(InAPlayersGraveyard(SinglePlayer(You)))], ActionList([If(GraveyardCardPassesFilter(Ref_TargetGraveyardCard, SharesACardtypeWithExiledCard(TheCardExiledThisWay)), [PutGraveyardCardIntoHand(Ref_TargetGraveyardCard)])]))",
     "Target opponent loses life equal to the exiled card's power":
@@ -4005,7 +4005,7 @@
   },
   "{{ActivatedActions[TheChosenPlayer]}}": {
     "Choose new targets for target spell or ability if it's controlled by the chosen player and if it targets you or a permanent you control":
-      "Targeted([TargetSpellOrAbility(AnySpellOrAbility)], ActionList([If(SpellOrAbilityPassesFilter(Ref_TargetSpellOrAbility, And([ControlledByAPlayer(SinglePlayer(TheChosenPlayer)), TargetsAPermanent(ControlledByAPlayer(SinglePlayer(You)))])), [ChooseNewTargetsForSpellOrAbility(Ref_TargetSpellOrAbility)])]))",
+      "Targeted([TargetSpellOrAbility(AnySpellOrAbility)], ActionList([If(SpellOrAbilityPassesFilter(Ref_TargetSpellOrAbility, And([ControlledByAPlayer(SinglePlayer(TheChosenPlayer)), Or([TargetsAPlayer(SinglePlayer(You)), TargetsAPermanent(ControlledByAPlayer(SinglePlayer(You)))])])), [ChooseNewTargetsForSpellOrAbility(Ref_TargetSpellOrAbility)])]))",
     "Exile target creature that's attacking you if it's controlled by the chosen player":
       "Targeted([TargetPermanent(And([IsCardtype(Creature), IsAttackingPlayer(You)]))], ActionList([If(PermanentPassesFilter(Ref_TargetPermanent, ControlledByAPlayer(SinglePlayer(TheChosenPlayer))), [Exile([Permanent(Ref_TargetPermanent)], [])])]))",
     "You and target permanent you control each gain protection from the chosen player until end of turn":
@@ -4709,7 +4709,7 @@
     "Conjure {{Number}} cards named {{NamedCard}} into your hand":
       "ActionList([ConjureNumberCardsIntoHand({{Number[0]}}, {{NamedCard[0]}})])",
     "Copy target activated or triggered ability you control from another legendary source that's not a commander. You may choose new targets for the copy":
-      "Targeted([TargetAbility(And([Or([ActivatedAbility, TriggeredAbility]), ControlledByAPlayer(SinglePlayer(You)), AbilityOfASource(And([IsSupertype(Legendary), IsNotACommander]))]))], ActionList([CopyAbilityAndMayChooseNewTargets(Ref_TargetAbility)]))",
+      "Targeted([TargetAbility(And([Or([ActivatedAbility, TriggeredAbility]), ControlledByAPlayer(SinglePlayer(You)), AbilityOfASource(And([Other(ThisPermanentSource), IsSupertype(Legendary), IsNotACommander]))]))], ActionList([CopyAbilityAndMayChooseNewTargets(Ref_TargetAbility)]))",
     "Copy target activated or triggered ability you control from {{an}} {{AbilitySource}}. You may choose new targets for the copy":
       "Targeted([TargetAbility(And([Or([ActivatedAbility, TriggeredAbility]), ControlledByAPlayer(SinglePlayer(You)), AbilityOfASource({{AbilitySource[0]}})]))], ActionList([CopyAbilityAndMayChooseNewTargets(Ref_TargetAbility)]))",
     "Copy target activated or triggered ability you control. You may choose new targets for the copy":
@@ -6049,7 +6049,7 @@
     "Put {{Number}} {{CounterType}} counters on each {{Permanent}}":
       "ActionList([PutCounters([NumberCountersOfTypeOnEachPermanent({{Number[0]}}, {{CounterType[0]}}, {{Permanent[0]}})])])",
     "Put {{Number}} {{CounterType}} counters on target nonland card in exile that was put there from your graveyard this turn. If it doesn't have suspend, it gains suspend":
-      "Targeted([TargetExiledCard(And([IsNonCardtype(Land), WasPutIntoExileFromAPlayersGraveyardThisTurn(SinglePlayer(You))]))], ActionList([PutCounters([NumberCountersOfTypeOnCardInExile({{Number[0]}}, {{CounterType[0]}}, Ref_TargetExiledCard)]), If(ExiledCardPassesFilter(Ref_TargetExiledCard, DoesntHaveAbility(AnySuspend)), [CreateExiledCardEffect(Ref_TargetExiledCard, [AddAbility([BasicSuspend])])])]))",
+      "Targeted([TargetExiledCard(And([IsNonCardtype(Land), WasPutIntoExileFromAPlayersGraveyardThisTurn(SinglePlayer(You))]))], ActionList([PutCounters([NumberCountersOfTypeOnCardInExile({{Number[0]}}, {{CounterType[0]}}, Ref_TargetExiledCard)]), If(ExiledCardPassesFilter(Ref_TargetExiledCard, DoesntHaveAbility(AnySuspend)), [CreateExiledCardEffect(Ref_TargetExiledCard, [AddAbilityIfItDoesntHaveIt([BasicSuspend])])])]))",
     "Put {{Number}} {{CounterType}} counters on target {{Artifact}}. It becomes {{a}} {{PT}} {{Zombie}} creature with {{Hasable}} in addition to its other types":
       "Targeted([TargetPermanent({{Artifact[0]}})], ActionList([PutCounters([NumberCountersOfTypeOnPermanent({{Number[0]}}, {{CounterType[0]}}, Ref_TargetPermanent)]), CreatePermanentLayerEffect(Ref_TargetPermanent, [SetPT({{PT[0]}}), AddCreatureType({{Zombie[0]}}), AddCardtype(Creature), AddAbility([{{Hasable[0]}}])])]))",
     "Put {{Number}} {{CounterType}} counters on target {{Creature}}. It becomes {{a}} {{Zombie}} in addition to its other types and gains {{Hasable}}":
@@ -9223,7 +9223,7 @@
     "it has {{a}} {{CounterType}} counter on it":
       "PermanentPassesFilter({{ThatPermanent}}, HasACounterOfType({{CounterType[0]}}))",
     "it hasn't dealt damage yet":
-      "PermanentPassesFilter({{ThatPermanent}}, HasDealtDamageThisGame)",
+      "PermanentPassesFilter({{ThatPermanent}}, HasntDealtDamageThisGame)",
     "it isn't a creature":
       "PermanentPassesFilter({{ThatPermanent}}, IsNonCardtype(Creature))",
     "it isn't a creature or Vehicle":
@@ -12835,7 +12835,7 @@
     "land source":
       "IsCardtype(Land)",
     "noncreature source you control":
-      "IsNonCardtype(Creature)",
+      "And([IsNonCardtype(Creature), ControlledByAPlayer(SinglePlayer(You))])",
     "source":
       "AnyDamageSource",
     "source an opponent controls":
@@ -19815,7 +19815,7 @@
     "As an additional cost to cast this spell, pay X life.\nReturn each artifact and creature card with mana value X from your graveyard to the battlefield.":
       "CastEffect(AdditionalCastingCostX(PayLife(ValueX))), SpellActions(ActionList([PutEachGraveyardCardOntoBattlefield(And([Or([IsCardtype(Artifact), IsCardtype(Creature)]), ManaValueIs(EqualTo(ValueX))]), [EntersNormally])]))",
     "As an additional cost to cast this spell, sacrifice a creature or sacrifice a modified creature. {{Reminder}}\nDestroy target {{Permanent}}. If the modified creature was sacrificed, draw a card.":
-      "SpellActions_AdditionalCostOptions([AdditionalCost(SacrificeAPermanent(IsCardtype(Creature)), Targeted([TargetPermanent({{Permanent[0]}})], ActionList([DestroyPermanent(Ref_TargetPermanent)]))), AdditionalCost(SacrificeAPermanent(IsCardtype(Creature)), Targeted([TargetPermanent({{Permanent[0]}})], ActionList([DestroyPermanent(Ref_TargetPermanent), DrawACard])))])",
+      "SpellActions_AdditionalCostOptions([AdditionalCost(SacrificeAPermanent(And([IsModified, IsCardtype(Creature)])), Targeted([TargetPermanent({{Permanent[0]}})], ActionList([DestroyPermanent(Ref_TargetPermanent)]))), AdditionalCost(SacrificeAPermanent(IsCardtype(Creature)), Targeted([TargetPermanent({{Permanent[0]}})], ActionList([DestroyPermanent(Ref_TargetPermanent), DrawACard])))])",
     "As an additional cost to cast this spell, sacrifice a creature.\nChoose one or both -\n* Return target {{SpecificCard}} from your graveyard to the battlefield if its power is less than or equal to the sacrificed creature's power.\n* Destroy target {{Permanent}}.":
       "CastEffect(AdditionalCastingCost(SacrificeAPermanent(IsCardtype(Creature)))), SpellActions(Modal_ChooseOneOrBoth([Targeted([TargetGraveyardCard(And([{{SpecificCard[0]}}, InAPlayersGraveyard(SinglePlayer(You))]))], ActionList([If(GraveyardCardPassesFilter(Ref_TargetGraveyardCard, PowerIs(LessThanOrEqualTo(PowerOfTheSacrificedCreature))), [PutGraveyardCardOntoBattlefield(Ref_TargetGraveyardCard, [EntersNormally])])])), Targeted([TargetPermanent({{Permanent[0]}})], ActionList([DestroyPermanent(Ref_TargetPermanent)]))]))",
     "As an additional cost to cast this spell, sacrifice {{a}} {{Permanent}}.\nDestroy target {{Permanent}}. If the sacrificed permanent was a Vehicle, draw a card.":
@@ -23231,7 +23231,7 @@
     "Exile the top {{Number}} cards of target opponent's library. You may play those cards this turn":
       "Targeted([TargetPlayer(Opponent)], ActionList([Exile([TheTopNumberCardsOfPlayersLibrary({{Number[0]}}, Ref_TargetPlayer)], []), CreatePlayerEffectUntil(You, [MayPlayExiledCards(TheCardsExiledThisWay)], UntilEndOfTurn)]))",
     "Exile the top {{Number}} cards of your library. For each {{SpecificCard}} exiled this way, put a number of {{CounterType}} counters on that card equal to its mana value. If it doesn't have suspend, it gains suspend":
-      "ActionList([Exile([TheTopNumberCardsOfLibrary({{Number[0]}})], []), PutCounters([DifferentNumberCountersOfTypeOnEachCardInExile(ManaValueOfExiled(EachableExiled), {{CounterType[0]}}, And([{{SpecificCard[0]}}, WasExiledThisWay]))]), CreateEachExiledCardEffect(And([{{SpecificCard[0]}}, WasExiledThisWay, DoesntHaveAbility(AnySuspend)]), [AddAbility([BasicSuspend])])])",
+      "ActionList([Exile([TheTopNumberCardsOfLibrary({{Number[0]}})], []), PutCounters([DifferentNumberCountersOfTypeOnEachCardInExile(ManaValueOfExiled(EachableExiled), {{CounterType[0]}}, And([{{SpecificCard[0]}}, WasExiledThisWay]))]), CreateEachExiledCardEffect(And([{{SpecificCard[0]}}, WasExiledThisWay]), [AddAbilityIfItDoesntHaveIt([BasicSuspend])])])",
     "Exile the top {{Number}} cards of your library. Until the end of your next turn, you may play those cards":
       "ActionList([Exile([TheTopNumberCardsOfLibrary({{Number[0]}})], []), CreatePlayerEffectUntil(You, [MayPlayExiledCards(TheCardsExiledThisWay)], UntilTheEndOfPlayersNextTurn(You))])",
     "Exile up to one target {{Permanent}}. If you do, return it to the battlefield under its owner's control at the beginning of the next end step":
@@ -27112,8 +27112,8 @@
       "WasKicked(Targeted([TargetPermanent({{Permanent[0]}})], ActionList([DestroyPermanent(Ref_TargetPermanent), DrawNumberCards({{Number[0]}})]))), WasntKicked(Targeted([TargetPermanent({{Permanent[0]}})], ActionList([DestroyPermanent(Ref_TargetPermanent)])))",
     "Destroy target {{Permanent}}. If this spell was kicked, instead destroy target {{Permanent}}":
       "WasKicked(Targeted([TargetPermanent({{Permanent[1]}})], ActionList([DestroyPermanent(Ref_TargetPermanent)]))), WasntKicked(Targeted([TargetPermanent({{Permanent[0]}})], ActionList([DestroyPermanent(Ref_TargetPermanent)])))",
-    "Destroy target {{Permanent}}. If this spell was kicked, it deals damage equal to {{GameNumber(ThatPermanent)}} to target {{Creature}}":
-      "WasKicked(Targeted([TargetPermanent({{Permanent[0]}}), TargetPermanent({{Creature[0]}})], ActionList([DestroyPermanent(Ref_TargetPermanent1), PermanentDealsDamage(Ref_TargetPermanent1, {{GameNumber(ThatPermanent=Ref_TargetPermanent1)[0]}}, Permanent(Ref_TargetPermanent2))]))), WasntKicked(Targeted([TargetPermanent({{Permanent[0]}})], ActionList([DestroyPermanent(Ref_TargetPermanent)])))",
+    "Destroy target {{Permanent}}. If this spell was kicked, it deals damage equal to that permanent's mana value to target {{Creature}}":
+      "WasKicked(Targeted([TargetPermanent({{Permanent[0]}}), TargetPermanent({{Creature[0]}})], ActionList([DestroyPermanent(Ref_TargetPermanent1), SpellDealsDamage(ThisSpell, ManaValueOfPermanent(Ref_TargetPermanent1), Permanent(Ref_TargetPermanent2))]))), WasntKicked(Targeted([TargetPermanent({{Permanent[0]}})], ActionList([DestroyPermanent(Ref_TargetPermanent)])))",
     "Destroy target {{Permanent}}. If this spell was kicked, scry {{Digits}}":
       "WasKicked(Targeted([TargetPermanent({{Permanent[0]}})], ActionList([DestroyPermanent(Ref_TargetPermanent), Scry({{Digits[0]}})]))), WasntKicked(Targeted([TargetPermanent({{Permanent[0]}})], ActionList([DestroyPermanent(Ref_TargetPermanent)])))",
     "Draw {{Number}} cards, then discard {{Number}} cards. If this spell was kicked, target player discards {{Number}} cards":
@@ -27155,7 +27155,7 @@
     "Return target {{Permanent}} to its owner's hand. If this spell was kicked, draw a card":
       "WasKicked(Targeted([TargetPermanent({{Permanent[0]}})], ActionList([PutPermanentIntoItsOwnersHand(Ref_TargetPermanent), DrawACard]))), WasntKicked(Targeted([TargetPermanent({{Permanent[0]}})], ActionList([PutPermanentIntoItsOwnersHand(Ref_TargetPermanent)])))",
     "Return target {{Permanent}} to its owner's hand. If this spell was kicked, it deals {{Digits}} damage to another target {{Creature}}":
-      "WasKicked(Targeted([TargetPermanent({{Permanent[0]}}), TargetPermanent(And([Other(Ref_TargetPermanent1), {{Creature[0]}}]))], ActionList([PutPermanentIntoItsOwnersHand(Ref_TargetPermanent1), PermanentDealsDamage(Ref_TargetPermanent1, {{Digits[0]}}, Permanent(Ref_TargetPermanent2))]))), WasntKicked(Targeted([TargetPermanent({{Permanent[0]}})], ActionList([PutPermanentIntoItsOwnersHand(Ref_TargetPermanent1)])))",
+      "WasKicked(Targeted([TargetPermanent({{Permanent[0]}}), TargetPermanent(And([Other(Ref_TargetPermanent1), {{Creature[0]}}]))], ActionList([PutPermanentIntoItsOwnersHand(Ref_TargetPermanent1), SpellDealsDamage(ThisSpell, {{Digits[0]}}, Permanent(Ref_TargetPermanent2))]))), WasntKicked(Targeted([TargetPermanent({{Permanent[0]}})], ActionList([PutPermanentIntoItsOwnersHand(Ref_TargetPermanent1)])))",
     "Return target {{Permanent}} to its owner's hand. If this spell was kicked, put that permanent on the bottom of its owner's library instead":
       "WasKicked(Targeted([TargetPermanent({{Permanent[0]}})], ActionList([PutPermanentOnBottomOfOwnersLibrary(Ref_TargetPermanent)]))), WasntKicked(Targeted([TargetPermanent({{Permanent[0]}})], ActionList([PutPermanentIntoItsOwnersHand(Ref_TargetPermanent)])))",
     "Return target {{Permanent}} to its owner's hand. If this spell was kicked, return another target {{Permanent}} to its owner's hand":
@@ -28199,7 +28199,7 @@
     "Counter target {{Spell}}. If that spell is countered this way, put that card on your choice of the top or bottom of its owner's library instead of into that player's graveyard":
       "Targeted([TargetSpell({{Spell[0]}})], ActionList([CounterSpellIntoTopOrBottomOfLibrary(Ref_TargetSpell)]))",
     "Counter target {{Spell}}. If the spell is countered this way, exile it with {{Number}} {{CounterType}} counters on it instead of putting it into its owner's graveyard. If it doesn't have suspend, it gains suspend":
-      "Targeted([TargetSpell({{Spell[0]}})], ActionList([CounterSpellIntoExileWithANumberOfCountersAndWithEffects(Ref_TargetSpell, {{Number[0]}}, {{CounterType[0]}}, [AddAbility([BasicSuspend])])]))",
+      "Targeted([TargetSpell({{Spell[0]}})], ActionList([CounterSpellIntoExileWithANumberOfCountersAndWithEffects(Ref_TargetSpell, {{Number[0]}}, {{CounterType[0]}}, [AddAbilityIfItDoesntHaveIt([BasicSuspend])])]))",
     "Counter target {{Spell}}. If {{Condition(ThatSpell)}}, instead counter that spell, scry {{Digits}}, then draw a card":
       "Targeted([TargetSpell({{Spell[0]}})], ActionList([IfElse({{Condition(ThatSpell=Ref_TargetSpell)[0]}}, [CounterSpell(Ref_TargetSpell), Scry({{Digits[0]}}), DrawACard], [CounterSpell(Ref_TargetSpell)])]))",
     "Counter target {{Spell}}. If {{Condition(ThatSpell)}}, proliferate":
@@ -29225,7 +29225,7 @@
     "Draw {{Number}} cards, then shuffle a card from your hand into your library":
       "ActionList([DrawNumberCards({{Number[0]}}), ChooseACardInHand(AnyCard), ShuffleCardFromHandIntoLibrary(TheChosenCardInHand)])",
     "Draw {{Number}} cards, then you may exile {{a}} {{SpecificCard}} from your hand with a number of {{CounterType}} counters on it equal to its mana value. Then target opponent does the same. Cards exiled this way that don't have suspend gain suspend.\nTime travel":
-      "Targeted([TargetPlayer(Opponent)], ActionList([DrawNumberCards({{Number[0]}}), MayActions([Exile([ACardOfTypeFromHand({{SpecificCard[0]}})], [ExilesWithNumberCounters(ItsManaValue, {{CounterType[0]}})]), CreateExiledCardEffect(TheCardExiledThisWay, [AddAbility([BasicSuspend])])]), PlayerAction(Ref_TargetPlayer, DrawNumberCards({{Number[0]}})), PlayerMayActions(Ref_TargetPlayer, [Exile([ACardOfTypeFromHand({{SpecificCard[0]}})], [ExilesWithNumberCounters(ItsManaValue, {{CounterType[0]}})]), CreateExiledCardEffect(TheCardExiledThisWay, [AddAbility([BasicSuspend])])]), TimeTravel]))",
+      "Targeted([TargetPlayer(Opponent)], ActionList([DrawNumberCards({{Number[0]}}), MayActions([Exile([ACardOfTypeFromHand({{SpecificCard[0]}})], [ExilesWithNumberCounters(ItsManaValue, {{CounterType[0]}})]), CreateExiledCardEffect(TheCardExiledThisWay, [AddAbilityIfItDoesntHaveIt([BasicSuspend])])]), PlayerAction(Ref_TargetPlayer, DrawNumberCards({{Number[0]}})), PlayerMayActions(Ref_TargetPlayer, [Exile([ACardOfTypeFromHand({{SpecificCard[0]}})], [ExilesWithNumberCounters(ItsManaValue, {{CounterType[0]}})]), CreateExiledCardEffect(TheCardExiledThisWay, [AddAbilityIfItDoesntHaveIt([BasicSuspend])])]), TimeTravel]))",
     "Draw {{Number}} cards, untap up to {{Number}} {{Permanents}}, then discard a card":
       "ActionList([DrawNumberCards({{Number[0]}}), UntapUptoNumberPermanents({{Number[1]}}, {{Permanents[0]}}), DiscardACard])",
     "Draw {{Number}} cards.\n{{AbilityWord}} - If {{Condition}}, draw {{Number}} cards instead":
@@ -29819,7 +29819,7 @@
     "Exile target {{Permanent}} an opponent controls. That player may put {{a}} {{SpecificCard}} from their hand onto the battlefield":
       "Targeted([TargetPermanent(And([{{Permanent[0]}}, ControlledByAPlayer(Opponent)]))], ActionList([Exile([Permanent(Ref_TargetPermanent)], []), PlayerMayAction(ControllerOfPermanent(Ref_TargetPermanent), PutACardFromHandOnBattlefield({{SpecificCard[0]}}, [EntersNormally]))]))",
     "Exile target {{Permanent}} and put {{Number}} {{CounterType}} counters on it. If it doesn't have suspend, it gains suspend":
-      "Targeted([TargetPermanent({{Permanent[0]}})], ActionList([Exile([Permanent(Ref_TargetPermanent)], []), PutCounters([NumberCountersOfTypeOnEachCardInExile({{Number[0]}}, {{CounterType[0]}}, TheCardsExiledThisWay)]), If(ExiledCardPassesFilter(TheCardExiledThisWay, DoesntHaveAbility(AnySuspend)), [CreateEachExiledCardEffect(TheCardsExiledThisWay, [AddAbility([BasicSuspend])])])]))",
+      "Targeted([TargetPermanent({{Permanent[0]}})], ActionList([Exile([Permanent(Ref_TargetPermanent)], []), PutCounters([NumberCountersOfTypeOnEachCardInExile({{Number[0]}}, {{CounterType[0]}}, TheCardsExiledThisWay)]), If(ExiledCardPassesFilter(TheCardExiledThisWay, DoesntHaveAbility(AnySuspend)), [CreateEachExiledCardEffect(TheCardsExiledThisWay, [AddAbilityIfItDoesntHaveIt([BasicSuspend])])])]))",
     "Exile target {{Permanent}} and target {{Permanent}}":
       "Targeted([TargetPermanent({{Permanent[0]}}), TargetPermanent({{Permanent[1]}})], ActionList([Exile([Permanent(Ref_TargetPermanent1), Permanent(Ref_TargetPermanent2)], [])]))",
     "Exile target {{Permanent}} and the top card of your library. For each of those cards, its owner may play it until the end of their next turn":
@@ -29909,7 +29909,7 @@
     "Exile target {{Permanent}}. Its controller loses {{Digits}} life and you gain {{Digits}} life":
       "Targeted([TargetPermanent({{Permanent[0]}})], ActionList([Exile([Permanent(Ref_TargetPermanent)], []), PlayerAction(ControllerOfPermanent(Ref_TargetPermanent), LoseLife({{Digits[0]}})), GainLife({{Digits[1]}})]))",
     "Exile target {{Permanent}}. Its controller manifests the top card of their library":
-      "Targeted([TargetPermanent({{Permanent[0]}})], ActionList([Exile([Permanent(Ref_TargetPermanent)], []), PlayerAction(ControllerOfPermanent(Ref_TargetPermanent), ManifestTheTopCardOfPlayersLibrary(You))]))",
+      "Targeted([TargetPermanent({{Permanent[0]}})], ActionList([Exile([Permanent(Ref_TargetPermanent)], []), PlayerAction(ControllerOfPermanent(Ref_TargetPermanent), ManifestTheTopCardOfPlayersLibrary(ControllerOfPermanent(Ref_TargetPermanent)))]))",
     "Exile target {{Permanent}}. Its controller may search their library for {{a}} {{SpecificCard}}, put that card onto the battlefield tapped, then shuffle":
       "Targeted([TargetPermanent({{Permanent[0]}})], ActionList([Exile([Permanent(Ref_TargetPermanent)], []), PlayerMayAction(ControllerOfPermanent(Ref_TargetPermanent), SearchLibrary([FindACardOfType({{SpecificCard[0]}}), PutFoundCardsOntoBattlefield([EntersTapped]), Shuffle]))]))",
     "Exile target {{Permanent}}. Its controller may search their library for {{a}} {{SpecificCard}}, reveal it, put it into their hand, then shuffle":
@@ -32218,6 +32218,8 @@
       "Targeted([TargetPermanent(And([IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(You))])), TargetPermanent(And([IsCardtype(Creature), ControlledByAPlayer(Opponent)]))], ActionList([Fight(Ref_TargetPermanent1, Ref_TargetPermanent2), CreateReplaceWouldPutIntoGraveyardUntil(APermanentWouldDie(SinglePermanent(Ref_TargetPermanent2)), [ExileItInstead], UntilEndOfTurn)]))",
     "Target creature you control fights target creature an opponent controls. If the creature the opponent controls is dealt excess damage this way, add that much {{ManaProduceSymbol}}.\nUntil end of turn, you don't lose unspent red mana as steps and phases end":
       "Targeted([TargetPermanent(And([IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(You))])), TargetPermanent(And([IsCardtype(Creature), ControlledByAPlayer(Opponent)]))], ActionList([Fight(Ref_TargetPermanent1, Ref_TargetPermanent2), If(PermanentPassesFilter(Ref_TargetPermanent2, WasDealtExcessDamageThisWay), [AddManaRepeated({{ManaProduceSymbol[0]}}, AmountOfExcessDamageDealtToPermanentsThisWay(SinglePermanent(Ref_TargetPermanent2)))]), CreatePlayerEffectUntil(You, [DoesntLoseColoredManaAsStepsAndPhasesEnd(UnspentRedMana)], UntilEndOfTurn)]))",
+    "Target creature you control fights target creature the opponent to your left controls. Then that player may copy this spell and may choose new targets for the copy":
+      "Targeted([TargetPermanent(And([IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(You))])), TargetPermanent(And([IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(OpponentToTheLeftOfYou))]))], ActionList([Fight(Ref_TargetPermanent1, Ref_TargetPermanent2), PlayerMayAction(OpponentToTheLeftOfYou, CopySpellAndMayChooseNewTargets(ThisSpell))]))",
     "Target creature you control fights target creature you don't control.\n{{AbilityWord}} - The creature you control gets {{PTMod}} until end of turn before it fights if {{Condition}}":
       "Targeted([TargetPermanent(And([IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(You))])), TargetPermanent(And([IsCardtype(Creature), ControlledByAPlayer(Other(You))]))], ActionList([If({{Condition[0]}}, [CreatePermanentLayerEffectUntil(Ref_TargetPermanent1, [AdjustPT({{PTMod[0]}})], UntilEndOfTurn)]), Fight(Ref_TargetPermanent1, Ref_TargetPermanent2)]))",
     "Target creature you control fights target creature you don't control. When the creature you control wins the fight, draw a card":
@@ -32230,6 +32232,8 @@
       "Targeted([TargetPermanent(And([IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(You))])), TargetPermanent(And([IsCardtype(Creature), ControlledByAPlayer(Opponent)]))], ActionList([CreatePermanentLayerEffectUntil(Ref_TargetPermanent1, [AdjustPT({{PTMod[0]}})], UntilEndOfTurn), Reflexive_Fight_WhenExcessDamageIsDealtToPermanent(Ref_TargetPermanent1, Ref_TargetPermanent2, Ref_TargetPermanent2, Targeted([UptoOneTargetPermanent({{Permanent[0]}})], ActionList([DestroyPermanent(Ref_TargetPermanent)])))]))",
     "Target creature you control perpetually gets {{PTMod}}. When that creature dies this turn, return it to the battlefield tapped under its owner's control":
       "Targeted([TargetPermanent(And([IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(You))]))], ActionList([CreatePerpetualPermanentEffect(Ref_TargetPermanent, [AdjustPT({{PTMod[0]}})]), CreateTriggerUntil(WhenAPermanentDies(SinglePermanent(Ref_TargetPermanent)), ActionList([PutGraveyardCardOntoBattlefield(Trigger_ThatGraveyardCard, [EntersTapped, EntersUnderOwnersControl])]), UntilEndOfTurn)]))",
+    "Target creature's owner shuffles it into their library, then faces a villainous choice - They lose {{Digits}} life, or they shuffle another creature they own into their library":
+      "Targeted([TargetPermanent(IsCardtype(Creature))], ActionList([ShufflePermanentIntoLibrary(Ref_TargetPermanent), PlayerAction(OwnerOfPermanent(Ref_TargetPermanent), FaceAVillianousChoice([[PlayerAction(ActionPlayer, LoseLife({{Digits[0]}}))], [PlayerAction(ActionPlayer, ShuffleAPermanentIntoLibrary(And([Other(Ref_TargetPermanent), IsCardtype(Creature), OwnedByAPlayer(SinglePlayer(ActionPlayer))])))]]))]))",
     "Target opponent chooses a creature they control. Other creatures they control can't block this turn":
       "Targeted([TargetPlayer(Opponent)], ActionList([PlayerAction(Ref_TargetPlayer, ChooseAPermanent(And([IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(ActionPlayer))]))), CreateEachPermanentRuleEffectUntil(And([Other(ThePermanentChosenThisWay), IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(Ref_TargetPlayer))]), [CantBlock], UntilEndOfTurn)]))",
     "Target opponent chooses a number. You may have that player lose that much life. If you don't, that player sacrifices all but that many {{Permanents}} of their choice":
@@ -32870,8 +32874,6 @@
       "Targeted([TargetPermanent({{Creature[0]}}), TargetPermanent(And([Other(Ref_TargetPermanent1), {{Creature[1]}}]))], ActionList([Fight(Ref_TargetPermanent1, Ref_TargetPermanent2)]))",
     "Target {{Creature}} fights target {{Creature}}":
       "Targeted([TargetPermanent({{Creature[0]}}), TargetPermanent({{Creature[1]}})], ActionList([Fight(Ref_TargetPermanent1, Ref_TargetPermanent2)]))",
-    "Target {{Creature}} fights target {{Creature}} the opponent to your left controls. Then that player may copy this spell and may choose new targets for the copy":
-      "Targeted([TargetPermanent({{Creature[0]}}), TargetPermanent(And([{{Creature[1]}}, ControlledByPlayer(OpponentToTheLeftOfYou)]))], ActionList([Fight(Ref_TargetPermanent1, Ref_TargetPermanent2), PlayerMayAction(ControllerOfTargetPermanent2, CopySpellAndMayChooseNewTargets(ThisSpell))]))",
     "Target {{Creature}} fights target {{Creature}}. {{Reminder}}\nCreate a Treasure token":
       "Targeted([TargetPermanent({{Creature[0]}}), TargetPermanent({{Creature[1]}})], ActionList([Fight(Ref_TargetPermanent1, Ref_TargetPermanent2), CreateTokens([TreasureToken], [])]))",
     "Target {{Creature}} gains protection from creatures your opponents control until end of turn. Untap it":
@@ -33187,7 +33189,7 @@
     "Target {{Creature}} gets {{PTMod}} until end of turn. When that creature dies this turn, you draw a card":
       "Targeted([TargetPermanent({{Creature[0]}})], ActionList([CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AdjustPT({{PTMod[0]}})], UntilEndOfTurn), CreateTriggerUntil(WhenAPermanentDies(SinglePermanent(Ref_TargetPermanent)), ActionList([DrawACard]), UntilEndOfTurn)]))",
     "Target {{Creature}} gets {{PTMod}} until end of turn. When that creature leaves the battlefield this turn, you get a one-time boon with \"{{OneTimeBoonQuotedAbility}}\".\nDraw a card":
-      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AdjustPT({{PTMod[0]}})], UntilEndOfTurn), CreateFutureTrigger(WhenPermanentLeavesTheBattlefield(Ref_TargetPermanent), ActionList([GetOneTimeBoon({{OneTimeBoonQuotedAbility[0]}})])), DrawACard]))",
+      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AdjustPT({{PTMod[0]}})], UntilEndOfTurn), CreateTriggerUntil(WhenAPermanentLeavesTheBattlefield(SinglePermanent(Ref_TargetPermanent)), ActionList([GetOneTimeBoon({{OneTimeBoonQuotedAbility[0]}})]), UntilEndOfTurn), DrawACard]))",
     "Target {{Creature}} gets {{PTMod}} until end of turn. You draw a card and gain {{Digits}} life":
       "Targeted([TargetPermanent({{Creature[0]}})], ActionList([CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AdjustPT({{PTMod[0]}})], UntilEndOfTurn), DrawACard, GainLife({{Digits[0]}})]))",
     "Target {{Creature}} gets {{PTMod}} until end of turn. You gain {{Digits}} life":
@@ -33203,7 +33205,7 @@
     "Target {{Creature}} gets {{PTMod}} until end of turn. You may remove {{a}} {{CounterType}} counter from it":
       "Targeted([TargetPermanent({{Creature[0]}})], ActionList([CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AdjustPT({{PTMod[0]}})], UntilEndOfTurn), MayAction(RemoveCounters([ACounterOfTypeFromPermanent({{CounterType[0]}}, Ref_TargetPermanent)]))]))",
     "Target {{Creature}} gets {{PTMod}} until end of turn. You may tap any number of untapped {{Zombie}} creatures you control. If you do, put {{a}} {{CounterType}} counter on each of those {{Zombies}}":
-      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AdjustPT({{PTMod[0]}})], UntilEndOfTurn), TapAnyNumberOfPermanents(And([IsUntapped, IsCreatureType({{Zombie[0]}}), IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(You))])), PutCounters([NumberCountersOfTypeOnPermanent(TheNumberOfPermanentsTappedThisWay, {{CounterType[0]}}, Ref_TargetPermanent)])]))",
+      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AdjustPT({{PTMod[0]}})], UntilEndOfTurn), TapAnyNumberOfPermanents(And([IsUntapped, IsCreatureType({{Zombie[0]}}), IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(You))])), PutCounters([ACounterOfTypeOnEachPermanent({{CounterType[0]}}, ThePermanentsTappedThisWay)])]))",
     "Target {{Creature}} gets {{PTMod}}, becomes {{Black}}, and gains {{Hasable}} until end of turn":
       "Targeted([TargetPermanent({{Creature[0]}})], ActionList([CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AdjustPT({{PTMod[0]}}), SetColor(SimpleColorList([{{Black[0]}}])), AddAbility([{{Hasable[0]}}])], UntilEndOfTurn)]))",
     "Target {{Creature}} has base power and toughness {{PT}} until end of turn":
@@ -33326,8 +33328,6 @@
       "Targeted([TargetPermanent({{Permanent[0]}})], ActionList([PlayerAction(OwnerOfPermanent(Ref_TargetPermanent), ReturnPermanentToTopOrBottomOfLibrary(Ref_TargetPermanent)), CreateTokens([TokenWithPT({{PT[0]}}, {{CreatureToken[0]}}, [{{Hasable[0]}}])], [])]))",
     "Target {{Permanent}}'s owner shuffles it into their library":
       "Targeted([TargetPermanent({{Permanent[0]}})], ActionList([ShufflePermanentIntoLibrary(Ref_TargetPermanent)]))",
-    "Target {{Permanent}}'s owner shuffles it into their library, then faces a villainous choice - They lose {{Digits}} life, or they shuffle another {{Permanent}} they own into their library":
-      "Targeted([TargetPermanent({{Permanent[0]}})], ActionList([ShufflePermanentIntoLibrary(Ref_TargetPermanent), PlayerAction(OwnerOfPermanent(Ref_TargetPermanent), FaceAVillianousChoice([[PlayerAction(ActionPlayer, LoseLife({{Digits[0]}}))], [PlayerAction(ActionPlayer, ShuffleAPermanentIntoLibrary(And([{{Permanent[1]}}, OwnedByAPlayer(SinglePlayer(ActionPlayer))])))]]))]))",
     "Target {{Planeswalker}} deals damage equal to its loyalty to target {{CreatureOrPlaneswalker}}":
       "Targeted([TargetPermanent({{Planeswalker[0]}}), TargetPermanent({{CreatureOrPlaneswalker[0]}})], ActionList([PermanentDealsDamage(Ref_TargetPermanent1, LoyaltyOfPermanent(Ref_TargetPermanent1), Permanent(Ref_TargetPermanent2))]))",
     "Target {{SpecificCard}} in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost":
@@ -35187,7 +35187,7 @@
     "Each other creature you control enters with a number of additional {{CounterType}} counters on it equal to {{GameNumber(~Permanent)}} and as {{a}} {{Zombie}} in addition to its other types":
       "ReplaceWouldEnter(APermanentWouldEnterTheBattlefield(And([Other(ThisPermanent), IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(You))])), [EntersWithNumberCounters({{GameNumber(~Permanent=^~Permanent)[0]}}, {{CounterType[0]}}), EntersWithLayerEffect([AddCreatureType({{Zombie[0]}})])])",
     "Each other creature you control gets {{PTMod}} as long as it's not attacking or blocking":
-      "EachPermanentLayerEffect(And([Other(ThisPermanent), IsCardtype(Creature), Not(Or([IsAttacking, IsBlocking]))]), [AdjustPT({{PTMod[0]}})])",
+      "EachPermanentLayerEffect(And([Other(ThisPermanent), IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(You)), Not(Or([IsAttacking, IsBlocking]))]), [AdjustPT({{PTMod[0]}})])",
     "Each other creature you control has hexproof from each of its colors":
       "EachPermanentLayerEffect(And([Other(ThisPermanent), IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(You))]), [AddAbility([HexproofFrom(FromColor(ItsOwnColors))])])",
     "Each other {{Creature}} gets {{PTModX}}, where X is {{GameNumber(~Permanent)}}":
@@ -35454,8 +35454,6 @@
       "EachPermanentLayerEffect({{Permanents(~Permanent=^~Permanent)[0]}}, [AddAbility([{{Hasable[0]}}])])",
     "{{Permanents}} enter as a copy of this creature":
       "ReplaceWouldEnter(APermanentWouldEnterTheBattlefield({{Permanents[0]}}), [EnterAsACopyOfPermanent(ThisPermanent, NoCopyEffects)])",
-    "{{Permanents}} get {{PTMod}} for each other {{Zombie}} you control and can't be blocked by monocolored creatures":
-      "EachPermanentLayerEffect({{Permanents[0]}}, [AdjustPTForEach({{PTMod[0]}}, TheNumberOfPermanentsOnTheBattlefield(And([Other(ThisPermanent), IsCreatureType({{Zombie[0]}}), ControlledByAPlayer(SinglePlayer(You))])))]), EachPermanentRuleEffect({{Permanents[0]}}, [CantBeBlockedByDefenders(IsMonocolored)])",
     "{{Permanents}} have all activated abilities of all creature cards exiled with {{ThisPermanent}}":
       "EachPermanentLayerEffect({{Permanents[0]}}, [AddAbilityFromAnExiledHasable(And([IsCardtype(Creature), TheExiledCards]), [ActivatedAbility])])",
     "{{Permanents}} have all activated abilities of all creature cards exiled with {{~Permanent}}":
@@ -35726,6 +35724,8 @@
       "PermanentRuleEffect(ThisPermanent, [CrewsVehiclesUsingToughnessRatherThanPower, SaddlesMountsUsingToughnessRatherThanPower])",
     "{{ThisPermanent}}'s equip ability costs {{CostReduce}} less to activate if it targets {{a}} {{Creature}}":
       "PermanentRuleEffect(ThisPermanent, [DecreaseEquipAbilityCostWhenTargetingAPermanent({{CostReduce[0]}}, {{Creature[0]}})])",
+    "{{Zombies}} you control get {{PTMod}} for each other {{Zombie}} you control and can't be blocked by monocolored creatures":
+      "EachPermanentLayerEffect(And([IsCreatureType({{Zombies[0]}}), ControlledByAPlayer(SinglePlayer(You))]), [AdjustPTForEach({{PTMod[0]}}, TheNumberOfPermanentsOnTheBattlefield(And([Other(EachablePermanent), IsCreatureType({{Zombie[0]}}), ControlledByAPlayer(SinglePlayer(You))])))]), EachPermanentRuleEffect(And([IsCreatureType({{Zombies[0]}}), ControlledByAPlayer(SinglePlayer(You))]), [CantBeBlockedByDefenders(IsMonocolored)])",
     "{{~Permanent}} and other {{Permanents}} have {{Hasable}}":
       "EachPermanentLayerEffect(Or([SinglePermanent(ThisPermanent), And([Other(ThisPermanent), {{Permanents[0]}}])]), [AddAbility([{{Hasable[0]}}])])",
     "{{~Permanent}} assigns combat damage as though her power were positive":
@@ -35826,8 +35826,8 @@
       "PermanentLayerEffect(ThisPermanent, [AddAbilityFromEachPermanentHasable(And([Other(ThisPermanent), {{Permanent[0]}}]), [ActivatedAbility])])",
     "{{~Permanent}} has all activated abilities of lands your opponents control except mana abilities":
       "PermanentLayerEffect(ThisPermanent, [AddAbilityFromEachPermanentHasable(And([IsCardtype(Land), ControlledByAPlayer(Opponent)]), [And([ActivatedAbility, NonManaAbility])])])",
-    "{{~Permanent}} has all loyalty abilities of all other {{Permanents}} on the battlefield":
-      "PermanentLayerEffect(ThisPermanent, [AddAbilityFromEachPermanentHasable({{Permanents[0]}}, [LoyaltyAbility])])",
+    "{{~Permanent}} has all loyalty abilities of all other planeswalkers on the battlefield":
+      "PermanentLayerEffect(ThisPermanent, [AddAbilityFromEachPermanentHasable(And([Other(ThisPermanent), IsCardtype(Planeswalker)]), [LoyaltyAbility])])",
     "{{~Permanent}} has annihilator X, where X is {{GameNumber(ThatPermanent)}}":
       "PermanentLayerEffect(ThisPermanent, [AddAbility([AnnihilatorX({{GameNumber(ThatPermanent=^~Permanent)[0]}})])])",
     "{{~Permanent}} has each activated ability of the exiled cards used to craft it. You may activate each of those abilities only once each turn":
@@ -37383,7 +37383,7 @@
     "Creature cards you own that aren't on the battlefield have flash":
       "CardEffect(And([IsCardtype(Creature), OwnedByAPlayer(SinglePlayer(You))]), [AddAbility([Flash])])",
     "Creature spells you cast gain offspring {{ManaCost}} as you cast them":
-      "PlayerEffect(You, [SpellsCastGainAbility(AnySpell, [Offspring({{ManaCost[0]}})])])",
+      "PlayerEffect(You, [SpellsCastGainAbility(IsCardtype(Creature), [Offspring({{ManaCost[0]}})])])",
     "Creature spells you cast with mana value {{Digits}} or greater cost {{CostReduce}} less to cast":
       "PlayerEffect(You, [DecreaseSpellCost(And([IsCardtype(Creature), ManaValueIs(GreaterThanOrEqualTo({{Digits[0]}}))]), {{CostReduce[0]}})])",
     "Creature spells you cast with power {{Digits}} or greater cost {{CostReduce}} less to cast":
@@ -39533,7 +39533,7 @@
     "put {{a}} {{CounterType}} counter on that creature and create a Blood token":
       "ActionList([PutCounters([ACounterOfTypeOnPermanent({{CounterType[0]}}, {{ThatCreature}})]), CreateTokens([BloodToken], [])])",
     "put {{a}} {{CounterType}} counter on that creature and each other creature you control that shares a creature type with it":
-      "ActionList([PutCounters([ACounterOfTypeOnPermanent({{CounterType[0]}}, {{ThatCreature}}), ACounterOfTypeOnEachPermanent({{CounterType[0]}}, And([IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(You)), SharesACreatureTypeWithPermanent({{ThatCreature}})]))])])",
+      "ActionList([PutCounters([ACounterOfTypeOnPermanent({{CounterType[0]}}, {{ThatCreature}}), ACounterOfTypeOnEachPermanent({{CounterType[0]}}, And([Other({{ThatCreature}}), IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(You)), SharesACreatureTypeWithPermanent({{ThatCreature}})]))])])",
     "put {{a}} {{CounterType}} counter on that creature and you gain {{Digits}} life":
       "ActionList([PutCounters([ACounterOfTypeOnPermanent({{CounterType[0]}}, {{ThatCreature}})]), GainLife({{Digits[0]}})])",
     "remove all {{CounterType}} counters from it and destroy it. That creature deals {{Digits}} damage to its controller":
@@ -41775,7 +41775,7 @@
     "copy it, except the copy isn't legendary. You may choose new targets for the copy":
       "ActionList([CopySpellAndMayChooseNewTargetsWithEffects({{ThatSpell}}, [RemoveSupertypes([Legendary])])])",
     "copy it, then exile the spell you cast with {{Number}} {{CounterType}} counters on it. If it doesn't have suspend, it gains suspend":
-      "ActionList([CopySpell(Trigger_ThatSpell), Exile([Spell(Trigger_ThatSpell)], [ExilesWithNumberCounters({{Number[0]}}, {{CounterType[0]}})]), CreateExiledCardEffect(TheCardExiledThisWay, [AddAbility([BasicSuspend])])])",
+      "ActionList([CopySpell(Trigger_ThatSpell), Exile([Spell(Trigger_ThatSpell)], [ExilesWithNumberCounters({{Number[0]}}, {{CounterType[0]}})]), CreateExiledCardEffect(TheCardExiledThisWay, [AddAbilityIfItDoesntHaveIt([BasicSuspend])])])",
     "copy it. If {{Condition}}, copy that spell twice instead. You may choose new targets for the copies":
       "ActionList([IfElse({{Condition[0]}}, [CopySpellNumberTimesAndMayChooseNewTargets({{ThatSpell}}, Integer(2))], [CopySpellAndMayChooseNewTargets({{ThatSpell}})])])",
     "copy it. You may choose new targets for the copy":
@@ -41837,7 +41837,7 @@
     "exile that card instead of putting it into your graveyard as it resolves. If you do, return it to your hand at the beginning of the next end step":
       "ActionList([CreateSpellEffect({{ThatSpell}}, [AsResolves([ExileResolvingSpell, CreateFutureTrigger(AtTheBeginningOfTheNextEndStep, ActionList([PutExiledCardIntoOwnersHand(TheCardExiledThisWay)]))])])])",
     "exile that card with {{Number}} {{CounterType}} counters on it instead of putting it into your graveyard as it resolves. Then if the exiled card doesn't have suspend, it gains suspend":
-      "ActionList([CreateSpellEffect({{ThatSpell}}, [AsResolves([ExileResolvingSpellWithNumberCountersOfTypeAndEffects({{Number[0]}}, {{CounterType[0]}}, [AddAbility([BasicSuspend])])])])])",
+      "ActionList([CreateSpellEffect({{ThatSpell}}, [AsResolves([ExileResolvingSpellWithNumberCountersOfTypeAndEffects({{Number[0]}}, {{CounterType[0]}}, [AddAbilityIfItDoesntHaveIt([BasicSuspend])])])])])",
     "exile that spell. If you do, create a token that's a copy of a random {{Card(ThatSpell)}}":
       "ActionList([MustCost(Exile([Spell({{ThatSpell}})], [])), If(CostWasPaid, [CreateTokens([TokenCopyOfACardAtRandom({{Card(ThatSpell=^ThatSpell)[0]}})], [])])])",
     "flip a coin. If you lose the flip, return that spell to its owner's hand. If you win the flip, copy that spell, and you may choose new targets for the copy":
@@ -42121,7 +42121,7 @@
     "draw X cards":
       "ActionList([DrawNumberCards({{X}})])",
     "each opponent mills X cards. Put all creature cards milled this way onto the battlefield face down under your control. They're {{PT}} {{Zombie}} artifact creatures":
-      "ActionList([EachPlayerAction(Opponent, MillNumberCards({{X}})), PutOnBattlefield([EachCardOfTypeMilledThis(IsCardtype(Creature))], [EntersAsFaceDownArtifactCreature({{PT[0]}}, {{Zombie[0]}}), EntersUnderPlayersControl(You)])])",
+      "ActionList([EachPlayerAction(Opponent, MillNumberCards({{X}})), PutOnBattlefield([EachCardOfTypeMilledThisWay(IsCardtype(Creature))], [EntersAsFaceDownArtifactCreature({{PT[0]}}, {{Zombie[0]}}), EntersUnderPlayersControl(You)])])",
     "each player sacrifices X {{Permanents}} of their choice":
       "ActionList([EachPlayerAction(AnyPlayer, SacrificeNumberPermanents({{X}}, {{Permanents[0]}}))])",
     "each {{Creature}} gets {{PTModX}} until end of turn":
@@ -42393,7 +42393,7 @@
     "convert {{~Permanent}}":
       "ActionList([ConvertPermanent(ThisPermanent)])",
     "convert {{~Permanent}}. If you do, create {{NamedCard}}, a legendary {{PT}} {{Black}} {{Zombie}} artifact creature token with {{Hasable}} and {{Hasable}}":
-      "ActionList([MustCost(ConvertPermanent(ThisPermanent)), If(CostWasPaid, [CreateTokens([NamedTokenWithPT({{NamedCard[0]}}, {{PT[0]}}, Colors([{{Black[0]}}]), [], [Artifact, Creature], SubtypesList([{{Zombie[0]}}]), [{{Hasable[0]}}, {{Hasable[1]}}])], [])])])",
+      "ActionList([MustCost(ConvertPermanent(ThisPermanent)), If(CostWasPaid, [CreateTokens([NamedTokenWithPT({{NamedCard[0]}}, {{PT[0]}}, Colors([{{Black[0]}}]), [Legendary], [Artifact, Creature], SubtypesList([{{Zombie[0]}}]), [{{Hasable[0]}}, {{Hasable[1]}}])], [])])])",
     "copy the enchanted instant card. You may cast the copy without paying its mana cost. If you do, exile the enchanted card and attach this Aura to another {{SpecificCard}} in a graveyard":
       "ActionList([CopyEnchantedGraveyardCard, MayCost(CastCopiedCardWithoutPaying), If(CostWasPaid, [Exile([CardInGraveyards(HostGraveyardCard)], []), AttachPermanentToACardInAPlayersGraveyard(ThisPermanent, {{SpecificCard[0]}}, AnyPlayer)])])",
     "counter target {{Spell}}. Put X {{CounterType}} counters on this creature, where X is that spell's mana value":
@@ -44736,6 +44736,8 @@
       "ActionList([MayAction(Reflexive_PayMana_WhenYouDo({{ManaCost[0]}}, ActionList([AttachPermanentToPermanent(ThisPermanent, {{ThatPermanent}})])))])",
     "you may return another {{Permanent}} to its owner's hand. If you do, this creature can't be blocked this turn":
       "ActionList([MayCost(PutAPermanentIntoItsOwnersHand(And([Other({{ThatPermanent}}), {{Permanent[0]}}]))), If(CostWasPaid, [CreatePermanentRuleEffectUntil(ThisPermanent, [CantBeBlocked], UntilEndOfTurn)])])",
+    "you may sacrifice another nonland permanent. When you do, each opponent exiles a nonland, nontoken permanent they control and a random nonland card from their library, then {{~Permanent}} deals damage to them equal to the total mana value of the cards exiled this way":
+      "ActionList([MayAction(Reflexive_Sacrifice_WhenYouDo([APermanent(And([Other({{ThatPermanent}}), IsNonCardtype(Land), IsPermanent]))], ActionList([ActionForEachPlayer(Opponent, [PlayerAction(EachablePlayer, Exile([APermanent(And([IsNonCardtype(Land), IsNonToken, IsPermanent, ControlledByAPlayer(SinglePlayer(EachablePlayer))])), ACardOfTypeFromPlayersLibraryAtRandom(IsNonCardtype(Land), EachablePlayer)], [])), PermanentDealsDamage(ThisPermanent, TotalManaValueOfExiledCards(TheCardsExiledByPlayerThisWay(EachablePlayer)), Player(EachablePlayer))])])))])",
     "you may sacrifice another {{Permanent}} or {{a}} {{Permanent}}. If you do, untap {{~Permanent}}. After this main phase, there is an additional combat phase followed by an additional main phase":
       "ActionList([MayCost(SacrificeAPermanent(Or([And([Other({{ThatPermanent}}), {{Permanent[0]}}]), {{Permanent[1]}}]))), If(CostWasPaid, [UntapPermanent(ThisPermanent)]), ThereIsAnAdditionalCombatPhaseAndAnAdditionalMainPhase])",
     "you may sacrifice another {{Permanent}} or {{a}} {{Permanent}}. If you do, {{~Permanent}} perpetually gets {{PTMod}} and gains {{Hasable}}":
@@ -44744,8 +44746,6 @@
       "ActionList([MayCost(SacrificeAPermanent(And([Other({{ThatPermanent}}), {{Permanent[0]}}]))), If(CostWasPaid, [PutCounters([ACounterOfTypeOnPermanent({{CounterType[0]}}, ThisPermanent)]), CreatePermanentLayerEffectUntil(ThisPermanent, [AddAbility([{{Hasable[0]}}])], UntilEndOfTurn)])])",
     "you may sacrifice another {{Permanent}}. If you do, this creature gains {{Hasable}} until end of turn":
       "ActionList([MayCost(SacrificeAPermanent(And([Other({{ThatPermanent}}), {{Permanent[0]}}]))), If(CostWasPaid, [CreatePermanentLayerEffectUntil(ThisPermanent, [AddAbility([{{Hasable[0]}}])], UntilEndOfTurn)])])",
-    "you may sacrifice another {{Permanent}}. When you do, each opponent exiles {{a}} {{Permanent}} they control and a random {{SpecificCard}} from their library, then {{~Permanent}} deals damage to them equal to the total mana value of the cards exiled this way":
-      "ActionList([MayAction(Reflexive_Sacrifice_WhenYouDo([APermanent(And([Other({{ThatPermanent}}), {{Permanent[0]}}]))], ActionList([EachPlayerAction(Opponent, Exile([APermanent(And([{{Permanent[1]}}, ControlledByAPlayer(SinglePlayer(EachablePlayer))])), ACardOfTypeFromPlayersLibraryAtRandom({{SpecificCard[0]}}, EachablePlayer)], [])), PermanentDealsDamage(ThisPermanent, TotalManaValueOfExiledCards(TheCardsExiledThisWay), Player(EachablePlayer))])))])",
     "you may tap {{Number}} other untapped creatures you control. If you do, this creature can't be blocked this turn":
       "ActionList([MayCost(TapNumberPermanents({{Number[0]}}, And([Other(ThisPermanent), IsUntapped, IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(You))]))), If(CostWasPaid, [CreatePermanentRuleEffectUntil(ThisPermanent, [CantBeBlocked], UntilEndOfTurn)])])"
   },
@@ -45073,7 +45073,7 @@
     "for each creature you controlled at the time it dealt combat damage to a player this turn, copy a random card with the same mana cost as that creature. You may pay {{ManaCost}}. If you do, choose one of those copies. If a copy of a permanent card is chosen, you may create a token that's a copy of that card. If a copy of an instant or sorcery card is chosen, you may cast the copy without paying its mana cost":
       "ActionList([CreateCopiesOfRandomCardsWithManaCosts(ManaCostsOfCombatCreatures(And([IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(You)), DealtCombatDamageToAPlayerThisTurn(AnyPlayer)]))), MayCost(PayMana({{ManaCost[0]}})), If(CostWasPaid, [ChooseCopyFromCopies, If(CopiedCardPassesFilter(IsPermanent), [MayAction(CreateTokens([TokenFromCopy], []))]), If(CopiedCardPassesFilter(Or([IsCardtype(Instant), IsCardtype(Sorcery)])), [MayAction(CastCopiedCardWithoutPaying)])])])",
     "you may exchange control of target creature you control that dealt combat damage to a player this combat and target creature that player controls":
-      "Targeted([TargetPermanent(And([IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(You)), DealtCombatDamageToAPlayerThisCombat(AnyPlayer)])), TargetPermanent(And([IsCardtype(Creature), ControlledByAPlayer(WasDealtDamageByPermanentThisCombat(Ref_TargetPermanent1))]))], ActionList([MayAction(ExchangeControl(Ref_TargetPermanent1, Ref_TargetPermanent2))]))"
+      "Targeted([TargetPermanent(And([IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(You)), DealtCombatDamageToAPlayerThisCombat(AnyPlayer)])), TargetPermanent(And([IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(ControllerOfPermanent(Ref_TargetPermanent1)))]))], ActionList([MayAction(ExchangeControl(Ref_TargetPermanent1, Ref_TargetPermanent2))]))"
   },
   "{{TriggerActions[ChooseACreatureType]}}": {
     "choose a creature type":
@@ -45401,7 +45401,7 @@
   },
   "{{TriggerActions[TheChosenCreatureType](ThatPermanent)}}": {
     "other creatures you control of the chosen type and creature cards of that type in your hand perpetually get {{PTMod}}":
-      "ActionList([CreatePerpetualEachPermanentEffect(And([IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(You)), IsCreatureTypeVariable(TheChosenCreatureType)]), [AdjustPT({{PTMod[0]}})]), CreatePerpetualCardsInPlayersHandEffect(And([IsCardtype(Creature), IsCreatureTypeVariable(TheChosenCreatureType)]), You, [AdjustPT({{PTMod[0]}})])])"
+      "ActionList([CreatePerpetualEachPermanentEffect(And([Other(ThisPermanent), IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(You)), IsCreatureTypeVariable(TheChosenCreatureType)]), [AdjustPT({{PTMod[0]}})]), CreatePerpetualCardsInPlayersHandEffect(And([IsCardtype(Creature), IsCreatureTypeVariable(TheChosenCreatureType)]), You, [AdjustPT({{PTMod[0]}})])])"
   },
   "{{TriggerActions[TheChosenCreatureType]}}": {
     "for each token you control of the chosen type that entered this turn, create a token that's a copy of it":
@@ -45989,7 +45989,7 @@
     "you may discover X, where X is {{GameNumber[WhenACreatureOrPlaneswalkerDies]}}":
       "ActionList([MayActions([Discover({{GameNumber[WhenACreatureOrPlaneswalkerDies][0]}})])])",
     "you may exile it and put {{Number}} {{CounterType}} counters on it. If you do, exile up to one target {{Permanent}} and put {{Number}} {{CounterType}} counters on it. Each card exiled this way that doesn't have suspend gains suspend":
-      "Targeted([UptoOneTargetPermanent({{Permanent[0]}})], ActionList([MayCost(Exile([CardInGraveyards(Trigger_ThatGraveyardCard)], [ExilesWithNumberCounters({{Number[0]}}, {{CounterType[0]}})])), If(CostWasPaid, [Exile([Permanent(Ref_TargetPermanent)], [ExilesWithNumberCounters({{Number[1]}}, {{CounterType[1]}})]), CreateEachExiledCardEffect(TheCardsExiledThisWay, [AddAbility([BasicSuspend])])])]))",
+      "Targeted([UptoOneTargetPermanent({{Permanent[0]}})], ActionList([MayCost(Exile([CardInGraveyards(Trigger_ThatGraveyardCard)], [ExilesWithNumberCounters({{Number[0]}}, {{CounterType[0]}})])), If(CostWasPaid, [Exile([Permanent(Ref_TargetPermanent)], [ExilesWithNumberCounters({{Number[1]}}, {{CounterType[1]}})]), CreateEachExiledCardEffect(TheCardsExiledThisWay, [AddAbilityIfItDoesntHaveIt([BasicSuspend])])])]))",
     "you may exile it. If you do, choose an opponent with the most life among your opponents. That player faces a villainous choice - They lose {{Digits}} life, or you create a token that's a copy of that card":
       "ActionList([MayCost(Exile([CardInGraveyards(Trigger_ThatGraveyardCard)], [])), If(CostWasPaid, [ChooseAPlayer(And([Opponent, LifeTotalIs(EqualTo(HighestLifeTotalAmongPlayers(Opponent)))])), PlayerAction(ThePlayerChosenThisWay, FaceAVillianousChoice([[PlayerAction(ThePlayerChosenThisWay, LoseLife({{Digits[0]}}))], [CreateTokens([TokenCopyOfExiledCard(TheCardExiledThisWay, NoTokenCopyEffects)], [])]]))])])",
     "you may exile it. If you do, create a token that's a copy of that card, except it's an enchantment and loses all other card types":
@@ -46079,7 +46079,7 @@
     "tap target {{Permanent}}. If {{Condition[WhenAPermanentEntersTheBattlefield,ThatEnteringPermanent=~](~Permanent)}}, that permanent doesn't untap during its controller's next untap step":
       "Targeted([TargetPermanent({{Permanent[0]}})], ActionList([TapPermanent(Ref_TargetPermanent), If({{Condition[WhenAPermanentEntersTheBattlefield,ThatEnteringPermanent=~](~Permanent=^~Permanent)[0]}}, [PermanentDoesntUntapDuringControllersNextUntap(Ref_TargetPermanent)])]))",
     "you get {{Energy}}. Then if you cast it from your hand, exile cards from the top of your library until you exile {{a}} {{SpecificCard}}. You may cast that card by paying an amount of {{EnergyCounters}} equal to its mana value rather than paying its mana cost":
-      "ActionList([GetEnergy(Integer({{Energy[0]}})), If(EnteringPermanentPassesFilter(WasCastFromTheirHand), [Exile([CardsFromTheTopOfLibraryUntilACardOfTypeIsExiled({{SpecificCard[0]}})], []), MayAction(CastExiledCardForAlternateCost(TheSpecificCardExiledThisWay, PayEnergy(ManaValueOfExiled(TheSpecificCardExiledThisWay))))])])"
+      "ActionList([GetEnergy(Integer({{Energy[0]}})), If(EnteringPermanentPassesFilter(WasCastFromPlayersHand(You)), [Exile([CardsFromTheTopOfLibraryUntilACardOfTypeIsExiled({{SpecificCard[0]}})], []), MayAction(CastExiledCardForAlternateCost(TheSpecificCardExiledThisWay, PayEnergy(ManaValueOfExiled(TheSpecificCardExiledThisWay))))])])"
   },
   "{{TriggerActions[WhenAPermanentEntersTheBattlefield]}}": {
     "create a Treasure token for each {{Eachable[ThatEnteringPermanent]}}":
@@ -48023,7 +48023,7 @@
     "draw a card. Each player loses {{Digits}} life":
       "ActionList([DrawACard, EachPlayerAction(AnyPlayer, LoseLife({{Digits[0]}}))])",
     "draw a card. Each player may put {{a}} {{SpecificCard}} from their hand onto the battlefield, then each opponent who didn't draws a card":
-      "ActionList([DrawACard, EachPlayerMayAction(AnyPlayer, PutACardFromHandOnBattlefield({{SpecificCard[0]}}, [EntersNormally])), EachPlayerAction(DidntTakeAction, DrawACard)])",
+      "ActionList([DrawACard, EachPlayerMayAction(AnyPlayer, PutACardFromHandOnBattlefield({{SpecificCard[0]}}, [EntersNormally])), EachPlayerAction(And([Opponent, DidntTakeAction]), DrawACard)])",
     "draw a card. If {{Condition}}, each opponent loses {{Digits}} life and you gain {{Digits}} life. Otherwise, you lose {{Digits}} life":
       "ActionList([DrawACard, IfElse({{Condition[0]}}, [EachPlayerAction(Opponent, LoseLife({{Digits[0]}})), GainLife({{Digits[1]}})], [LoseLife({{Digits[2]}})])])",
     "draw a card. Then discard a card unless {{Condition}}":
@@ -48591,9 +48591,9 @@
     "exile cards from the top of your library until you exile {{a}} {{SpecificCard}}. Put that card onto the battlefield or into your hand":
       "ActionList([Exile([CardsFromTheTopOfLibraryUntilACardOfTypeIsExiled({{SpecificCard[0]}})], []), ChooseAnAction([[PutExiledCardIntoOwnersHand(TheExiledCardFoundThisWay)], [PutExiledCardOntoBattlefield(TheExiledCardFoundThisWay, [EntersNormally])]])])",
     "exile cards from the top of your library until you exile {{a}} {{SpecificCard}}. Put {{Number}} {{CounterType}} counters on it. If it doesn't have suspend, it gains suspend":
-      "ActionList([Exile([CardsFromTheTopOfLibraryUntilACardOfTypeIsExiled({{SpecificCard[0]}})], []), PutCounters([NumberCountersOfTypeOnCardInExile({{Number[0]}}, {{CounterType[0]}}, TheSpecificCardExiledThisWay)]), CreateExiledCardEffect(TheSpecificCardExiledThisWay, [AddAbility([BasicSuspend])])])",
+      "ActionList([Exile([CardsFromTheTopOfLibraryUntilACardOfTypeIsExiled({{SpecificCard[0]}})], []), PutCounters([NumberCountersOfTypeOnCardInExile({{Number[0]}}, {{CounterType[0]}}, TheSpecificCardExiledThisWay)]), CreateExiledCardEffect(TheSpecificCardExiledThisWay, [AddAbilityIfItDoesntHaveIt([BasicSuspend])])])",
     "exile cards from the top of your library until you exile {{a}} {{SpecificCard}}. Put {{Number}} {{CounterType}} counters on that card. If it doesn't have suspend, it gains suspend":
-      "ActionList([Exile([CardsFromTheTopOfLibraryUntilACardOfTypeIsExiled({{SpecificCard[0]}})], []), PutCounters([NumberCountersOfTypeOnCardInExile({{Number[0]}}, {{CounterType[0]}}, TheSpecificCardExiledThisWay)]), CreateExiledCardEffect(TheSpecificCardExiledThisWay, [AddAbility([BasicSuspend])])])",
+      "ActionList([Exile([CardsFromTheTopOfLibraryUntilACardOfTypeIsExiled({{SpecificCard[0]}})], []), PutCounters([NumberCountersOfTypeOnCardInExile({{Number[0]}}, {{CounterType[0]}}, TheSpecificCardExiledThisWay)]), CreateExiledCardEffect(TheSpecificCardExiledThisWay, [AddAbilityIfItDoesntHaveIt([BasicSuspend])])])",
     "exile cards from the top of your library until you exile {{a}} {{SpecificCard}}. You may cast that card by discarding a card rather than paying its mana cost":
       "ActionList([Exile([CardsFromTheTopOfLibraryUntilACardOfTypeIsExiled({{SpecificCard[0]}})], []), MayAction(CastExiledCardForAlternateCost(TheSpecificCardExiledThisWay, DiscardACard))])",
     "exile cards from the top of your library until you exile {{a}} {{SpecificCard}}. You may cast that card this turn":
@@ -48621,7 +48621,7 @@
     "exile target instant or sorcery card from your graveyard chosen at random. At the beginning of your next upkeep, you may cast that card without paying its mana cost. If that spell would be put into your graveyard, exile it instead":
       "Targeted([TargetGraveyardCardAtRandom(And([Or([IsCardtype(Instant), IsCardtype(Sorcery)]), InAPlayersGraveyard(SinglePlayer(You))]))], ActionList([Exile([CardInGraveyards(Ref_TargetGraveyardCard)], []), CreateFutureTrigger(AtTheBeginningOfPlayersNextUpkeep(You), ActionList([MayAction(CastExiledCardWithoutPayingIntoExile(TheCardExiledThisWay))]))]))",
     "exile target nonland card from your graveyard with {{Number}} {{CounterType}} counters on it. If it doesn't have suspend, it gains suspend":
-      "Targeted([TargetGraveyardCard(And([IsNonCardtype(Land), InAPlayersGraveyard(SinglePlayer(You))]))], ActionList([Exile([CardInGraveyards(Ref_TargetGraveyardCard)], [ExilesWithNumberCounters({{Number[0]}}, {{CounterType[0]}})]), If(ExiledCardPassesFilter(TheCardExiledThisWay, DoesntHaveAbility(AnySuspend)), [CreateExiledCardEffect(TheCardExiledThisWay, [AddAbility([BasicSuspend])])])]))",
+      "Targeted([TargetGraveyardCard(And([IsNonCardtype(Land), InAPlayersGraveyard(SinglePlayer(You))]))], ActionList([Exile([CardInGraveyards(Ref_TargetGraveyardCard)], [ExilesWithNumberCounters({{Number[0]}}, {{CounterType[0]}})]), If(ExiledCardPassesFilter(TheCardExiledThisWay, DoesntHaveAbility(AnySuspend)), [CreateExiledCardEffect(TheCardExiledThisWay, [AddAbilityIfItDoesntHaveIt([BasicSuspend])])])]))",
     "exile target opponent's graveyard":
       "Targeted([TargetPlayer(Opponent)], ActionList([Exile([EachCardInGraveyards(InAPlayersGraveyard(SinglePlayer(Ref_TargetPlayer)))], [])]))",
     "exile target player's graveyard":
@@ -50371,7 +50371,7 @@
     "target opponent reveals cards from the top of their library until they reveal {{a}} {{SpecificCard}}. Put that card onto the battlefield tapped under your control and the rest into their graveyard":
       "Targeted([TargetPlayer(Opponent)], ActionList([PlayerAction(Ref_TargetPlayer, RevealCardsFromTheTopOfLibraryUntilACardOfTypeIsRevealed({{SpecificCard[0]}}, [PutTheCardFoundThisWayOntoTheBattlefield([EntersTapped, EntersUnderPlayersControl(You)]), PutTheRemainingCardsIntoGraveyard]))]))",
     "target opponent reveals cards from the top of their library until they reveal {{a}} {{SpecificCard}}. You put that card onto the battlefield under your control and lose life equal to that permanent's mana value. That player puts the rest of the revealed cards on the bottom of their library in a random order":
-      "Targeted([TargetPlayer(Opponent)], ActionList([PlayerAction(Ref_TargetPlayer, RevealCardsFromTheTopOfLibraryUntilACardOfTypeIsRevealed({{SpecificCard[0]}}, [PutTheCardFoundThisWayOntoTheBattlefield([EntersUnderPlayersControl(You)]), LoseLife(ManaValueOfTheFoundCard), PutTheRemainingCardsOnTheBottomOfLibraryInARandomOrder]))]))",
+      "Targeted([TargetPlayer(Opponent)], ActionList([PlayerAction(Ref_TargetPlayer, RevealCardsFromTheTopOfLibraryUntilACardOfTypeIsRevealedNEW({{SpecificCard[0]}})), PutOnBattlefield([TheSpecificCardFromTheTopOfLibraryRevealedThisWay], [EntersUnderPlayersControl(You)]), LoseLife(ManaValueOfTheFoundCard), PlayerAction(Ref_TargetPlayer, PutOnBottomOfLibraryInARandomOrder([TheCardsFromTheTopOfLibraryRevealedThisWay]))]))",
     "target opponent reveals each {{SpecificCard}} in their hand. You choose one of them. That card perpetually gains \"{{PerpetualQuotedAbility}}\"":
       "Targeted([TargetPlayer(Opponent)], ActionList([PlayerAction(Ref_TargetPlayer, RevealAllCardsOfTypeFromHandAndPlayerChoosesCard({{SpecificCard[0]}}, You)), CreatePerpetualCardInHandEffect(TheCardInHandChosenThisWay, [AddAbility([{{PerpetualQuotedAbility[0]}}])])]))",
     "target opponent reveals each {{SpecificCard}} in their hand. You choose one of those cards and exile it":
@@ -50894,8 +50894,8 @@
       "Targeted([TargetPlayer(Opponent)], ActionList([EachPlayerAction(Or([SinglePlayer(You), SinglePlayer(Ref_TargetPlayer)]), DrawACard)]))",
     "you and target opponent each reveal the top card of your library. You each lose life equal to the mana value of the card revealed by the other player. You each put the card you revealed into your hand":
       "Targeted([TargetPlayer(Opponent)], ActionList([RevealTopCardOfLibrary, PlayerAction(Ref_TargetPlayer, RevealTopCardOfLibrary), LoseLife(ManaValueOfTheCardRevealedByPlayerThisWay(Ref_TargetPlayer)), PlayerAction(Ref_TargetPlayer, LoseLife(ManaValueOfTheCardRevealedByPlayerThisWay(You))), PutTopOfLibraryInHand, PlayerAction(Ref_TargetPlayer, PutTopOfLibraryInHand)]))",
-    "you and target opponent each secretly choose {{a}} {{Permanent}} that player controls. Then those choices are revealed, and that player sacrifices those creatures":
-      "Targeted([TargetPlayer(Opponent)], ActionList([EachPlayerAction(Or([SinglePlayer(You), SinglePlayer(Ref_TargetPlayer)]), SecretlyChooseAPermanent(ControlledByAPlayer(SinglePlayer(Ref_TargetPlayer)))), RevealSecretlyChosenPermanents, PlayerAction(Ref_TargetPlayer, SacrificeEachPermanent(TheChosenPermanents))]))",
+    "you and target opponent each secretly choose a creature that player controls. Then those choices are revealed, and that player sacrifices those creatures":
+      "Targeted([TargetPlayer(Opponent)], ActionList([EachPlayerAction(Or([SinglePlayer(You), SinglePlayer(Ref_TargetPlayer)]), SecretlyChooseAPermanent(And([IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(Ref_TargetPlayer))]))), RevealSecretlyChosenPermanents, PlayerAction(Ref_TargetPlayer, SacrificeEachPermanent(TheChosenPermanents))]))",
     "you become the monarch":
       "ActionList([BecomeTheMonarch])",
     "you choose which creatures block this combat and how those creatures block":
@@ -51347,7 +51347,7 @@
     "you may exile target {{SpecificCard}} from a graveyard. If you do, create {{a}} {{PT}} {{CreatureToken}}":
       "Targeted([TargetGraveyardCard({{SpecificCard[0]}})], ActionList([MayCost(Exile([CardInGraveyards(Ref_TargetGraveyardCard)], [])), If(CostWasPaid, [CreateTokens([TokenWithPT({{PT[0]}}, {{CreatureToken[0]}}, [])], [])])]))",
     "you may exile target {{SpecificCard}} from a graveyard. If you do, create {{a}} {{PT}} {{CreatureToken}} with {{Hasable}}. Put {{a}} {{CounterType}} counter on it if the exiled card's mana value is {{Digits}} or greater":
-      "Targeted([TargetGraveyardCard({{SpecificCard[0]}})], ActionList([MayCost(Exile([CardInGraveyards(Ref_TargetGraveyardCard)], [])), If(CostWasPaid, [CreateTokens([TokenWithPT({{PT[0]}}, {{CreatureToken[0]}}, [{{Hasable[0]}}])], []), If(ACardOfTypeWasExiledThisTurn(ManaValueIs(GreaterThanOrEqualTo({{Digits[0]}}))), [PutCounters([ACounterOfTypeOnEachPermanent({{CounterType[0]}}, TheTokensCreatedThisWay)])])])]))",
+      "Targeted([TargetGraveyardCard({{SpecificCard[0]}})], ActionList([MayCost(Exile([CardInGraveyards(Ref_TargetGraveyardCard)], [])), If(CostWasPaid, [CreateTokens([TokenWithPT({{PT[0]}}, {{CreatureToken[0]}}, [{{Hasable[0]}}])], []), If(ACardWasExiledThisWay(ManaValueIs(GreaterThanOrEqualTo({{Digits[0]}}))), [PutCounters([ACounterOfTypeOnEachPermanent({{CounterType[0]}}, TheTokensCreatedThisWay)])])])]))",
     "you may exile target {{SpecificCard}} from a graveyard. If you do, you gain {{Digits}} life":
       "Targeted([TargetGraveyardCard({{SpecificCard[0]}})], ActionList([MayCost(Exile([CardInGraveyards(Ref_TargetGraveyardCard)], [])), If(CostWasPaid, [GainLife({{Digits[0]}})])]))",
     "you may exile target {{SpecificCard}} from your graveyard":
@@ -51393,7 +51393,7 @@
     "you may exile {{a}} {{SpecificCard}} from your hand or graveyard and put {{a}} {{CounterType}} counter on it":
       "ActionList([ChooseAnAction([[Exile([ACardOfTypeFromHand({{SpecificCard[0]}})], []), PutCounters([ACounterOfTypeOnCardInExile({{CounterType[0]}}, TheCardExiledThisWay)])], [Exile([ACardInGraveyards(And([{{SpecificCard[0]}}, InAPlayersGraveyard(SinglePlayer(You))]))], []), PutCounters([ACounterOfTypeOnCardInExile({{CounterType[0]}}, TheCardExiledThisWay)])], [DoNothing]])])",
     "you may exile {{a}} {{SpecificCard}} from your hand with a number of {{CounterType}} counters on it equal to its mana value. If it doesn't have suspend, it gains suspend":
-      "ActionList([MayCost(Exile([ACardOfTypeFromHand({{SpecificCard[0]}})], [ExilesWithNumberCounters(ItsManaValue, {{CounterType[0]}})])), CreateExiledCardEffect(TheSpecificCardExiledThisWay, [AddAbility([BasicSuspend])])])",
+      "ActionList([MayCost(Exile([ACardOfTypeFromHand({{SpecificCard[0]}})], [ExilesWithNumberCounters(ItsManaValue, {{CounterType[0]}})])), CreateExiledCardEffect(TheSpecificCardExiledThisWay, [AddAbilityIfItDoesntHaveIt([BasicSuspend])])])",
     "you may exile {{a}} {{SpecificCard}} from your hand. If you do, it becomes plotted":
       "ActionList([MayCost(Exile([ACardOfTypeFromPlayersHand({{SpecificCard[0]}}, You)], [])), If(CostWasPaid, [CreateExiledCardEffect(TheCardExiledThisWay, [IsPlotted])])])",
     "you may exile {{a}} {{SpecificCard}} from your hand. If you do, search your hand and library for any number of cards with the same name, exile them, then shuffle. Choose {{a}} {{SpecificCard}} you own from outside the game. Conjure a duplicate of that card into your hand for each card exiled from your hand this way":
@@ -51502,8 +51502,8 @@
       "ActionList([MayAction(MillNumberCards({{Number[0]}}))])",
     "you may mill {{Number}} cards. If you do, return up to {{Number}} {{SpecificCards}} from your graveyard to your hand":
       "ActionList([MayCost(MillNumberCards({{Number[0]}})), If(CostWasPaid, [PutUptoNumberCardsFromGraveyardToHand({{Number[1]}}, {{SpecificCards[0]}})])])",
-    "you may move a counter from target {{Permanent}} onto a second target {{Permanent}}":
-      "Targeted([TargetPermanent({{Permanent[0]}}), TargetPermanent({{Permanent[1]}})], ActionList([MayAction(MoveCounters([ACounterFromPermanentOntoNewPermanent(Ref_TargetPermanent1, Ref_TargetPermanent2)]))]))",
+    "you may move a counter from target creature you control onto a second target creature you control":
+      "Targeted([TargetPermanent(And([IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(You))])), TargetPermanent(And([Other(Ref_TargetPermanent1), IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(You))]))], ActionList([MayAction(MoveCounters([ACounterFromPermanentOntoNewPermanent(Ref_TargetPermanent1, Ref_TargetPermanent2)]))]))",
     "you may pay X life, where X is {{GameNumber}}. If you do, create {{a}} {{PTX}} {{CreatureToken}} with {{Hasable}}":
       "ActionList([CreateValueX({{GameNumber[0]}}), MayCost(PayLife(ValueX)), If(CostWasPaid, [CreateTokens([TokenWithPT(PTX({{PTX[0]}}, ValueX), {{CreatureToken[0]}}, [{{Hasable[0]}}])], [])])])",
     "you may pay X life, where X is {{GameNumber}}. If you do, draw X cards":
@@ -53285,7 +53285,7 @@
     "Whenever a creature you control with {{CheckHasable}} enters, you may have it fight target creature you don't control":
       "TriggerA(WhenAPermanentEntersTheBattlefield(And([IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(You)), HasAbility({{CheckHasable[0]}})])), Targeted([TargetPermanent(And([IsCardtype(Creature), ControlledByAPlayer(Other(You))]))], ActionList([MayAction(Fight(Trigger_ThatPermanent, Ref_TargetPermanent))])))",
     "Whenever a land enters under an opponent's control, if that player had another land enter the battlefield under their control this turn, {{TriggerActions(~Permanent,ThatPlayer)}}":
-      "TriggerI(WhenAPermanentEntersTheBattlefieldUnderAPlayersControl(IsCardtype(Land), Opponent), PlayerPassesFilter(Trigger_ThatPlayer, HadAPermanentEnterTheBattlefieldUnderTheirControlThisTurn(Other(Trigger_ThatPermanent))), {{TriggerActions(~Permanent=^~Permanent,ThatPlayer=Trigger_ThatPlayer)[0]}})",
+      "TriggerI(WhenAPermanentEntersTheBattlefieldUnderAPlayersControl(IsCardtype(Land), Opponent), PlayerPassesFilter(Trigger_ThatPlayer, HadAPermanentEnterTheBattlefieldUnderTheirControlThisTurn(And([Other(Trigger_ThatPermanent), IsCardtype(Land)]))), {{TriggerActions(~Permanent=^~Permanent,ThatPlayer=Trigger_ThatPlayer)[0]}})",
     "Whenever a land you control enters, another target creature you control gets {{PTMod}} and gains {{Hasable}} until end of turn":
       "TriggerA(WhenAPermanentEntersTheBattlefield(And([IsCardtype(Land), ControlledByAPlayer(SinglePlayer(You))])), Targeted([TargetPermanent(And([Other(ThisPermanent), IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(You))]))], ActionList([CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AdjustPT({{PTMod[0]}}), AddAbility([{{Hasable[0]}}])], UntilEndOfTurn)])))",
     "Whenever a land you control enters, {{~Permanent}} deals {{Digits}} damage to each opponent. If that land is {{a}} {{Swamp}}, add {{ManaProduceSymbol}}":
@@ -55971,7 +55971,7 @@
     "Whenever an opponent gains life, {{TriggerActions(~GraveyardCard)}}":
       "FromGraveyard(TriggerA(WhenAPlayerGainsLife(Opponent), {{TriggerActions(~GraveyardCard=^~GraveyardCard)[0]}}))",
     "Whenever an opponent is dealt damage by {{a}} {{Spell}} or by {{a}} {{Permanent}}, {{TriggerActions(~GraveyardCard)}}":
-      "FromGraveyard(TriggerA(Or([WhenASpellDealsDamageToAPlayer({{Spell[0]}}, Opponent), WhenAPermanentDealsDamageToAPlayer({{Permanent[0]}}, AnyPlayer)]), {{TriggerActions(~GraveyardCard=^~GraveyardCard)[0]}}))",
+      "FromGraveyard(TriggerA(Or([WhenASpellDealsDamageToAPlayer({{Spell[0]}}, Opponent), WhenAPermanentDealsDamageToAPlayer({{Permanent[0]}}, Opponent)]), {{TriggerActions(~GraveyardCard=^~GraveyardCard)[0]}}))",
     "Whenever another {{Creature}} dies, {{TriggerActions(~GraveyardCard)}}":
       "FromGraveyard(TriggerA(WhenAPermanentDies(And([Other(ThisPermanent), {{Creature[0]}}])), {{TriggerActions(~GraveyardCard=^~GraveyardCard)[0]}}))",
     "Whenever another {{Permanent}} is put into your graveyard from the battlefield, {{TriggerActions(~GraveyardCard)}}":
@@ -56532,6 +56532,8 @@
       "TriggerI(WhenACreatureAttacksAPlayer(IsCardtype(Creature), Opponent), PlayerPassesFilter(Trigger_ThatPlayer, IsTheMonarch), ActionList([CreatePermanentLayerEffectUntil(Trigger_ThatPermanent, [AdjustPT({{PTMod[0]}}), AddAbility([{{Hasable[0]}}])], UntilEndOfTurn)]))",
     "Whenever a creature card is put into your hand from your library, it perpetually gets {{PTModX}}, where X is {{GameNumber}}":
       "TriggerA(WhenASpecificCardIsPutIntoAPlayersHandFromTheirLibrary(IsCardtype(Creature), SinglePlayer(You)), ActionList([CreatePerpetualCardInHandEffect(Trigger_ThatCardInHand, [AdjustPTX({{PTModX[0]}}, {{GameNumber[0]}})])]))",
+    "Whenever a creature deals combat damage to a player, if that player controls {{Number}} or more lands with {{CounterType}} counters on them, that creature's controller gains control of one of those lands of their choice and untaps it":
+      "TriggerI(WhenACreatureDealsCombatDamageToAPlayer(IsCardtype(Creature), AnyPlayer), PlayerPassesFilter(Trigger_ThatPlayer, ControlsNum(GreaterThanOrEqualTo({{Number[0]}}), And([IsCardtype(Land), HasACounterOfType({{CounterType[0]}})]))), ActionList([PlayerActions(ControllerOfPermanent(Trigger_ThatPermanent), [GainControlOfAPermanent(And([IsCardtype(Land), HasACounterOfType({{CounterType[0]}}), ControlledByPlayer(Trigger_ThatPlayer)])), UntapEachPermanent(ThePermanentsGainedControlOfThisWay)])]))",
     "Whenever a creature deals combat damage to one of your opponents, its controller looks at the top card of that opponent's library and exiles it face down. They may play that card for as long as it remains exiled. Mana of any type can be spent to cast a spell this way":
       "TriggerA(WhenACreatureDealsCombatDamageToAPlayer(IsCardtype(Creature), Opponent), ActionList([PlayerActions(ControllerOfPermanent(Trigger_ThatPermanent), [LookAtTheTopCardOfPlayersLibrary(Trigger_ThatPlayer), Exile([TheTopCardOfPlayersLibrary(Trigger_ThatPlayer)], [ExilesFaceDown])]), CreatePlayerEffectUntil(ControllerOfPermanent(Trigger_ThatPermanent), [MayPlayExiledCardAndMaySpendManaAsThoughAnyTypeToCast(TheCardExiledThisWay)], UntilCardIsNoLongerExiled(TheCardExiledThisWay))]))",
     "Whenever a creature you control attacks a player alone, discard a card, then draw a card. Then put {{a}} {{CounterType}} counter on that creature for each {{Eachable}}":
@@ -57588,8 +57590,6 @@
       "TriggerA(If(IsPlayersTurn(You), WhenACreatureDealsCombatDamage({{Creature[0]}})), {{TriggerActions(ThatPermanent=Trigger_ThatPermanent,ThatMuch=Trigger_AmountOfDamageDealt)[0]}})",
     "Whenever {{a}} {{Creature}} deals combat damage to a player or battle, {{TriggerActions}}":
       "TriggerA(Or([WhenACreatureDealsCombatDamageToAPlayer({{Creature[0]}}, AnyPlayer), WhenACreatureDealsCombatDamageToAPermanent({{Creature[0]}}, IsCardtype(Battle))]), {{TriggerActions[0]}})",
-    "Whenever {{a}} {{Creature}} deals combat damage to a player, if that player controls {{Number}} or more {{Lands}}, that creature's controller gains control of one of those lands of their choice and untaps it":
-      "TriggerI(WhenACreatureDealsCombatDamageToAPlayer({{Creature[0]}}, AnyPlayer), PlayerPassesFilter(Trigger_ThatPlayer, ControlsNum(GreaterThanOrEqualTo({{Number[0]}}), {{Lands[0]}})), ActionList([PlayerActions(ControllerOfPermanent(Trigger_ThatCreature), [ChooseAPermanent(And([{{Lands[0]}}, ControlledByPlayer(PlayerAction_ThatPlayer)])), GainControlOfPermanent(TheChosenPermanent), UntapPermanent(TheChosenPermanent)])]))",
     "Whenever {{a}} {{Creature}} deals combat damage to a player, {{TriggerActions(ThatCreature)}}":
       "TriggerA(WhenACreatureDealsCombatDamageToAPlayer({{Creature[0]}}, AnyPlayer), {{TriggerActions(ThatCreature=Trigger_ThatCreature)[0]}})",
     "Whenever {{a}} {{Creature}} deals combat damage to a player, {{TriggerActions(ThatCreature,ThatMuch)}}":
@@ -57791,7 +57791,7 @@
     "Whenever {{a}} {{Permanent}} enters, you may create a token that's a copy of it. Do this only once each turn":
       "TriggerMayOnceEachTurn(WhenAPermanentEntersTheBattlefield({{Permanent[0]}}), ActionList([MayActionOnceEachTurn(CreateTokens([TokenCopyOfPermanent(Trigger_ThatPermanent, NoTokenCopyEffects)], []))]))",
     "Whenever {{a}} {{Permanent}} enters, you may have target player other than its controller create a token that's a copy of it, then you draw a card if an opponent created a token this way. Do this only once each turn":
-      "TriggerMayOnceEachTurn(WhenAPermanentEntersTheBattlefield({{Permanent[0]}}), Targeted([TargetPlayer(Other(ControllerOfPermanent(Trigger_ThatPermanent)))], ActionList([MayCostOnceEachTurn(HavePlayerTakeAction(Ref_TargetPlayer, CreateTokens([TokenCopyOfPermanent(Trigger_ThatPermanent, NoTokenCopyEffects)], []))), If(CostWasPaid, [DrawACard])])))",
+      "TriggerMayOnceEachTurn(WhenAPermanentEntersTheBattlefield({{Permanent[0]}}), Targeted([TargetPlayer(Other(ControllerOfPermanent(Trigger_ThatPermanent)))], ActionList([MayCostOnceEachTurn(HavePlayerTakeAction(Ref_TargetPlayer, CreateTokens([TokenCopyOfPermanent(Trigger_ThatPermanent, NoTokenCopyEffects)], []))), If(APlayerPassesFilter(Opponent, CreatedATokenThisWay), [DrawACard])])))",
     "Whenever {{a}} {{Permanent}} enters, you may put {{a}} {{CounterType}} counter on each {{Permanent}}. Do this only once each turn":
       "TriggerMayOnceEachTurn(WhenAPermanentEntersTheBattlefield({{Permanent[0]}}), ActionList([MayActionOnceEachTurn(PutCounters([ACounterOfTypeOnEachPermanent({{CounterType[0]}}, {{Permanent[1]}})]))]))",
     "Whenever {{a}} {{Permanent}} enters, {{TriggerActions(ThatPermanent)}}":
