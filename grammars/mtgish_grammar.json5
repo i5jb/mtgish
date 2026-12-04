@@ -326,6 +326,9 @@
   },
 
   "{{PUTTABLE_ON_BATTLEFIELD}}": {
+    // Cards in Hand
+    "ACardInHand({{CARDS_IN_HAND}})": "",
+
     // Cards in Graveyards
     "CardInGraveyards({{CARD_IN_GRAVEYARDS}})": "",
     "EachCardInGraveyards({{CARDS_IN_GRAVEYARDS}})": "",
@@ -344,6 +347,7 @@
     "Trigger_ThatSacrificedCard": ""
   },
   "{{PUTTABLE_ON_BATTLEFIELD_LIST}}": {
+    "[{{PUTTABLE_ON_BATTLEFIELD}}, {{PUTTABLE_ON_BATTLEFIELD}}]": "",
     "[{{PUTTABLE_ON_BATTLEFIELD}}]": ""
   },
 
@@ -1712,7 +1716,7 @@
     "TheTopNumberCardsOfTypeInPlayersGraveyard({{NUMBER}}, {{CARDS}}, {{PLAYER}})": "",
     "ToughnessIs({{COMPARISON}})": "",
     "Trigger_ThoseGraveyardCards": "",
-    "WasAttachedToDeadPermanent": "",
+    "WasAttachedToPermanent({{PERMANENT}})": "",
     "WasDiscardedIntoGraveyardThisTurn": "",
     "WasMilledIntoGraveyardThisTurn": "",
     "WasPutIntoGraveyardByPlayerThisWay({{PLAYER}})": "",
@@ -2015,6 +2019,7 @@
     "DoctorsCompanion": "",
     "DoubleStrike": "",
     "Enchant(IsCardtype(Creature))": "",
+    "EnchantGraveyardCard(IsCardtype(Creature), AnyPlayer)": "",
     "ExhaustAbility": "",
     "Fear": "",
     "FirstStrike": "",
@@ -2175,6 +2180,7 @@
     "APermanentExploredThisTurn({{PERMANENTS}})": "",
     "APermanentLeftTheBattlefieldThisTurn({{PERMANENTS}})": "",
     "APermanentOfTypeWasPutOntoTheBattlefieldThisWay({{PERMANENTS}})": "",
+    "APermanentWasPutOntoBattlefieldThisWay": "",
     "APermanentPassesFilter({{PERMANENTS}}, {{PERMANENTS}})": "",
     "APermanentWasChosenThisWay": "",
     "APermanentWasDestroyedByASpellOrAbilityThisTurn({{PERMANENTS}}, {{SPELLS_OR_ABILITIES}})": "",
@@ -3425,7 +3431,6 @@
     "SetArtifactType({{CLUE}})": "",
     "SetCardtype({{CARDTYPE}})": "",
     "SetCardtypes([{{CARDTYPE}}])": "",
-    "SetCardtypes([{{CARDTYPE}}, {{CARDTYPE}}])": "",
     "SetCreatureType({{ZOMBIE}})": "",
     "SetCreatureTypeVariable(TheChosenCreatureType)": "",
     "SetCreatureTypes([{{ZOMBIE}}, {{ZOMBIE}}, {{ZOMBIE}}, {{ZOMBIE}}])": "",
@@ -4115,7 +4120,7 @@
     "TheUnchosenPermanents": "",
     "Trigger_ThoseCreatures": "",
     "Trigger_ThosePermanents": "",
-    "WasAttachedToDeadPermanent": "",
+    "WasAttachedToPermanent({{PERMANENT}})": "",
     "WasBargained": "",
     "WasBlockedByADefenderThisTurn({{PERMANENTS}})": "",
     "WasBlockedByDefenderThisCombat({{PERMANENT}})": "",
@@ -4329,6 +4334,7 @@
     "UntapsDuringOtherPlayersUntapSteps({{PLAYERS}})": ""
   },
   "{{PERMANENT}}": {
+    "CheckedPermanent({{PERMANENT}}, {{PERMANENTS}})": "",
     "ThePermanentCopiedThisWay": "",
     "ActionPermanent": "",
     "AnyTargetAsAPermanent": "",
@@ -5731,6 +5737,7 @@
     "Ref_TargetPlayerOrPermanent1": ""
   },
   "{{SINGLE_DAMAGE_SOURCE_FILTER}}": {
+    "CheckedDamageSource({{SINGLE_DAMAGE_SOURCE_FILTER}}, {{DAMAGE_SOURCES}})": "",
     "TheChosenDamageSource": ""
   },
   "{{SINGLE_PERMANENT_OR_EXILED_FILTER}}": {
@@ -7320,8 +7327,8 @@
     "LookAtTheTopNumberCardsOfLibrary({{NUMBER}}, [MayPutAnyNumberOfCardsOntoTheBattlefield({{CARDS}}, {{ENTER_FLAGS}}), PutTheRemainingCardsIntoHand])": "",
     "LookAtTheTopNumberCardsOfLibrary({{NUMBER}}, [MayPutAnyNumberOfCardsOntoTheBattlefield({{CARDS}}, {{ENTER_FLAGS}}), PutTheRemainingCardsOnTheBottomOfLibraryInARandomOrder])": "",
     "LookAtTheTopNumberCardsOfLibrary({{NUMBER}}, [MayPutAnyNumberOfGroupCardsOntoTheBattlefield({{CARDS}}, {{GROUP_FILTER}}, {{ENTER_FLAGS}}), PutTheRemainingCardsOnTheBottomOfLibraryInARandomOrder])": "",
-    "LookAtTheTopNumberCardsOfLibrary({{NUMBER}}, [MayPutUptoNumberCardsOntoTheBattlefield({{NUMBER}}, {{CARDS}}, {{ENTER_FLAGS}}), PutTheRemainingCardsBackIntoLibraryAndShuffle])": "",
     "LookAtTheTopNumberCardsOfLibrary({{NUMBER}}, [MayPutUptoNumberCardsOntoTheBattlefield({{NUMBER}}, {{CARDS}}, {{ENTER_FLAGS}}), PutTheRemainingCardsOnTheBottomOfLibraryInARandomOrder])": "",
+    "LookAtTheTopNumberCardsOfLibrary({{NUMBER}}, [MayRevealUptoNumberCards({{NUMBER}}, {{CARDS}}), PutFoundCardsOntoBattlefield({{ENTER_FLAGS}}), PutFoundCardsIntoHand, PutTheRemainingCardsBackIntoLibraryAndShuffle])": "",
 
     "LookAtTheTopNumberCardsOfLibraryNEW({{NUMBER}}), MayAction(Reflexive_PutOnBattlefield_WhenYouPutAnyNumberOfPermanentsOnTheBattlefieldThisWay([AnyNumberOfCardsFromLibrary({{CARDS_IN_LIBRARY}})], {{ENTER_FLAGS}}, {{TOP_LEVEL_ACTIONS}})), PutTheRemainingLibraryCardsOnTheBottomOfLibraryInARandomOrder": "",
     "LookAtTheTopNumberCardsOfLibraryNEW({{NUMBER}}), MayAction(Reflexive_PutOnBattlefield_WhenAPermanentIsPutOnTheBattlefieldThisWay([ACardOfTypeFromLibrary({{CARDS_IN_LIBRARY}})], {{ENTER_FLAGS}}, {{TOP_LEVEL_ACTIONS}})), PutTheRemainingLibraryCardsOnTheBottomOfLibraryInARandomOrder": "",
@@ -7537,6 +7544,7 @@
     "SearchLibrary([FindACardOfType({{CARDS_IN_LIBRARY}}), PutFoundCardsAndExiledCardsOntoBattlefield({{CARDS_IN_EXILE}}, {{ENTER_FLAGS}}), Shuffle])": "",
     "SearchLibrary([FindACardOfType({{CARDS_IN_LIBRARY}}), PutFoundCardsIntoGraveyard, If(ACardWasFoundThisWay, [CreatePermanentLayerEffectUntil({{PERMANENT}}, [IsACopyOfThatCard({{COPY_EFFECT_LIST}})], {{EXPIRATION}})]), Shuffle])": "",
     "SearchLibrary([FindACardOfType({{CARDS_IN_LIBRARY}}), PutFoundCardsIntoGraveyard, Shuffle])": "",
+    "SearchLibrary([FindACardOfType({{CARDS_IN_LIBRARY}}), PutFoundCardsOntoBattlefield({{ENTER_FLAGS}}), PutPermanentOnBottomOfOwnersLibrary({{PERMANENT}}), Shuffle])": "",
     "SearchLibrary([FindACardOfType({{CARDS_IN_LIBRARY}}), PutFoundCardsOntoBattlefield({{ENTER_FLAGS}}), DontShuffle])": "",
     "SearchLibrary([FindACardOfType({{CARDS_IN_LIBRARY}}), PutFoundCardsOntoBattlefield({{ENTER_FLAGS}}), Shuffle])": "",
     "SearchLibrary([FindACardOfType({{CARDS_IN_LIBRARY}}), RevealFoundCards, ChooseAnAction([PutFoundCardsIntoHand, PutFoundCardsIntoGraveyard]), Shuffle])": "",

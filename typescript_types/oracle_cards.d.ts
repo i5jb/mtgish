@@ -1884,7 +1884,7 @@ type CardsInGraveyards =
 | { "_CardsInGraveyards": "WasntPutIntoGraveyardThisWay" }
 | { "_CardsInGraveyards": "WasPutIntoGraveyardThisWay" }
 | { "_CardsInGraveyards": "Trigger_ThoseGraveyardCards" }
-| { "_CardsInGraveyards": "WasAttachedToDeadPermanent" }
+| { "_CardsInGraveyards": "WasAttachedToPermanent", "args": Permanent }
 | { "_CardsInGraveyards": "WasDiscardedIntoGraveyardThisTurn" }
 | { "_CardsInGraveyards": "WasMilledIntoGraveyardThisTurn" }
 | { "_CardsInGraveyards": "WasPutIntoGraveyardFromAnywhereThisTurn" }
@@ -2144,6 +2144,7 @@ type CheckHasable =
 | { "_CheckHasable": "Trample" }
 | { "_CheckHasable": "Vigilance" }
 | { "_CheckHasable": "Enchant", "args": Permanents }
+| { "_CheckHasable": "EnchantGraveyardCard", "args": [CardsInGraveyards, Players] }
 | { "_CheckHasable": "Landwalk", "args": Permanents }
 | { "_CheckHasable": "ProtectionFromColor", "args": Color }
 | { "_CheckHasable": "EachableAbility" }
@@ -2244,6 +2245,7 @@ type Condition =
 | { "_Condition": "IsDuringEndStep" }
 | { "_Condition": "Or", "args": Array<Condition> }
 | { "_Condition": "And", "args": Array<Condition> }
+| { "_Condition": "APermanentWasPutOntoBattlefieldThisWay" }
 | { "_Condition": "ANumberOfGroupCardsWereRevealedThisWay", "args": [Comparison, CardsInLibrary, GroupFilter] }
 | { "_Condition": "PlayerPaidANumberOfCountersToActivateIt", "args": [Player, Comparison, CounterType] }
 | { "_Condition": "YouWonTheCoinFlip" }
@@ -4475,6 +4477,9 @@ type LibraryCardEffect =
 | { "_LibraryCardEffect": "AddSupertype", "args": SuperType }
 | { "_LibraryCardEffect": "AddAbility", "args": Array<Rule> };
 type LookAtTopOfLibraryAction =
+| { "_LookAtTopOfLibraryAction": "PutFoundCardsOntoBattlefield", "args": Array<EnterFlag> }
+| { "_LookAtTopOfLibraryAction": "PutFoundCardsIntoHand" }
+| { "_LookAtTopOfLibraryAction": "MayRevealUptoNumberCards", "args": [GameNumber, CardsInLibrary] }
 | { "_LookAtTopOfLibraryAction": "Exile", "args": [Array<Exilable>, Array<ExileFlag>] }
 | { "_LookAtTopOfLibraryAction": "MayPutAGenericCardOnTopOfLibrary" }
 | { "_LookAtTopOfLibraryAction": "TransformPermanent", "args": Permanent }
@@ -4852,6 +4857,7 @@ type PawMode =
 | { "_PawMode": "PawMode", "args": [number, Actions] };
 type Permanent =
 | { "_Permanent": "ById", "args": number }
+| { "_Permanent": "CheckedPermanent", "args": [Permanent, Permanents] }
 | { "_Permanent": "WouldConnive_ThatPermanent" }
 | { "_Permanent": "ThePermanentCopiedThisWay" }
 | { "_Permanent": "TheChosenPermanentForPlayer", "args": Player }
@@ -5377,7 +5383,7 @@ type Permanents =
 | { "_Permanents": "TributeWasntPaid" }
 | { "_Permanents": "Trigger_ThoseCreatures" }
 | { "_Permanents": "Trigger_ThosePermanents" }
-| { "_Permanents": "WasAttachedToDeadPermanent" }
+| { "_Permanents": "WasAttachedToPermanent", "args": Permanent }
 | { "_Permanents": "WasBargained" }
 | { "_Permanents": "WasBlockedByADefenderThisTurn", "args": Permanents }
 | { "_Permanents": "WasBlockedByDefenderThisCombat", "args": Permanent }
@@ -6416,6 +6422,7 @@ type PuttableOnBattlefield =
 | { "_PuttableOnBattlefield": "UptoNumberGroupCardsInGraveyards", "args": [GameNumber, CardsInGraveyards, GroupFilter] }
 | { "_PuttableOnBattlefield": "AnyNumberOfGroupCardsInGraveyards", "args": [CardsInGraveyards, GroupFilter] }
 | { "_PuttableOnBattlefield": "CardInHand", "args": CardInHand }
+| { "_PuttableOnBattlefield": "ACardInHand", "args": CardsInHand }
 | { "_PuttableOnBattlefield": "AnyNumberOfCardsFromLibrary", "args": CardsInLibrary }
 | { "_PuttableOnBattlefield": "ACardOfTypeFromLibrary", "args": CardsInLibrary }
 | { "_PuttableOnBattlefield": "TheTopCardOfLibrary" }
@@ -7585,6 +7592,7 @@ type SearchLibraryAction =
 | { "_SearchLibraryAction": "PutChosenFoundCardsIntoHand" }
 | { "_SearchLibraryAction": "SetAsideNonchosenFoundCards" }
 | { "_SearchLibraryAction": "PutExiledCardsOnTopOfLibraryIgnoreOrder", "args": CardsInExile }
+| { "_SearchLibraryAction": "PutPermanentOnBottomOfOwnersLibrary", "args": Permanent }
 | { "_SearchLibraryAction": "DontShuffle" }
 | { "_SearchLibraryAction": "Shuffle" }
 | { "_SearchLibraryAction": "ShuffleLibraryIfSearched" }
@@ -7625,6 +7633,7 @@ type SingleDamageRecipient =
 | { "_SingleDamageRecipient": "Ref_TargetPlayerOrPermanent2" }
 | { "_SingleDamageRecipient": "Permanent", "args": Permanent };
 type SingleDamageSource =
+| { "_SingleDamageSource": "CheckedDamageSource", "args": [SingleDamageSource, DamageSources] }
 | { "_SingleDamageSource": "TheChosenDamageSource" };
 type SingleDungeon =
 | { "_SingleDungeon": "OwnedByAPlayer", "args": Players };

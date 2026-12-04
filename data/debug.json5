@@ -1,63 +1,87 @@
 [
-  "Amped Raptor", // #327
-  "Barroom Brawl", // #336
-  "Chandra's Phoenix", // #325
-  "Coalition Construct", // #328
-  "Delay", // NEW #332
-  "Doom's Time Platform", // NEW #332
-  "Emissary of Grudges", // #326
-  "Gandalf of the Secret Fire", // NEW #332
-  "Gilded Ambusher", // #336
-  "Jeweled Bird", // #328
-  "Jhoira of the Ghitu", // NEW #332
-  "Jhoira, Weatherlight Corsair", // #336
-  "Jilt", // #330
-  "Kang Prime", // NEW #332
-  "Karakyk Guardian", // #334
-  "Kynaios and Tiro of Meletis", // #336
-  "Lethal Throwdown", // #335
-  "Lucy MacLean, Positively Armed", // #336
-  "Malik, Grim Manipulator", // #335
-  "Nephilim Epochal", // #328
-  "Nicol Bolas, Dragon-God", // #328
-  "Orim's Thunder", // #330
-  "Oyaminartok, Polar Werebear", // #334
-  "Palladia-Mors, the Ruiner", // #334
-  "Reality Shift", // #336
-  "Sinister Concierge", // #332
-  "Soovril, Patient Antiquarian", // NEW #332
-  "Summoner's Sending", // #327
-  "Suspend", // NEW #332
-  "Taigam, Master Opportunist", // #332
-  "Tamanoa", // #325
-  "The Cyber-Controller", // NEW - Typo fix
-  "The Muckslinger Gang", // #327
-  "The Paring of the Ways", // NEW #332
-  "The Peregrine Dynamo", // #328
-  "The Tenth Doctor", // NEW #332
-  "The Wedding of River Song", // NEW #334
-  "This Is How It Ends", // #328
-  "Tidus, Yuna's Guardian", // #328
-  "Tunnel Ignus", // #327
-  "Turf War", // #336
-  "Urge to Feed", // #329
-  "Valiant Farewell", // #331
-  "Zinnia, Valley's Voice", // #335
-  "Urza, Lord Protector", // Meld Piece #335
-  "Amy's Home", // Planar #332
-  "Glen Elendra", // Planar #325
-  "Invasion of New Capenna // Holy Frazzle-Cannon", // Transforming #328
-  "Invasion of Regatha // Disciples of the Inferno", // Transforming #325
-  "Soundwave, Sonic Spy // Soundwave, Superior Captain", // Transforming #333
+  "Aegis Angel", // #340
+  "Ajani's Aid", // NEW #358 (recheck 'of your choice' params)
+  "Animate Dead", // #348
+  "Berserker's Frenzy", // #344
+  "Breeches, the Blastmaker", // #346
+  "Burrenton Forge-Tender", // NEW #358 (recheck 'of your choice' params)
+  "Calming Licid", // #356
+  "Cass, Hand of Vengeance", // NEW #350 (rename WasAttachedToDeadPermanent -> WasAttachedToPermanent)
+  "Circle of Protection: Artifacts", // NEW #358 (recheck 'of your choice' params)
+  "Circle of Protection: Black", // NEW #358 (recheck 'of your choice' params)
+  "Circle of Protection: Blue", // NEW #358 (recheck 'of your choice' params)
+  "Circle of Protection: Green", // NEW #358 (recheck 'of your choice' params)
+  "Circle of Protection: Red", // NEW #358 (recheck 'of your choice' params)
+  "Circle of Protection: Shadow", // NEW #358 (recheck 'of your choice' params)
+  "Circle of Protection: White", // NEW #358 (recheck 'of your choice' params)
+  "Convulsing Licid", // #356
+  "Corrupting Licid", // #356
+  "Court of Vantress", // #342
+  "Dance of the Dead", // NEW #348 (lose enchant creature card in graveyard, same as Animate Dead)
+  "Desperate Gambit", // NEW #358 (recheck 'of your choice' params)
+  "Dispatch", // #341
+  "Disruption Aura", // NEW #350 (same issue as Essence Leak)
+  "Dominating Licid", // #356
+  "Enraging Licid", // #356
+  "Ent's Fury", // #352
+  "Ertai Resurrected", // #349
+  "Essence Leak", // #350
+  "Faith's Shield", // #351
+  "Forcefield", // #358
+  "Fumble", // #350
+  "Gliding Licid", // #356
+  "Goblin Artisans", // #355
+  "Greater Realm of Preservation", // NEW #358 (recheck 'of your choice' params)
+  "Guard Dogs", // NEW #358 (recheck 'of your choice' params)
+  "Hex, Kellan's Companion", // #345
+  "Hold for Ransom", // #357
+  "Hope-Ender Coatl", // #346
+  "Kyodai, Soul of Kamigawa", // #340
+  "Leeching Licid", // #356
+  "Legion's End", // #343
+  "Monument to Perfection", // #359
+  "Mourner's Shield", // NEW #358 (recheck 'of your choice' params)
+  "Murderous Spoils", // #350
+  "Nurturing Licid", // #356
+  "Ogre Geargrabber", // #350
+  "Okaun, Eye of Chaos // Zndrsplt, Eye of Wisdom", // #337
+  "Orcish Mine", // #349
+  "Overblaze", // NEW #358 (recheck 'of your choice' params)
+  "Penance", // NEW #358 (recheck 'of your choice' params)
+  "Pilgrim of Justice", // NEW #358 (recheck 'of your choice' params)
+  "Pilgrim of Virtue", // NEW #358 (recheck 'of your choice' params)
+  "Prismatic Circle", // NEW #358 (recheck 'of your choice' params)
+  "Protective Sphere", // NEW #358 (recheck 'of your choice' params)
+  "Quickening Licid", // #356
+  "Richlau, Headmaster", // #353
+  "Rune of Protection: Artifacts", // NEW #358 (recheck 'of your choice' params)
+  "Rune of Protection: Black", // NEW #358 (recheck 'of your choice' params)
+  "Rune of Protection: Blue", // NEW #358 (recheck 'of your choice' params)
+  "Rune of Protection: Green", // NEW #358 (recheck 'of your choice' params)
+  "Rune of Protection: Lands", // NEW #358 (recheck 'of your choice' params)
+  "Rune of Protection: Red", // NEW #358 (recheck 'of your choice' params)
+  "Rune of Protection: White", // NEW #358 (recheck 'of your choice' params)
+  "Sleuth Instructor", // #339
+  "Stinging Licid", // #356
+  "Story Circle", // NEW #358 (recheck 'of your choice' params)
+  "Subdue", // random cleanup (ActionPermanent -> Ref_TargetPermanent)
+  "Systems Override", // #346
+  "Tale of Tinúviel", // NEW #340 (rename UntilPermanentChangesControl -> ForAsLongAsPlayerControlsPermanent)
+  "Tempting Licid", // #356
+  "Thancred Waters", // #340
+  "Thunderous Debut", // #347
+  "Transmogrifying Licid", // #356
+  "Unexpected Results", // #338
+  "Unlucky Cabbage Merchant", // #338
+  "Vhati il-Dal", // #344
+  "Yuna's Decision", // #344
+  "Zack Fair", // NEW #350 (rename WasAttachedToDeadPermanent -> WasAttachedToPermanent)
+  "Otaria", // Plane - #354
+  "Welcome to . . . // Jurassic Park", // Transforming - NEW #340 (UntilPermanentLeavesBattlefield -> ForAsLongAsPlayerControlsPermanent)
 
-  "Psychic Battle", // #326 - REJECTED
-  "Boltbender", // #326 - REJECTED
-  "Harsh Mentor", // #327 - REJECTED
-  "Seshiro the Anointed Avatar", // #327 - REJECTED
-  "Coin of Fate", // #329 - REJECTED
-  "Cultural Exchange", // #329 - REJECTED
-  "Retribution", // #329 - REJECTED
-  "Great Intelligence's Plan", // #336 - REJECTED
+  "Bre of Clan Stoutarm", // #338 - REJECTED
+  "Guidelight Pathmaker", // #338 - REJECTED
+  "Enigma Sphinx Avatar", // #338 - REJECTED
 /*
   // Multi-player actions for cleanup
   "Acererak the Archlich",

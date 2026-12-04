@@ -4447,6 +4447,7 @@ pub enum Condition {
   Or(Vec<Condition>),
   And(Vec<Condition>),
 
+  APermanentWasPutOntoBattlefieldThisWay,
   ANumberOfGroupCardsWereRevealedThisWay(Box<Comparison>, Box<CardsInLibrary>, Box<GroupFilter>),
 
   PlayerPaidANumberOfCountersToActivateIt(Box<Player>, Box<Comparison>, Box<CounterType>),
@@ -4799,6 +4800,7 @@ pub enum SearchLibraryAction {
     SetAsideNonchosenFoundCards,
 
   PutExiledCardsOnTopOfLibraryIgnoreOrder(Box<CardsInExile>),
+  PutPermanentOnBottomOfOwnersLibrary(Box<Permanent>),
 
   DontShuffle,
   Shuffle,
@@ -5473,7 +5475,7 @@ pub enum Permanents {
   TributeWasntPaid,
   Trigger_ThoseCreatures,
   Trigger_ThosePermanents,
-  WasAttachedToDeadPermanent,
+  WasAttachedToPermanent(Box<Permanent>),
   WasBargained,
   WasBlockedByADefenderThisTurn(Box<Permanents>),
   WasBlockedByDefenderThisCombat(Box<Permanent>),
@@ -5527,6 +5529,7 @@ pub enum Permanent {
   ById(PermanentId),
 
   // Normal
+  CheckedPermanent(Box<Permanent>, Box<Permanents>),
   WouldConnive_ThatPermanent,
   ThePermanentCopiedThisWay,
   TheChosenPermanentForPlayer(Box<Player>),
@@ -7328,6 +7331,7 @@ pub enum CheckHasable {
   Vigilance,
 
   Enchant(Box<Permanents>),
+  EnchantGraveyardCard(Box<CardsInGraveyards>, Box<Players>),
   Landwalk(Box<Permanents>),
   ProtectionFromColor(Color),
 
@@ -7689,7 +7693,7 @@ pub enum CardsInGraveyards {
   WasntPutIntoGraveyardThisWay,
   WasPutIntoGraveyardThisWay,
   Trigger_ThoseGraveyardCards,
-  WasAttachedToDeadPermanent,
+  WasAttachedToPermanent(Box<Permanent>),
   WasDiscardedIntoGraveyardThisTurn,
   WasMilledIntoGraveyardThisTurn,
   WasPutIntoGraveyardFromAnywhereThisTurn,
@@ -7866,6 +7870,7 @@ pub enum SingleDamageRecipient {
 #[ts(export)]
 #[cfg_attr(feature = "write_out_json", serde(tag = "_SingleDamageSource", content = "args"))]
 pub enum SingleDamageSource {
+  CheckedDamageSource(Box<SingleDamageSource>, Box<DamageSources>),
   TheChosenDamageSource,
 }
 
@@ -7921,6 +7926,9 @@ pub enum PerpetualEffect {
 #[ts(export)]
 #[cfg_attr(feature = "write_out_json", serde(tag = "_LookAtTopOfLibraryAction", content = "args"))]
 pub enum LookAtTopOfLibraryAction {
+  PutFoundCardsOntoBattlefield(Vec<EnterFlag>),
+  PutFoundCardsIntoHand,
+  MayRevealUptoNumberCards(Box<GameNumber>, Box<CardsInLibrary>),
   Exile(Vec<Exilable>, Vec<ExileFlag>),
   MayPutAGenericCardOnTopOfLibrary,
   TransformPermanent(Box<Permanent>),
@@ -8466,6 +8474,7 @@ pub enum PuttableOnBattlefield {
   AnyNumberOfGroupCardsInGraveyards(Box<CardsInGraveyards>, Box<GroupFilter>),
 
   CardInHand(Box<CardInHand>),
+  ACardInHand(Box<CardsInHand>),
 
   AnyNumberOfCardsFromLibrary(Box<CardsInLibrary>),
   ACardOfTypeFromLibrary(Box<CardsInLibrary>),

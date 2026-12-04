@@ -1319,7 +1319,7 @@
     "Exile another target {{Permanent}}. You may return that card to the battlefield under its owner's control. If you don't, at the beginning of the next end step, return that card to the battlefield under its owner's control with {{a}} {{CounterType}} counter and {{a}} {{CounterType}} counter on it":
       "Targeted([TargetPermanent(And([Other({{ThatPermanent}}), {{Permanent[0]}}]))], ActionList([Exile([Permanent(Ref_TargetPermanent)], []), MayCost(PutExiledCardOntoBattlefield(TheCardExiledThisWay, [EntersUnderOwnersControl])), Unless(CostWasPaid, [CreateFutureTrigger(AtTheBeginningOfTheNextEndStep, ActionList([PutExiledCardOntoBattlefield(TheCardExiledThisWay, [EntersUnderOwnersControl, EntersWithACounter({{CounterType[0]}}), EntersWithACounter({{CounterType[1]}})])]))])]))",
     "Flip a coin. If you win the flip, draw a card. If you lose the flip, counter target artifact spell you control that isn't the target of an ability from another creature named {{NamedCard}}":
-      "Targeted([TargetSpell(And([IsCardtype(Artifact), ControlledByAPlayer(SinglePlayer(You)), IsntTheTargetOfAnAbility(AbilityOfAPermanent(And([Other({{ThatPermanent}}), IsNamed(NamedCard({{NamedCard[0]}}))])))]))], ActionList([FlipACoin_OnWinAndLose([DrawACard], [CounterSpell(Ref_TargetSpell)])]))",
+      "Targeted([TargetSpell(And([IsCardtype(Artifact), ControlledByAPlayer(SinglePlayer(You)), IsntTheTargetOfAnAbility(AbilityOfAPermanent(And([Other(ThisPermanent), IsCardtype(Creature), IsNamed(NamedCard({{NamedCard[0]}}))])))]))], ActionList([FlipACoin_OnWinAndLose([DrawACard], [CounterSpell(Ref_TargetSpell)])]))",
     "For each other {{Permanent}}, create a token that's a copy of that permanent":
       "ActionList([CreateTokens([TokenCopyOfEachPermanent(And([Other({{ThatPermanent}}), {{Permanent[0]}}]), NoTokenCopyEffects)], [])])",
     "It becomes an artifact creature until end of turn":
@@ -1832,8 +1832,8 @@
       "Targeted([TargetPlayer(Opponent)], ActionList([AddMana(And([{{ManaProduceSymbol[0]}}, {{ManaProduceSymbol[1]}}, {{ManaProduceSymbol[2]}}, {{ManaProduceSymbol[3]}}])), PlayerAction(Ref_TargetPlayer, GainControlOfPermanent(ThisPermanent))]))",
     "All combat damage that would be dealt to you by {{Creatures}} this turn is dealt to this creature instead":
       "ActionList([CreateReplaceWouldDealDamageUntil(CombatDamageWouldBeDealtByACreatureToRecipient({{Creatures[0]}}, Player(You)), [DealToCreatureOrPlaneswalkerInstead(ThisPermanent)], UntilEndOfTurn)])",
-    "All damage that would be dealt to target {{Creature}} this turn by a source of your choice is dealt to this creature instead":
-      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([ChooseADamageSource(AnyDamageSource), CreateReplaceWouldDealDamageUntil(DamageWouldBeDealtBySourceToRecipient(TheChosenDamageSource, Permanent(Ref_TargetPermanent)), [DealToCreatureOrPlaneswalkerInstead(ThisPermanent)], UntilEndOfTurn)]))",
+    "All damage that would be dealt to target creature this turn by a source of your choice is dealt to this creature instead":
+      "Targeted([TargetPermanent(IsCardtype(Creature))], ActionList([ChooseADamageSource(AnyDamageSource), CreateReplaceWouldDealDamageUntil(DamageWouldBeDealtBySourceToRecipient(TheChosenDamageSource, Permanent(Ref_TargetPermanent)), [DealToCreatureOrPlaneswalkerInstead(ThisPermanent)], UntilEndOfTurn)]))",
     "All damage that would be dealt to you this turn by target {{Permanent}} is dealt to this creature instead":
       "Targeted([TargetPermanent({{Permanent[0]}})], ActionList([CreateReplaceWouldDealDamageUntil(DamageWouldBeDealtByPermanentToRecipient(Ref_TargetPermanent, Player(You)), [DealToCreatureOrPlaneswalkerInstead(ThisPermanent)], UntilEndOfTurn)]))",
     "All {{Creatures}} able to block this creature this turn do so":
@@ -2338,8 +2338,8 @@
       "Targeted([TargetPermanent({{Permanent[0]}})], ActionList([MoveCounters([ACounterOfTypeFromPermanentOntoNewPermanent({{CounterType[0]}}, ThisPermanent, Ref_TargetPermanent)])]))",
     "Prevent all combat damage that would be dealt to and dealt by this creature this turn":
       "ActionList([CreatePreventDamageUntil(Or([CombatDamageWouldBeDealtToRecipient(Permanent(ThisPermanent)), CombatDamageWouldBeDealtByCreature(ThisPermanent)]), [PreventThatDamage], UntilEndOfTurn)])",
-    "Prevent all damage that would be dealt to this creature by target {{Permanent}} this turn":
-      "Targeted([TargetPermanent({{Permanent[0]}})], ActionList([CreatePreventDamageUntil(DamageWouldBeDealtByPermanentToRecipient(Ref_TargetPermanent, Permanent(ThisPermanent)), [PreventThatDamage], UntilEndOfTurn)]))",
+    "Prevent all damage that would be dealt to this creature by target creature this turn":
+      "Targeted([TargetPermanent(IsCardtype(Creature))], ActionList([CreatePreventDamageUntil(DamageWouldBeDealtByPermanentToRecipient(Ref_TargetPermanent, Permanent(ThisPermanent)), [PreventThatDamage], UntilEndOfTurn)]))",
     "Prevent all damage that would be dealt to this creature this turn":
       "ActionList([CreatePreventDamageUntil(DamageWouldBeDealtToRecipient(Permanent(ThisPermanent)), [PreventThatDamage], UntilEndOfTurn)])",
     "Prevent the next X damage that would be dealt this turn to any number of targets, divided as you choose, where X is {{GameNumber(~Permanent)}}":
@@ -2348,10 +2348,10 @@
       "ActionList([CreateFuturePreventDamage(NextAmountOfDamageThatWouldBeDealtThisTurnToRecipient({{Digits[0]}}, Permanent(ThisPermanent)), [PreventThatDamage])])",
     "Prevent the next {{Digits}} damage that would be dealt to any target this turn. Return this artifact to its owner's hand at the beginning of the next end step":
       "Targeted([AnyTarget], ActionList([CreateFuturePreventDamage(NextAmountOfDamageThatWouldBeDealtThisTurnToRecipient({{Digits[0]}}, Ref_AnyTarget), [PreventThatDamage]), CreateFutureTrigger(AtTheBeginningOfTheNextEndStep, ActionList([PutPermanentIntoItsOwnersHand(ThisPermanent)]))]))",
-    "Prevent the next {{Digits}} damage that would be dealt to this creature this turn":
-      "ActionList([CreateFuturePreventDamage(NextAmountOfDamageThatWouldBeDealtThisTurnByPermanent({{Digits[0]}}, {{~Permanent}}), [PreventThatDamage])])",
+    "Prevent the next {{Digits}} damage that would be dealt to {{ThisPermanent}} this turn":
+      "ActionList([CreateFuturePreventDamage(NextAmountOfDamageThatWouldBeDealtThisTurnByPermanent({{Digits[0]}}, ThisPermanent), [PreventThatDamage])])",
     "Prevent the next {{Digits}} damage that would be dealt to {{~Permanent}} this turn":
-      "ActionList([CreateFuturePreventDamage(NextAmountOfDamageThatWouldBeDealtThisTurnByPermanent({{Digits[0]}}, {{~Permanent}}), [PreventThatDamage])])",
+      "ActionList([CreateFuturePreventDamage(NextAmountOfDamageThatWouldBeDealtThisTurnByPermanent({{Digits[0]}}, ThisPermanent), [PreventThatDamage])])",
     "Put X {{CounterType}} counters on this creature, where X is {{GameNumber(ThatCreature)}}":
       "ActionList([PutCounters([NumberCountersOfTypeOnPermanent({{GameNumber(ThatCreature=^~Permanent)[0]}}, {{CounterType[0]}}, ThisPermanent)])])",
     "Put a card exiled with {{ThisPermanent}} into its owner's graveyard. If it's {{a}} {{SpecificCard}}, create a Treasure token. If it's {{a}} {{SpecificCard}}, create {{a}} {{PT}} {{CreatureToken}}":
@@ -2788,24 +2788,24 @@
       "Targeted([TargetPermanent(And([{{Permanent[0]}}, Other(ThisPermanent)]))], ActionList([CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AddAbility([{{Hasable[0]}}])], ForAsLongAsPermanentRemainsTapped(ThisPermanent))]))",
     "Target {{Player(~Permanent)}} loses {{Digits}} life":
       "Targeted([TargetPlayer({{Player(~Permanent=^~Permanent)[0]}})], ActionList([PlayerAction(Ref_TargetPlayer, LoseLife({{Digits[0]}}))]))",
+    "The next time a source of your choice would deal damage this turn, that damage is dealt to {{~Permanent}} instead":
+      "ActionList([ChooseADamageSource(AnyDamageSource), CreateFutureReplaceWouldDealDamage(NextTimeDamageWouldBeDealtThisTurnBySource(TheChosenDamageSource), [DealToCreatureOrPlaneswalkerInstead(ThisPermanent)])])",
+    "The next time a source of your choice would deal damage to target {{Creature}} this turn, that damage is dealt to this creature instead":
+      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([ChooseADamageSource(AnyDamageSource), CreateFutureReplaceWouldDealDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Permanent(Ref_TargetPermanent)), [DealToCreatureOrPlaneswalkerInstead(ThisPermanent)])]))",
+    "The next time a source of your choice would deal damage to you this turn, that damage is dealt to this creature instead":
+      "ActionList([ChooseADamageSource(AnyDamageSource), CreateFutureReplaceWouldDealDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Player(You)), [DealToCreatureOrPlaneswalkerInstead(ThisPermanent)])])",
     "The next time damage would be dealt to this creature and/or you this turn, that damage is dealt to any target instead":
       "Targeted([AnyTarget], ActionList([CreateFutureReplaceWouldDealDamage(NextTimeDamageWouldBeDealtThisTurnToARecipient(APlayerOrAPermanent(SinglePlayer(You), SinglePermanent(ThisPermanent))), [DealToAnyTargetInstead(Ref_AnyTarget)])]))",
     "The next time damage would be dealt to this creature this turn, that damage is dealt to any target instead":
       "Targeted([AnyTarget], ActionList([CreateFutureReplaceWouldDealDamage(NextTimeDamageWouldBeDealtThisTurnToRecipient(Permanent(ThisPermanent)), [DealToAnyTargetInstead(Ref_AnyTarget)])]))",
-    "The next time target {{Creature}} would deal combat damage to this creature this turn, that creature deals that damage to itself instead":
-      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([CreateFutureReplaceWouldDealDamage(NextTimeCombatDamageWouldBeDealtThisTurnByCreatureToRecipient(Ref_TargetPermanent, Permanent(ThisPermanent)), [DealToCreatureOrPlaneswalkerInstead(Ref_TargetPermanent)])]))",
+    "The next time target attacking creature would deal combat damage to this creature this turn, that creature deals that damage to itself instead":
+      "Targeted([TargetPermanent(And([IsAttacking, IsCardtype(Creature)]))], ActionList([CreateFutureReplaceWouldDealDamage(NextTimeCombatDamageWouldBeDealtThisTurnByCreatureToRecipient(Ref_TargetPermanent, Permanent(ThisPermanent)), [DealToCreatureOrPlaneswalkerInstead(Ref_TargetPermanent)])]))",
     "The next time this creature would deal combat damage to an opponent this turn, it deals that damage to target {{Creature}} instead":
       "Targeted([TargetPermanent({{Creature[0]}})], ActionList([CreateFutureReplaceWouldDealDamage(NextTimeCombatDamageWouldBeDealtThisTurnByPermanentToARecipient(ThisPermanent, APlayer(Opponent)), [DealToCreatureOrPlaneswalkerInstead(Ref_TargetPermanent)])]))",
     "The next time this creature would deal damage to you this turn, prevent that damage":
       "ActionList([CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnByPermanentToRecipient(ThisPermanent, Player(You)), [PreventThatDamage])])",
     "The next time you would draw a card this turn, this enchantment deals {{Digits}} damage to any target instead":
       "Targeted([AnyTarget], ActionList([CreateFutureReplaceWouldDraw(NextTimePlayerWouldDrawACardThisTurn(You), [PermanentDealsDamage(ThisPermanent, {{Digits[0]}}, Ref_AnyTarget)])]))",
-    "The next time {{a}} {{DamageSource}} of your choice would deal damage this turn, that damage is dealt to {{~Permanent}} instead":
-      "ActionList([ChooseADamageSource({{DamageSource[0]}}), CreateFutureReplaceWouldDealDamage(NextTimeDamageWouldBeDealtThisTurnBySource(TheChosenDamageSource), [DealToCreatureOrPlaneswalkerInstead(ThisPermanent)])])",
-    "The next time {{a}} {{DamageSource}} of your choice would deal damage to target {{Creature}} this turn, that damage is dealt to this creature instead":
-      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([ChooseADamageSource({{DamageSource[0]}}), CreateFutureReplaceWouldDealDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Permanent(Ref_TargetPermanent)), [DealToCreatureOrPlaneswalkerInstead(ThisPermanent)])]))",
-    "The next time {{a}} {{DamageSource}} of your choice would deal damage to you this turn, that damage is dealt to this creature instead":
-      "ActionList([ChooseADamageSource({{DamageSource[0]}}), CreateFutureReplaceWouldDealDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Player(You)), [DealToCreatureOrPlaneswalkerInstead(ThisPermanent)])])",
     "The next {{Digits}} damage that would be dealt to target {{Creature}} this turn is dealt to {{~Permanent}} instead":
       "Targeted([TargetPermanent({{Creature[0]}})], ActionList([CreateFutureReplaceWouldDealDamage(NextAmountOfDamageThatWouldBeDealtThisTurnToRecipient({{Digits[0]}}, Permanent(Ref_TargetPermanent)), [DealToCreatureOrPlaneswalkerInstead(ThisPermanent)])]))",
     "The next {{Digits}} damage that would be dealt to this creature this turn is dealt to any target instead":
@@ -3123,7 +3123,7 @@
     "{{ThisPermanent}} becomes {{a}} {{PT}} {{Zombie}} {{Zombie}} artifact creature with {{Hasable}} and {{Hasable}} until end of turn. It's still a land":
       "ActionList([CreatePermanentLayerEffectUntil(ThisPermanent, [SetPT({{PT[0]}}), AddCreatureTypes([{{Zombie[0]}}, {{Zombie[1]}}]), AddCardtypes([Artifact, Creature]), AddAbility([{{Hasable[0]}}]), AddAbility([{{Hasable[1]}}])], UntilEndOfTurn)])",
     "{{ThisPermanent}} becomes {{a}} {{PT}} {{Zombie}} {{Zombie}} artifact creature, loses all abilities, and gains {{Hasable}} and {{Hasable}}":
-      "ActionList([CreatePermanentLayerEffect(ThisPermanent, [SetPT({{PT[0]}}), SetCreatureTypes([{{Zombie[0]}}, {{Zombie[1]}}]), SetCardtypes([Artifact, Creature]), LosesAllAbilities, AddAbility([{{Hasable[0]}}]), AddAbility([{{Hasable[1]}}])])])",
+      "ActionList([CreatePermanentLayerEffect(ThisPermanent, [SetPT({{PT[0]}}), SetCreatureTypes([{{Zombie[0]}}, {{Zombie[1]}}]), AddCardtypes([Artifact, Creature]), LosesAllAbilities, AddAbility([{{Hasable[0]}}]), AddAbility([{{Hasable[1]}}])])])",
     "{{ThisPermanent}} becomes {{a}} {{PT}} {{Zombie}} {{Zombie}} creature with {{Hasable}}":
       "ActionList([CreatePermanentLayerEffect(ThisPermanent, [SetPT({{PT[0]}}), SetCreatureTypes([{{Zombie[0]}}, {{Zombie[1]}}]), SetCardtype(Creature), AddAbility([{{Hasable[0]}}])])])",
     "{{ThisPermanent}} becomes {{a}} {{Zombie}} artifact creature with base power and toughness {{PT}} until end of turn":
@@ -3689,11 +3689,11 @@
     "Create {{a}} {{PTX}} {{CreatureToken}} with {{Hasable}}, where X is the number of {{CounterType}} counters on {{~Sacrificed}}":
       "ActionList([CreateTokens([TokenWithPT(PTX({{PTX[0]}}, TheTotalNumberOfCountersOfTypeAmongPermanents({{CounterType[0]}}, SinglePermanent({{~Sacrificed}}))), {{CreatureToken[0]}}, [{{Hasable[0]}}])], [])])",
     "Target creature you control gains {{Hasable}} until end of turn. Put {{~Sacrificed}}'s counters on that creature and attach an Equipment that was attached to {{~Sacrificed}} to that creature":
-      "Targeted([TargetPermanent(And([IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(You))]))], ActionList([CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AddAbility([{{Hasable[0]}}])], UntilEndOfTurn), PutCounters([DuplicateCountersOfPermanentOnPermanent(ThisPermanent, Ref_TargetPermanent)]), AttachAPermanentToPermanent(And([IsArtifactType(Equipment), WasAttachedToDeadPermanent]), Ref_TargetPermanent)]))"
+      "Targeted([TargetPermanent(And([IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(You))]))], ActionList([CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AddAbility([{{Hasable[0]}}])], UntilEndOfTurn), PutCounters([DuplicateCountersOfPermanentOnPermanent(ThisPermanent, Ref_TargetPermanent)]), AttachAPermanentToPermanent(And([IsArtifactType(Equipment), WasAttachedToPermanent(ThisPermanent)]), Ref_TargetPermanent)]))"
   },
   "{{ActivatedActions(~Vanguard)}}": {
-    "If damage would be dealt to you this turn by {{a}} {{DamageSource}} of your choice, prevent that damage. {{~Vanguard}} deals damage to you and target {{PlayerOrPlaneswalker}} equal to half the damage prevented this way, rounded up":
-      "Targeted([TargetPlayerOrPermanent({{PlayerOrPlaneswalker[0]}})], ActionList([ChooseADamageSource({{DamageSource[0]}}), CreatePreventDamageUntil(DamageWouldBeDealtBySourceToRecipient(TheChosenDamageSource, Player(You)), [PreventThatDamage, VanguardDealsDamage({{~Vanguard}}, HalfRoundedUp(WouldDealDamage_ThatMuchDamage), MultipleRecipients([Player(You), Ref_TargetPlayerOrPermanent]))], UntilEndOfTurn)]))",
+    "If damage would be dealt to you this turn by a source of your choice, prevent that damage. {{~Vanguard}} deals damage to you and target opponent or planeswalker equal to half the damage prevented this way, rounded up":
+      "Targeted([TargetPlayerOrPermanent(Opponent, IsCardtype(Planeswalker))], ActionList([ChooseADamageSource(AnyDamageSource), CreatePreventDamageUntil(DamageWouldBeDealtBySourceToRecipient(TheChosenDamageSource, Player(You)), [PreventThatDamage, VanguardDealsDamage({{~Vanguard}}, HalfRoundedUp(WouldDealDamage_ThatMuchDamage), MultipleRecipients([Player(You), Ref_TargetPlayerOrPermanent]))], UntilEndOfTurn)]))",
     "{{~Vanguard}} deals {{Digits}} damage to any target":
       "Targeted([AnyTarget], ActionList([VanguardDealsDamage({{~Vanguard}}, {{Digits[0]}}, Ref_AnyTarget)]))",
     "{{~Vanguard}} deals {{Digits}} damage to each {{Creature}} and each player":
@@ -3707,11 +3707,11 @@
   },
   "{{ActivatedActions[ActivationManaCost]}}": {
     "Prevent all damage that would be dealt to you this turn by a source of your choice that shares a color with the mana spent on this activation cost":
-      "ActionList([ChooseADamageSource(SharesAColorWithAColorOfManaSpendOnActivationCost), CreatePreventDamageUntil(DamageWouldBeDealtBySourceToRecipient(TheChosenDamageSource, Player(You)), [PreventThatDamage], UntilEndOfTurn)])"
+      "ActionList([ChooseADamageSource(SharesAColorWithAColorOfManaSpendOnActivationCost), CreatePreventDamageUntil(DamageWouldBeDealtBySourceToRecipient(CheckedDamageSource(TheChosenDamageSource, SharesAColorWithAColorOfManaSpendOnActivationCost), Player(You)), [PreventThatDamage], UntilEndOfTurn)])"
   },
   "{{ActivatedActions[AddEnchantCreature](~Permanent)}}": {
     "This creature loses this ability and becomes an Aura enchantment with enchant creature. Attach it to target {{Permanent}}. You may pay {{ManaCost}} to end this effect":
-      "Targeted([TargetPermanent({{Permanent[0]}})], ActionList([CreatePermanentLayerEffectUntil(ThisPermanent, [LosesAbility(ThisAbility), AddEnchantmentType(Aura), AddCardtype(Enchantment), AddAbility([EnchantPermanent(IsCardtype(Creature))])], UntilPlayerPaysMana(You, {{ManaCost[0]}})), AttachPermanentToPermanent(ThisPermanent, Ref_TargetPermanent)]))"
+      "Targeted([TargetPermanent({{Permanent[0]}})], ActionList([CreatePermanentLayerEffectUntil(ThisPermanent, [LosesAbility(ThisAbility), SetEnchantmentTypes([Aura]), SetCardtype(Enchantment), AddAbility([EnchantPermanent(IsCardtype(Creature))])], UntilPlayerPaysMana(You, {{ManaCost[0]}})), AttachPermanentToPermanent(ThisPermanent, Ref_TargetPermanent)]))"
   },
   "{{ActivatedActions[ChooseAColor](~Permanent)}}": {
     "Put {{a}} {{CounterType}} counter on this Aura and choose a color":
@@ -3814,8 +3814,8 @@
       "ActionList([ShufflePermanentIntoLibrary(HostPermanent), ManifestDread])",
     "Tap {{EnchantedPermanent}}":
       "ActionList([TapPermanent(HostPermanent)])",
-    "The next time {{a}} {{DamageSource}} of your choice would deal damage to {{EnchantedPermanent}} this turn, prevent that damage":
-      "ActionList([ChooseADamageSource({{DamageSource[0]}}), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Permanent(HostPermanent)), [PreventThatDamage])])",
+    "The next time a source of your choice would deal damage to {{EnchantedPermanent}} this turn, prevent that damage":
+      "ActionList([ChooseADamageSource(AnyDamageSource), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Permanent(HostPermanent)), [PreventThatDamage])])",
     "The next {{Digits}} damage that would be dealt to {{EnchantedPermanent}} this turn is dealt to any target instead":
       "Targeted([AnyTarget], ActionList([CreateFutureReplaceWouldDealDamage(NextAmountOfDamageThatWouldBeDealtThisTurnToRecipient({{Digits[0]}}, Permanent(HostPermanent)), [DealToAnyTargetInstead(Ref_AnyTarget)])]))",
     "Untap {{EnchantedPermanent}}":
@@ -3957,7 +3957,7 @@
     "Target {{Permanent}} gains protection from the chosen color until end of turn":
       "Targeted([TargetPermanent({{Permanent[0]}})], ActionList([CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AddAbility([Protection(FromColor(TheChosenColor))])], UntilEndOfTurn)]))",
     "The next time a source of your choice of the chosen color would deal damage to you this turn, prevent that damage":
-      "ActionList([ChooseADamageSource(IsColor(TheChosenColor)), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Player(You)), [PreventThatDamage])])"
+      "ActionList([ChooseADamageSource(IsColor(TheChosenColor)), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(CheckedDamageSource(TheChosenDamageSource, IsColor(TheChosenColor)), Player(You)), [PreventThatDamage])])"
   },
   "{{ActivatedActions[TheChosenCreatureType](~Permanent)}}": {
     "Gain control of target creature that isn't of the chosen type for as long as this creature remains tapped":
@@ -4045,7 +4045,7 @@
     "Add one mana of any of the exiled card's colors":
       "ActionList([AddMana(AnyManaColorOfExiledCard(TheExiledCard))])",
     "Prevent all damage that would be dealt this turn by a source of your choice that shares a color with the exiled card":
-      "ActionList([ChooseADamageSource(SharesAColorWithExiledCard(TheExiledCard)), CreatePreventDamageUntil(DamageWouldBeDealtBySource(TheChosenDamageSource), [PreventThatDamage], UntilEndOfTurn)])",
+      "ActionList([ChooseADamageSource(SharesAColorWithExiledCard(TheExiledCard)), CreatePreventDamageUntil(DamageWouldBeDealtBySource(CheckedDamageSource(TheChosenDamageSource, SharesAColorWithExiledCard(TheExiledCard))), [PreventThatDamage], UntilEndOfTurn)])",
     "Put {{a}} {{CounterType}} counter on target {{Permanent}}. Then if {{Condition}}, you may play the exiled card without paying its mana cost":
       "Targeted([TargetPermanent({{Permanent[0]}})], ActionList([PutCounters([ACounterOfTypeOnPermanent({{CounterType[0]}}, Ref_TargetPermanent)]), If({{Condition[0]}}, [MayAction(PlayExiledCardWithoutPaying(TheExiledCard))])]))",
     "Return the exiled card to its owner's hand":
@@ -4598,6 +4598,8 @@
       "ActionList([ChooseACardName(IsNonCardtype(Land)), RevealTheTopNumberCardsOfLibrary({{Number[0]}}, [PutEachCardOfTypeIntoHand(IsNamed(TheChosenName)), PutTheRemainingCardsIntoGraveyard])])",
     "Choose a number greater than 0 and a color. Target opponent reveals their hand. If that opponent reveals exactly the chosen number of cards of the chosen color, you draw a card":
       "Targeted([TargetPlayer(Opponent)], ActionList([ChooseANumberGreaterThanNumber(0), ChooseAColor(AnyColor), PlayerAction(Ref_TargetPlayer, RevealHand), If(ANumberOfCardsWereRevealedThisWay(EqualTo(TheChosenNumber), IsColor(TheChosenColor)), [DrawACard])]))",
+    "Choose a permanent you control. Prevent all combat damage target creature would deal this turn if it shares a color with that permanent":
+      "Targeted([TargetPermanent(IsCardtype(Creature))], ActionList([ChooseAPermanent(And([IsPermanent, ControlledByAPlayer(SinglePlayer(You))])), If(PermanentPassesFilter(Ref_TargetPermanent, SharesAColorWithPermanent(TheChosenPermanent)), [CreatePreventDamageUntil(CombatDamageWouldBeDealtByCreature(Ref_TargetPermanent), [PreventThatDamage], UntilEndOfTurn)])]))",
     "Choose a player with the most life or tied for most life. Target {{Creature}} can't be blocked by creatures that player controls this turn":
       "Targeted([TargetPermanent({{Creature[0]}})], ActionList([ChooseAPlayer(LifeTotalIs(EqualTo(TheHighestLifeTotalAmongPlayers(AnyPlayer)))), CreatePermanentRuleEffectUntil(Ref_TargetPermanent, [CantBeBlockedByDefenders(And([IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(TheChosenPlayer))]))], UntilEndOfTurn)]))",
     "Choose a player. That player adds one mana of any color they choose":
@@ -4680,8 +4682,6 @@
       "ActionList([ChooseAPermanentAtRandom(And([{{Creature[0]}}, AttackedThisTurn])), DestroyPermanent(ThePermanentChosenThisWay)])",
     "Choose {{a}} {{Permanent}}. It becomes a copy of target {{Permanent}} except for its name":
       "Targeted([TargetPermanent({{Permanent[1]}})], ActionList([ChooseAPermanent({{Permanent[0]}}), CreatePermanentLayerEffect(TheChosenPermanent, [IsACopyOfPermanent(Ref_TargetPermanent, CopyEffects([KeepName]))])]))",
-    "Choose {{a}} {{Permanent}}. Prevent all combat damage target {{Creature}} would deal this turn if it shares a color with that permanent":
-      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([ChooseAPermanent({{Permanent[0]}}), If(PermanentPassesFilter(Ref_TargetPermanent, SharesAColorWithPermanent(TheChosenPermanent)), [CreatePreventDamageUntil(CombatDamageWouldBeDealtByCreature(Ref_TargetPermanent), [PreventThatDamage], UntilEndOfTurn)])]))",
     "Choose {{a}} {{SpecificCard}} at random from target opponent's graveyard. Put that card onto the battlefield under your control":
       "Targeted([TargetPlayer(Opponent)], ActionList([ChooseACardInPlayersGraveyardAtRandom({{SpecificCard[0]}}, Ref_TargetPlayer), PutGraveyardCardOntoBattlefield(TheChosenGraveyardCard, [EntersUnderPlayersControl(You)])]))",
     "Choose {{a}} {{SpecificCard}} in your hand. Conjure a duplicate of it into your hand":
@@ -4968,6 +4968,8 @@
       "ActionList([CreateTokens([TokenWithPT({{PT[0]}}, AllColors, [], [Creature], SubtypesList([{{Zombie[0]}}]), [{{Hasable[0]}}])], [])])",
     "Creatures in each sector can be blocked this turn only by creatures in the same sector":
       "ActionList([CreateEachPermanentRuleEffectUntil(IsCardtype(Creature), [CantBeBlockedExceptByDefenders(SharesASectorWithPermanent(EachablePermanent))], UntilEndOfTurn)])",
+    "Creatures your opponents control block this turn if able, and you choose how those creatures block":
+      "ActionList([CreateEachPermanentRuleEffectUntil(And([IsCardtype(Creature), ControlledByAPlayer(Opponent)]), [MustBlock], UntilEndOfTurn), CreatePlayerEffectUntil(You, [ChoosesHowCreaturesBlock(And([IsCardtype(Creature), ControlledByAPlayer(Opponent)]))], UntilEndOfTurn)])",
     "Destroy all creatures in the sector of your choice":
       "ActionList([ChooseASector, DestroyEachPermanent(And([IsCardtype(Creature), InTheChosenSector]))])",
     "Destroy all {{Permanents}}":
@@ -5898,28 +5900,38 @@
       "ActionList([PayAnyAmountOfMana, LookAtTheTopNumberCardsOfLibrary(AmountOfManaPaidThisWay, [PutAGenericCardIntoHand, PutTheRemainingCardsOnTheBottomOfLibraryInARandomOrder])])",
     "Populate":
       "ActionList([Populate])",
-    "Prevent all combat damage target {{Creature}} would deal this turn":
-      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([CreatePreventDamageUntil(CombatDamageWouldBeDealtByCreature(Ref_TargetPermanent), [PreventThatDamage], UntilEndOfTurn)]))",
-    "Prevent all combat damage that would be dealt by target {{Creature}} this turn":
-      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([CreatePreventDamageUntil(CombatDamageWouldBeDealtByCreature(Ref_TargetPermanent), [PreventThatDamage], UntilEndOfTurn)]))",
+    "Prevent all combat damage a creature of your choice would deal this turn":
+      "ActionList([ChooseAPermanent(IsCardtype(Creature)), CreatePreventDamageUntil(CombatDamageWouldBeDealtByCreature(CheckedPermanent(TheChosenPermanent, IsCardtype(Creature))), [PreventThatDamage], UntilEndOfTurn)])",
+    "Prevent all combat damage target creature would deal this turn":
+      "Targeted([TargetPermanent(IsCardtype(Creature))], ActionList([CreatePreventDamageUntil(CombatDamageWouldBeDealtByCreature(Ref_TargetPermanent), [PreventThatDamage], UntilEndOfTurn)]))",
+    "Prevent all combat damage that would be dealt by target attacking creature this turn":
+      "Targeted([TargetPermanent(And([IsAttacking, IsCardtype(Creature)]))], ActionList([CreatePreventDamageUntil(CombatDamageWouldBeDealtByCreature(Ref_TargetPermanent), [PreventThatDamage], UntilEndOfTurn)]))",
+    "Prevent all combat damage that would be dealt by target blocked creature this turn":
+      "Targeted([TargetPermanent(And([IsBlocked, IsCardtype(Creature)]))], ActionList([CreatePreventDamageUntil(CombatDamageWouldBeDealtByCreature(Ref_TargetPermanent), [PreventThatDamage], UntilEndOfTurn)]))",
+    "Prevent all combat damage that would be dealt by target creature this turn":
+      "Targeted([TargetPermanent(IsCardtype(Creature))], ActionList([CreatePreventDamageUntil(CombatDamageWouldBeDealtByCreature(Ref_TargetPermanent), [PreventThatDamage], UntilEndOfTurn)]))",
+    "Prevent all combat damage that would be dealt by target unblocked creature this turn":
+      "Targeted([TargetPermanent(And([IsUnblocked, IsCardtype(Creature)]))], ActionList([CreatePreventDamageUntil(CombatDamageWouldBeDealtByCreature(Ref_TargetPermanent), [PreventThatDamage], UntilEndOfTurn)]))",
     "Prevent all combat damage that would be dealt this turn":
       "ActionList([CreatePreventDamageUntil(CombatDamageWouldBeDealt, [PreventThatDamage], UntilEndOfTurn)])",
-    "Prevent all combat damage that would be dealt this turn by target {{Creature}}":
-      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([CreatePreventDamageUntil(CombatDamageWouldBeDealtByCreature(Ref_TargetPermanent), [PreventThatDamage], UntilEndOfTurn)]))",
+    "Prevent all combat damage that would be dealt this turn by target attacking creature with {{CheckHasable}}":
+      "Targeted([TargetPermanent(And([IsAttacking, IsCardtype(Creature), HasAbility({{CheckHasable[0]}})]))], ActionList([CreatePreventDamageUntil(CombatDamageWouldBeDealtByCreature(Ref_TargetPermanent), [PreventThatDamage], UntilEndOfTurn)]))",
     "Prevent all combat damage that would be dealt to and dealt by target {{Creature}} this turn":
       "Targeted([TargetPermanent({{Creature[0]}})], ActionList([CreatePreventDamageUntil(Or([CombatDamageWouldBeDealtByCreature(Ref_TargetPermanent), CombatDamageWouldBeDealtToRecipient(Permanent(Ref_TargetPermanent))]), [PreventThatDamage], UntilEndOfTurn)]))",
     "Prevent all combat damage {{Creatures}} and {{Creatures}} would deal this turn":
       "ActionList([CreatePreventDamageUntil(CombatDamageWouldBeDealtByACreature(Or([{{Creatures[0]}}, {{Creatures[1]}}])), [PreventThatDamage], UntilEndOfTurn)])",
-    "Prevent all combat damage {{a}} {{Permanent}} of your choice would deal this turn":
-      "ActionList([ChooseAPermanent({{Permanent[0]}}), CreatePreventDamageUntil(CombatDamageWouldBeDealtByCreature(TheChosenPermanent), [PreventThatDamage], UntilEndOfTurn)])",
-    "Prevent all damage target {{Creature}} would deal this turn":
-      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([CreatePreventDamageUntil(DamageWouldBeDealtByPermanent(Ref_TargetPermanent), [PreventThatDamage], UntilEndOfTurn)]))",
-    "Prevent all damage target {{Spell}} would deal this turn":
-      "Targeted([TargetSpell({{Spell[0]}})], ActionList([CreatePreventDamageUntil(DamageWouldBeDealtBySpell(Ref_TargetSpell), [PreventThatDamage], UntilEndOfTurn)]))",
+    "Prevent all damage a source of your choice would deal this turn":
+      "ActionList([ChooseADamageSource(AnyDamageSource), CreatePreventDamageUntil(DamageWouldBeDealtBySource(TheChosenDamageSource), [PreventThatDamage], UntilEndOfTurn)])",
+    "Prevent all damage a source of your choice would deal to you this turn":
+      "ActionList([ChooseADamageSource(AnyDamageSource), CreatePreventDamageUntil(DamageWouldBeDealtBySourceToRecipient(TheChosenDamageSource, Player(You)), [PreventThatDamage], UntilEndOfTurn)])",
+    "Prevent all damage target creature would deal this turn":
+      "Targeted([TargetPermanent(IsCardtype(Creature))], ActionList([CreatePreventDamageUntil(DamageWouldBeDealtByPermanent(Ref_TargetPermanent), [PreventThatDamage], UntilEndOfTurn)]))",
+    "Prevent all damage target spell would deal this turn":
+      "Targeted([TargetSpell(AnySpell)], ActionList([CreatePreventDamageUntil(DamageWouldBeDealtBySpell(Ref_TargetSpell), [PreventThatDamage], UntilEndOfTurn)]))",
     "Prevent all damage that would be dealt by target {{Spell}} this turn":
       "Targeted([TargetSpell({{Spell[0]}})], ActionList([CreatePreventDamageUntil(DamageWouldBeDealtBySpell(Ref_TargetSpell), [PreventThatDamage], UntilEndOfTurn)]))",
-    "Prevent all damage that would be dealt this turn by target {{Creature}}. That creature gets {{PTModX}} until end of turn, where X is its mana value":
-      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([CreatePreventDamageUntil(DamageWouldBeDealtByPermanent(Ref_TargetPermanent), [PreventThatDamage], UntilEndOfTurn), CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AdjustPTX({{PTModX[0]}}, ManaValueOfPermanent(ActionPermanent))], UntilEndOfTurn)]))",
+    "Prevent all damage that would be dealt this turn by target creature you control. That creature gets {{PTModX}} until end of turn, where X is its mana value":
+      "Targeted([TargetPermanent(And([IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(You))]))], ActionList([CreatePreventDamageUntil(DamageWouldBeDealtByPermanent(Ref_TargetPermanent), [PreventThatDamage], UntilEndOfTurn), CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AdjustPTX({{PTModX[0]}}, ManaValueOfPermanent(ActionPermanent))], UntilEndOfTurn)]))",
     "Prevent all damage that would be dealt to target player or planeswalker this turn by sources of the color of your choice":
       "Targeted([TargetPlayerOrPermanent(AnyPlayer, IsCardtype(Planeswalker))], ActionList([ChooseAColor(AnyColor), CreatePreventDamageUntil(DamageWouldBeDealtByASourceToRecipient(IsColor(TheChosenColor), Ref_TargetPlayerOrPermanent), [PreventThatDamage], UntilEndOfTurn)]))",
     "Prevent all damage that would be dealt to target {{Permanent}} this turn":
@@ -5928,10 +5940,8 @@
       "ActionList([ChooseADamageSource(AnyDamageSource), CreatePreventDamageUntil(DamageWouldBeDealtBySourceToRecipient(TheChosenDamageSource, Player(You)), [PreventThatDamage], UntilEndOfTurn)])",
     "Prevent all damage that would be dealt to you this turn by {{Permanents}}":
       "ActionList([CreatePreventDamageUntil(DamageWouldBeDealtByAPermanentToRecipient({{Permanents[0]}}, Player(You)), [PreventThatDamage], UntilEndOfTurn)])",
-    "Prevent all damage {{a}} {{DamageSource}} of your choice would deal this turn":
-      "ActionList([ChooseADamageSource({{DamageSource[0]}}), CreatePreventDamageUntil(DamageWouldBeDealtBySource(TheChosenDamageSource), [PreventThatDamage], UntilEndOfTurn)])",
-    "Prevent all damage {{a}} {{DamageSource}} of your choice would deal to you this turn":
-      "ActionList([ChooseADamageSource({{DamageSource[0]}}), CreatePreventDamageUntil(DamageWouldBeDealtBySourceToRecipient(TheChosenDamageSource, Player(You)), [PreventThatDamage], UntilEndOfTurn)])",
+    "Prevent all damage {{a}} {{Black}} source of your choice would deal this turn":
+      "ActionList([ChooseADamageSource(IsColor({{Black[0]}})), CreatePreventDamageUntil(DamageWouldBeDealtBySource(CheckedDamageSource(TheChosenDamageSource, IsColor({{Black[0]}}))), [PreventThatDamage], UntilEndOfTurn)])",
     "Prevent the next X damage that would be dealt to target {{Creature}} this turn, where X is {{GameNumber}}":
       "Targeted([TargetPermanent({{Creature[0]}})], ActionList([CreateFuturePreventDamage(NextAmountOfDamageThatWouldBeDealtThisTurnToRecipient({{GameNumber[0]}}, Permanent(Ref_TargetPermanent)), [PreventThatDamage])]))",
     "Prevent the next {{Digits}} combat damage that would be dealt to you this turn":
@@ -7107,7 +7117,31 @@
     "The next spell you cast this turn has improvise":
       "ActionList([CreateFutureSpellEffect(TheNextSpellPlayerCastsThisTurn(AnySpell, You), [Improvise])])",
     "The next time a creature of your choice with {{CheckHasable}} would deal damage to you this turn, prevent that damage":
-      "ActionList([ChooseAPermanent(And([IsCardtype(Creature), HasAbility({{CheckHasable[0]}})])), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnByPermanentToRecipient(TheChosenPermanent, Player(You)), [PreventThatDamage])])",
+      "ActionList([ChooseAPermanent(And([IsCardtype(Creature), HasAbility({{CheckHasable[0]}})])), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnByPermanentToRecipient(CheckedPermanent(TheChosenPermanent, And([IsCardtype(Creature), HasAbility({{CheckHasable[0]}})])), Player(You)), [PreventThatDamage])])",
+    "The next time a land source of your choice would deal damage to you this turn, prevent that damage":
+      "ActionList([ChooseADamageSource(IsCardtype(Land)), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(CheckedDamageSource(TheChosenDamageSource, IsCardtype(Land)), Player(You)), [PreventThatDamage])])",
+    "The next time a source of your choice would deal damage to any target this turn, prevent that damage":
+      "Targeted([AnyTarget], ActionList([ChooseADamageSource(AnyDamageSource), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Ref_AnyTarget), [PreventThatDamage])]))",
+    "The next time a source of your choice would deal damage to target {{Creature}} this turn, prevent that damage":
+      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([ChooseADamageSource(AnyDamageSource), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Permanent(Ref_TargetPermanent)), [PreventThatDamage])]))",
+    "The next time a source of your choice would deal damage to target {{Creature}} this turn, that source deals that damage to you instead":
+      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([ChooseADamageSource(AnyDamageSource), CreateFutureReplaceWouldDealDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Permanent(Ref_TargetPermanent)), [DealToPlayerInstead(You)])]))",
+    "The next time a source of your choice would deal damage to you this turn, prevent half that damage, rounded down":
+      "ActionList([ChooseADamageSource(AnyDamageSource), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Player(You)), [PreventSomeOfThatDamage(HalfRoundedDown(WouldDealDamage_ThatMuchDamage))])])",
+    "The next time a source of your choice would deal damage to you this turn, prevent that damage":
+      "ActionList([ChooseADamageSource(AnyDamageSource), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Player(You)), [PreventThatDamage])])",
+    "The next time a source of your choice would deal damage to you this turn, prevent that damage. Exile cards from the top of your library equal to the damage prevented this way":
+      "ActionList([ChooseADamageSource(AnyDamageSource), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Player(You)), [PreventThatDamage, Exile([TheTopNumberCardsOfLibrary(TheAmountOfDamagePreventedThisWay)], [])])])",
+    "The next time a source of your choice would deal damage to you this turn, prevent that damage. You gain life equal to the damage prevented this way":
+      "ActionList([ChooseADamageSource(AnyDamageSource), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Player(You)), [PreventThatDamage, GainLife(TheAmountOfDamagePreventedThisWay)])])",
+    "The next time a source of your choice would deal damage to you this turn, that damage is dealt to target creature of an opponent's choice instead":
+      "Targeted([TargetPermanentOfAPlayersChoice(IsCardtype(Creature), Opponent)], ActionList([ChooseADamageSource(AnyDamageSource), CreateFutureReplaceWouldDealDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Player(You)), [DealToCreatureOrPlaneswalkerInstead(Ref_TargetPermanent)])]))",
+    "The next time a source of your choice would deal damage to you this turn, that damage is dealt to target {{Creature}} instead":
+      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([ChooseADamageSource(AnyDamageSource), CreateFutureReplaceWouldDealDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Player(You)), [DealToCreatureOrPlaneswalkerInstead(Ref_TargetPermanent)])]))",
+    "The next time an artifact source of your choice would deal damage to you this turn, prevent that damage":
+      "ActionList([ChooseADamageSource(IsCardtype(Artifact)), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(CheckedDamageSource(TheChosenDamageSource, IsCardtype(Artifact)), Player(You)), [PreventThatDamage])])",
+    "The next time an unblocked creature of your choice would deal combat damage to you this turn, prevent all but {{Digits}} of that damage":
+      "ActionList([ChooseAPermanent(And([IsUnblocked, IsCardtype(Creature)])), CreateFuturePreventDamage(NextTimeCombatDamageWouldBeDealtThisTurnByCreatureToRecipient(CheckedPermanent(TheChosenPermanent, And([IsUnblocked, IsCardtype(Creature)])), Player(You)), [PreventAllButSomeOfThatDamage({{Digits[0]}})])])",
     "The next time damage would be dealt to target {{Creature}} this turn, destroy that creature instead":
       "Targeted([TargetPermanent({{Creature[0]}})], ActionList([CreateFutureReplaceWouldDealDamage(NextTimeDamageWouldBeDealtThisTurnToRecipient(Permanent(Ref_TargetPermanent)), [CancelThatDamage, DestroyPermanent(WouldDealDamage_ThatPermanent)])]))",
     "The next time target player would roll one or more dice this turn, instead they roll that many dice plus one and you choose one of those rolls to ignore":
@@ -7132,28 +7166,14 @@
       "ActionList([CreateFutureReplaceWouldDraw(NextTimePlayerWouldDrawACardThisTurn(You), [PutExiledCardIntoOwnersHand(TopCardOfExiledPile)])])",
     "The next time you would draw a card this turn, you gain {{Digits}} life instead":
       "ActionList([CreateFutureReplaceWouldDraw(NextTimePlayerWouldDrawACardThisTurn(You), [GainLife({{Digits[0]}})])])",
-    "The next time {{a}} {{Creature}} of your choice would deal combat damage to you this turn, prevent all but {{Digits}} of that damage":
-      "ActionList([ChooseAPermanent({{Creature[0]}}), CreateFuturePreventDamage(NextTimeCombatDamageWouldBeDealtThisTurnByCreatureToRecipient(TheChosenPermanent, Player(You)), [PreventAllButSomeOfThatDamage({{Digits[0]}})])])",
-    "The next time {{a}} {{DamageSource}} of your choice would deal damage this turn, prevent that damage":
-      "ActionList([ChooseADamageSource({{DamageSource[0]}}), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySource(TheChosenDamageSource), [PreventThatDamage])])",
-    "The next time {{a}} {{DamageSource}} of your choice would deal damage to any target this turn, prevent that damage":
-      "Targeted([AnyTarget], ActionList([ChooseADamageSource({{DamageSource[0]}}), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Ref_AnyTarget), [PreventThatDamage])]))",
-    "The next time {{a}} {{DamageSource}} of your choice would deal damage to target {{Creature}} this turn, prevent that damage":
-      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([ChooseADamageSource({{DamageSource[0]}}), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Permanent(Ref_TargetPermanent)), [PreventThatDamage])]))",
-    "The next time {{a}} {{DamageSource}} of your choice would deal damage to target {{Creature}} this turn, that source deals that damage to you instead":
-      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([ChooseADamageSource({{DamageSource[0]}}), CreateFutureReplaceWouldDealDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Permanent(Ref_TargetPermanent)), [DealToPlayerInstead(You)])]))",
-    "The next time {{a}} {{DamageSource}} of your choice would deal damage to you this turn, prevent half that damage, rounded down":
-      "ActionList([ChooseADamageSource({{DamageSource[0]}}), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Player(You)), [PreventSomeOfThatDamage(HalfRoundedDown(WouldDealDamage_ThatMuchDamage))])])",
-    "The next time {{a}} {{DamageSource}} of your choice would deal damage to you this turn, prevent that damage":
-      "ActionList([ChooseADamageSource({{DamageSource[0]}}), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Player(You)), [PreventThatDamage])])",
-    "The next time {{a}} {{DamageSource}} of your choice would deal damage to you this turn, prevent that damage. Exile cards from the top of your library equal to the damage prevented this way":
-      "ActionList([ChooseADamageSource({{DamageSource[0]}}), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Player(You)), [PreventThatDamage, Exile([TheTopNumberCardsOfLibrary(TheAmountOfDamagePreventedThisWay)], [])])])",
-    "The next time {{a}} {{DamageSource}} of your choice would deal damage to you this turn, prevent that damage. You gain life equal to the damage prevented this way":
-      "ActionList([ChooseADamageSource({{DamageSource[0]}}), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Player(You)), [PreventThatDamage, GainLife(TheAmountOfDamagePreventedThisWay)])])",
-    "The next time {{a}} {{DamageSource}} of your choice would deal damage to you this turn, that damage is dealt to target {{Creature}} instead":
-      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([ChooseADamageSource({{DamageSource[0]}}), CreateFutureReplaceWouldDealDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Player(You)), [DealToCreatureOrPlaneswalkerInstead(Ref_TargetPermanent)])]))",
-    "The next time {{a}} {{DamageSource}} of your choice would deal damage to you this turn, that damage is dealt to target {{Creature}} of an opponent's choice instead":
-      "Targeted([TargetPermanentOfAPlayersChoice({{Creature[0]}}, Opponent)], ActionList([ChooseADamageSource({{DamageSource[0]}}), CreateFutureReplaceWouldDealDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Player(You)), [DealToCreatureOrPlaneswalkerInstead(Ref_TargetPermanent)])]))",
+    "The next time {{a}} {{Black}} or {{Black}} source of your choice would deal damage this turn, prevent that damage":
+      "ActionList([ChooseADamageSource(Or([IsColor({{Black[0]}}), IsColor({{Black[1]}})])), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySource(CheckedDamageSource(TheChosenDamageSource, Or([IsColor({{Black[0]}}), IsColor({{Black[1]}})]))), [PreventThatDamage])])",
+    "The next time {{a}} {{Black}} or {{Black}} source of your choice would deal damage to you this turn, prevent that damage":
+      "ActionList([ChooseADamageSource(Or([IsColor({{Black[0]}}), IsColor({{Black[1]}})])), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(CheckedDamageSource(TheChosenDamageSource, Or([IsColor({{Black[0]}}), IsColor({{Black[1]}})])), Player(You)), [PreventThatDamage])])",
+    "The next time {{a}} {{Black}} source of your choice would deal damage this turn, prevent that damage":
+      "ActionList([ChooseADamageSource(IsColor({{Black[0]}})), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySource(CheckedDamageSource(TheChosenDamageSource, IsColor({{Black[0]}}))), [PreventThatDamage])])",
+    "The next time {{a}} {{Black}} source of your choice would deal damage to you this turn, prevent that damage":
+      "ActionList([ChooseADamageSource(IsColor({{Black[0]}})), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(CheckedDamageSource(TheChosenDamageSource, IsColor({{Black[0]}})), Player(You)), [PreventThatDamage])])",
     "The next time {{a}} {{Spell}} would deal damage to you this turn, that spell deals that damage to its controller instead":
       "ActionList([CreateFutureReplaceWouldDealDamage(NextTimeDamageWouldBeDealtThisTurnByASpellToRecipient({{Spell[0]}}, Player(You)), [DealToPlayerInstead(WouldDealDamage_ControllerOfDamageSource)])])",
     "The next {{Digits}} damage that would be dealt to target {{Creature}} is dealt to you instead":
@@ -7210,14 +7230,20 @@
       "ActionList([UntapEachPermanent({{Permanents[0]}}), CreateEachPermanentLayerEffectUntil(WasUntappedThisWay, [AddAbility([{{Hasable[0]}}]), AddAbility([{{Hasable[1]}}]), AddAbility([{{Hasable[2]}}])], UntilEndOfTurn), ThereIsAnAdditionalCombatPhase])",
     "Untap each {{Permanent}}":
       "ActionList([UntapEachPermanent({{Permanent[0]}})])",
+    "Untap target attacking creature with {{CheckHasable}}. Prevent all combat damage that would be dealt to and dealt by that creature this turn":
+      "Targeted([TargetPermanent(And([IsAttacking, IsCardtype(Creature), HasAbility({{CheckHasable[0]}})]))], ActionList([UntapPermanent(Ref_TargetPermanent), CreatePreventDamageUntil(Or([CombatDamageWouldBeDealtToRecipient(Permanent(Ref_TargetPermanent)), CombatDamageWouldBeDealtByCreature(Ref_TargetPermanent)]), [PreventThatDamage], UntilEndOfTurn)]))",
+    "Untap target attacking creature you control. Prevent all combat damage that would be dealt to and dealt by it this turn":
+      "Targeted([TargetPermanent(And([IsAttacking, IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(You))]))], ActionList([UntapPermanent(Ref_TargetPermanent), CreatePreventDamageUntil(Or([CombatDamageWouldBeDealtToRecipient(Permanent(Ref_TargetPermanent)), CombatDamageWouldBeDealtByCreature(Ref_TargetPermanent)]), [PreventThatDamage], UntilEndOfTurn)]))",
+    "Untap target attacking creature you control. Prevent all combat damage that would be dealt to and dealt by that creature this turn":
+      "Targeted([TargetPermanent(And([IsAttacking, IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(You))]))], ActionList([UntapPermanent(Ref_TargetPermanent), CreatePreventDamageUntil(Or([CombatDamageWouldBeDealtToRecipient(Permanent(Ref_TargetPermanent)), CombatDamageWouldBeDealtByCreature(Ref_TargetPermanent)]), [PreventThatDamage], UntilEndOfTurn)]))",
+    "Untap target attacking creature. Prevent all combat damage that would be dealt to and dealt by that creature this turn":
+      "Targeted([TargetPermanent(And([IsAttacking, IsCardtype(Creature)]))], ActionList([UntapPermanent(Ref_TargetPermanent), CreatePreventDamageUntil(Or([CombatDamageWouldBeDealtToRecipient(Permanent(Ref_TargetPermanent)), CombatDamageWouldBeDealtByCreature(Ref_TargetPermanent)]), [PreventThatDamage], UntilEndOfTurn)]))",
+    "Untap target creature or land. Prevent all damage that would be dealt to and dealt by that permanent until your next turn":
+      "Targeted([TargetPermanent(Or([IsCardtype(Creature), IsCardtype(Land)]))], ActionList([UntapPermanent(Ref_TargetPermanent), CreatePreventDamageUntil(Or([DamageWouldBeDealtToRecipient(Permanent(Ref_TargetPermanent)), DamageWouldBeDealtByPermanent(Ref_TargetPermanent)]), [PreventThatDamage], UntilPlayersNextTurn(You))]))",
     "Untap target {{Artifact}} and gain control of it until end of turn. It gains {{Hasable}} until end of turn. When you lose control of the artifact, tap it":
       "Targeted([TargetPermanent({{Artifact[0]}})], ActionList([UntapPermanent(Ref_TargetPermanent), GainControlOfPermanentUntil(Ref_TargetPermanent, UntilEndOfTurn), CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AddAbility([{{Hasable[0]}}])], UntilEndOfTurn), CreateFutureTrigger(WhenPlayerLosesControlOfPermanent(You, Ref_TargetPermanent), ActionList([TapPermanent(Trigger_ThatPermanent)]))]))",
     "Untap target {{Creature}} and gain control of it until end of turn. That creature gains {{Hasable}} until end of turn":
       "Targeted([TargetPermanent({{Creature[0]}})], ActionList([UntapPermanent(Ref_TargetPermanent), GainControlOfPermanentUntil(Ref_TargetPermanent, UntilEndOfTurn), CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AddAbility([{{Hasable[0]}}])], UntilEndOfTurn)]))",
-    "Untap target {{Creature}}. Prevent all combat damage that would be dealt to and dealt by it this turn":
-      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([UntapPermanent(Ref_TargetPermanent), CreatePreventDamageUntil(Or([CombatDamageWouldBeDealtToRecipient(Permanent(Ref_TargetPermanent)), CombatDamageWouldBeDealtByCreature(Ref_TargetPermanent)]), [PreventThatDamage], UntilEndOfTurn)]))",
-    "Untap target {{Creature}}. Prevent all combat damage that would be dealt to and dealt by that creature this turn":
-      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([UntapPermanent(Ref_TargetPermanent), CreatePreventDamageUntil(Or([CombatDamageWouldBeDealtToRecipient(Permanent(Ref_TargetPermanent)), CombatDamageWouldBeDealtByCreature(Ref_TargetPermanent)]), [PreventThatDamage], UntilEndOfTurn)]))",
     "Untap target {{Land}}. It becomes {{a}} {{PT}} {{Black}} {{Zombie}} creature until end of turn. It's still a land":
       "Targeted([TargetPermanent({{Land[0]}})], ActionList([UntapPermanent(Ref_TargetPermanent), CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [SetPT({{PT[0]}}), SetColor(SimpleColorList([{{Black[0]}}])), AddCreatureType({{Zombie[0]}}), AddCardtype(Creature)], UntilEndOfTurn)]))",
     "Untap target {{Land}}. It becomes {{a}} {{PT}} {{Zombie}} creature with {{Hasable}} and {{Hasable}} until end of turn. It's still a land":
@@ -7236,8 +7262,6 @@
       "Targeted([TargetPermanent({{Permanent[0]}})], ActionList([UntapPermanent(Ref_TargetPermanent), If(PermanentPassesFilter(Ref_TargetPermanent, IsCardtype(Creature)), [CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AdjustPT({{PTMod[0]}})], UntilEndOfTurn)])]))",
     "Untap target {{Permanent}}. If {{Condition(ThatPermanent)}}, put {{a}} {{CounterType}} counter on it":
       "Targeted([TargetPermanent({{Permanent[0]}})], ActionList([UntapPermanent(Ref_TargetPermanent), If({{Condition(ThatPermanent=Ref_TargetPermanent)[0]}}, [PutCounters([ACounterOfTypeOnPermanent({{CounterType[0]}}, Ref_TargetPermanent)])])]))",
-    "Untap target {{Permanent}}. Prevent all damage that would be dealt to and dealt by that permanent until your next turn":
-      "Targeted([TargetPermanent({{Permanent[0]}})], ActionList([UntapPermanent(Ref_TargetPermanent), CreatePreventDamageUntil(Or([DamageWouldBeDealtToRecipient(Permanent(Ref_TargetPermanent)), DamageWouldBeDealtByPermanent(Ref_TargetPermanent)]), [PreventThatDamage], UntilPlayersNextTurn(You))]))",
     "Untap up to one target {{Permanent}}":
       "Targeted([UptoOneTargetPermanent({{Permanent[0]}})], ActionList([UntapPermanent(Ref_TargetPermanent)]))",
     "Untap up to one target {{Permanent}} and up to one target {{Permanent}}":
@@ -7299,7 +7323,7 @@
     "Until end of turn, target {{Creature}} has base power and toughness {{PT}} and gains {{Hasable}}":
       "Targeted([TargetPermanent({{Creature[0]}})], ActionList([CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [SetPT({{PT[0]}}), AddAbility([{{Hasable[0]}}])], UntilEndOfTurn)]))",
     "Until end of turn, target {{Creature}} has base power {{Digits}} or base toughness {{Digits}}":
-      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [SetPower({{Digits[0]}}), SetToughness({{Digits[1]}})], UntilEndOfTurn)]))",
+      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([ChooseAnAction([[CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [SetPower({{Digits[0]}})], UntilEndOfTurn)], [CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [SetToughness({{Digits[1]}})], UntilEndOfTurn)]])]))",
     "Until end of turn, target {{Land}} becomes an X/X {{Zombie}} creature in addition to its other types, where X is {{GameNumber}}":
       "Targeted([TargetPermanent({{Land[0]}})], ActionList([CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [SetPowerAndToughnessBoth({{GameNumber[0]}}), AddCreatureType({{Zombie[0]}}), AddCardtype(Creature)], UntilEndOfTurn)]))",
     "Until end of turn, target {{Land}} becomes the basic land type of your choice in addition to its other types":
@@ -7698,8 +7722,6 @@
       "ActionList([CreateEachPermanentRuleEffectUntil({{Creatures[0]}}, [MustAttack], UntilEndOfTurn)])",
     "{{Creatures}} attack this turn if able. At the beginning of the next end step, destroy each of those creatures that didn't attack this turn":
       "ActionList([CreateEachPermanentRuleEffectUntil({{Creatures[0]}}, [MustAttack], UntilEndOfTurn), CreateFutureTrigger(AtTheBeginningOfTheNextEndStep, ActionList([DestroyEachPermanent(And([ControlledSinceBeforeCombatThisTurn, {{Creatures[0]}}, DidntAttackThisTurn]))]))])",
-    "{{Creatures}} block this turn if able, and you choose how those creatures block":
-      "ActionList([CreateEachPermanentRuleEffectUntil({{Creatures[0]}}, [MustBlock], UntilEndOfTurn), CreatePlayerEffectUntil(You, [ChoosesHowCreaturesBlock({{Creatures[0]}})], UntilEndOfTurn)])",
     "{{Creatures}} can attack this turn as though they didn't have defender":
       "ActionList([CreateEachPermanentRuleEffectUntil({{Creatures[0]}}, [CanAttackAsThoughItDidntHaveDefender], UntilEndOfTurn)])",
     "{{Creatures}} can't be blocked this turn":
@@ -12826,14 +12848,10 @@
       "IsColor({{Black[0]}})"
   },
   "{{DamageSource}}": {
-    "artifact source":
-      "IsCardtype(Artifact)",
     "instant or sorcery source":
       "Or([IsCardtype(Instant), IsCardtype(Sorcery)])",
     "instant or sorcery source you control":
       "And([Or([IsCardtype(Instant), IsCardtype(Sorcery)]), ControlledByAPlayer(SinglePlayer(You))])",
-    "land source":
-      "IsCardtype(Land)",
     "noncreature source you control":
       "And([IsNonCardtype(Creature), ControlledByAPlayer(SinglePlayer(You))])",
     "source":
@@ -12846,8 +12864,6 @@
       "And([ControlledByAPlayer(SinglePlayer(You)), ManaValueIs(Odd)])",
     "{{Black}} or artifact source you control":
       "And([Or([IsColor({{Black[0]}}), IsCardtype(Artifact)]), ControlledByAPlayer(SinglePlayer(You))])",
-    "{{Black}} or {{Black}} source":
-      "Or([IsColor({{Black[0]}}), IsColor({{Black[1]}})])",
     "{{Black}} source":
       "IsColor({{Black[0]}})",
     "{{Black}} source you control":
@@ -21878,11 +21894,11 @@
       "TriggerA(AtTheBeginningOfAPlayersUpkeep(SinglePlayer(You)), ActionList([SacrificePermanent(ThisPermanent)]))",
     "At the beginning of your upkeep, sacrifice this creature unless you discard a card":
       "TriggerA(AtTheBeginningOfAPlayersUpkeep(SinglePlayer(You)), ActionList([MayCost(DiscardACard), Unless(CostWasPaid, [SacrificePermanent(ThisPermanent)])]))",
-    "At the beginning of your upkeep, sacrifice this creature unless you pay its mana cost":
+    "At the beginning of your upkeep, sacrifice {{ThisPermanent}} unless you pay its mana cost":
       "TriggerA(AtTheBeginningOfAPlayersUpkeep(SinglePlayer(You)), ActionList([MayCost(PayManaCostOfPermanent(ThisPermanent)), Unless(CostWasPaid, [SacrificePermanent(ThisPermanent)])]))",
-    "At the beginning of your upkeep, sacrifice this creature unless you pay {{Digits}} life":
+    "At the beginning of your upkeep, sacrifice {{ThisPermanent}} unless you pay {{Digits}} life":
       "TriggerA(AtTheBeginningOfAPlayersUpkeep(SinglePlayer(You)), ActionList([MayCost(PayLife({{Digits[0]}})), Unless(CostWasPaid, [SacrificePermanent(ThisPermanent)])]))",
-    "At the beginning of your upkeep, sacrifice this creature unless you pay {{ManaCost}}":
+    "At the beginning of your upkeep, sacrifice {{ThisPermanent}} unless you pay {{ManaCost}}":
       "TriggerA(AtTheBeginningOfAPlayersUpkeep(SinglePlayer(You)), ActionList([MayCost(PayMana({{ManaCost[0]}})), Unless(CostWasPaid, [SacrificePermanent(ThisPermanent)])]))",
     "At the beginning of your upkeep, target opponent gains control of this creature unless you sacrifice a land":
       "TriggerA(AtTheBeginningOfAPlayersUpkeep(SinglePlayer(You)), Targeted([TargetPlayer(Opponent)], ActionList([MayCost(SacrificeAPermanent(IsCardtype(Land))), Unless(CostWasPaid, [PlayerAction(Ref_TargetPlayer, GainControlOfPermanent(ThisPermanent))])])))",
@@ -22294,14 +22310,6 @@
       "TriggerA(AtTheBeginningOfAPlayersEndStep(SinglePlayer(You)), ActionList([SacrificePermanent(ThisPermanent)]))",
     "At the beginning of your end step, {{TriggerActions}}":
       "TriggerA(AtTheBeginningOfAPlayersEndStep(SinglePlayer(You)), {{TriggerActions[0]}})",
-    "At the beginning of your upkeep, sacrifice this artifact unless you pay its mana cost":
-      "TriggerA(AtTheBeginningOfAPlayersUpkeep(SinglePlayer(You)), ActionList([MayCost(PayManaCostOfPermanent(HostPermanent)), Unless(CostWasPaid, [SacrificePermanent(ThisPermanent)])]))",
-    "At the beginning of your upkeep, sacrifice this artifact unless you pay {{ManaCost}}":
-      "TriggerA(AtTheBeginningOfAPlayersUpkeep(SinglePlayer(You)), ActionList([MayCost(PayMana({{ManaCost[0]}})), Unless(CostWasPaid, [SacrificePermanent(ThisPermanent)])]))",
-    "At the beginning of your upkeep, sacrifice this enchantment unless you pay {{ManaCost}}":
-      "TriggerA(AtTheBeginningOfAPlayersUpkeep(SinglePlayer(You)), ActionList([MayCost(PayMana({{ManaCost[0]}})), Unless(CostWasPaid, [SacrificePermanent(ThisPermanent)])]))",
-    "At the beginning of your upkeep, sacrifice this permanent unless you pay its mana cost":
-      "TriggerA(AtTheBeginningOfAPlayersUpkeep(SinglePlayer(You)), ActionList([MayCost(PayManaCostOfPermanent(HostPermanent)), Unless(CostWasPaid, [SacrificePermanent(ThisPermanent)])]))",
     "At the beginning of your upkeep, this land deals {{Digits}} damage to you":
       "TriggerA(AtTheBeginningOfAPlayersUpkeep(SinglePlayer(You)), ActionList([PermanentDealsDamage(ThisPermanent, {{Digits[0]}}, Player(You))]))",
     "At the beginning of your upkeep, this permanent deals {{Digits}} damage to you":
@@ -22862,8 +22870,8 @@
       "ActionList([Reflexive_Mill_WhenYouDo(NumberCards({{Number[0]}}), Targeted([TargetPermanent({{Creature[0]}})], ActionList([PermanentDealsDamage(ThisPermanent, {{GameNumber[0]}}, Permanent(Ref_TargetPermanent))])))])",
     "Note a creature type that hasn't been noted for {{ThisPermanent}}. When you next cast a creature spell of that type this turn, that creature enters with an additional {{CounterType}} counter on it":
       "ActionList([NoteAnUnnotedCreatureType(AnyCreatureType), CreateFutureTrigger(WhenPlayerCastsTheirNextSpellThisTurn(You, And([IsCardtype(Creature), IsCreatureTypeVariable(TheNotedCreatureType)])), ActionList([CreateSpellEffect(Trigger_ThatSpell, [EntersWithACounter({{CounterType[0]}})])]))])",
-    "Prevent all damage that would be dealt by up to one target {{Permanent}} for as long as {{ThisPermanent}} remains on the battlefield":
-      "Targeted([UptoOneTargetPermanent({{Permanent[0]}})], ActionList([CreatePreventDamageUntil(DamageWouldBeDealtByPermanent(Ref_TargetPermanent), [PreventThatDamage], ForAsLongAsPermanentRemainsOnTheBattlefield(ThisPermanent))]))",
+    "Prevent all damage that would be dealt by up to one target creature for as long as {{ThisPermanent}} remains on the battlefield":
+      "Targeted([UptoOneTargetPermanent(IsCardtype(Creature))], ActionList([CreatePreventDamageUntil(DamageWouldBeDealtByPermanent(Ref_TargetPermanent), [PreventThatDamage], ForAsLongAsPermanentRemainsOnTheBattlefield(ThisPermanent))]))",
     "Put all {{SpecificCards}} exiled with {{ThisPermanent}} onto the battlefield face down under your control. They're {{PT}} {{Zombie}} artifact creatures":
       "ActionList([PutOnBattlefield([EachCardInExile(And([{{SpecificCards[0]}}, TheExiledCards]))], [EntersAsFaceDownArtifactCreature({{PT[0]}}, {{Zombie[0]}}), EntersUnderPlayersControl(You)])])",
     "Put all {{SpecificCards}} from all graveyards onto the battlefield under your control. Exile {{ThisPermanent}}, then return it to the battlefield":
@@ -22883,7 +22891,7 @@
     "Tap target {{Permanent}}. It doesn't untap during its controller's untap step for as long as you control {{ThisPermanent}}":
       "Targeted([TargetPermanent({{Permanent[0]}})], ActionList([TapPermanent(Ref_TargetPermanent), CreatePermanentRuleEffectUntil(Ref_TargetPermanent, [DoesntUntapDuringControllersUntap], ForAsLongAsPlayerControlsPermanent(You, ThisPermanent))]))",
     "Target {{Permanent}} gains {{Hasable}} for as long as you control {{ThisPermanent}}":
-      "Targeted([TargetPermanent({{Permanent[0]}})], ActionList([CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AddAbility([{{Hasable[0]}}])], UntilPermanentChangesControl(You, {{~Permanent}}))]))",
+      "Targeted([TargetPermanent({{Permanent[0]}})], ActionList([CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AddAbility([{{Hasable[0]}}])], ForAsLongAsPlayerControlsPermanent(You, {{~Permanent}}))]))",
     "Target {{Permanent}} gains {{Hasable}} for as long as {{ThisPermanent}} remains on the battlefield":
       "Targeted([TargetPermanent({{Permanent[0]}})], ActionList([CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AddAbility([{{Hasable[0]}}])], ForAsLongAsPermanentRemainsOnTheBattlefield(ThisPermanent))]))",
     "Until end of turn, target {{Creature}} gains {{Hasable}} and gets {{PTModX}}, where X is {{GameNumber(~Permanent)}}":
@@ -23247,7 +23255,7 @@
     "For each opponent, tap up to one target creature that player controls. Goad those creatures. Until your next turn, whenever any of those creatures deals combat damage to a player, draw a card":
       "Targeted([UptoOneTargetPermanentEachPlayerControls(IsCardtype(Creature), Opponent)], ActionList([TapEachPermanent(Ref_TargetPermanents), GoadEachCreature(Ref_TargetPermanents), CreateTriggerUntil(WhenACreatureDealsCombatDamageToAPlayer(Ref_TargetPermanents, AnyPlayer), ActionList([DrawACard]), UntilPlayersNextTurn(You))]))",
     "For each opponent, up to one target {{Artifact}} they control becomes {{a}} {{PT}} {{Zombie}} artifact creature with {{Hasable}} for as long as you control {{ThisPermanent}}":
-      "Targeted([UptoOneTargetPermanentEachPlayerControls({{Artifact[0]}}, Opponent)], ActionList([CreateEachPermanentLayerEffectUntil(Ref_TargetPermanents, [SetPT({{PT[0]}}), SetCreatureType({{Zombie[0]}}), AddCardtypes([Artifact, Creature]), AddAbility([{{Hasable[0]}}])], UntilPermanentLeavesBattlefield(ThisPermanent))]))",
+      "Targeted([UptoOneTargetPermanentEachPlayerControls({{Artifact[0]}}, Opponent)], ActionList([CreateEachPermanentLayerEffectUntil(Ref_TargetPermanents, [SetPT({{PT[0]}}), SetCreatureType({{Zombie[0]}}), AddCardtypes([Artifact, Creature]), AddAbility([{{Hasable[0]}}])], ForAsLongAsPlayerControlsPermanent(You, ThisPermanent))]))",
     "For each opponent, you create {{a}} {{PT}} {{CreatureToken}}":
       "ActionList([CreateTokens([NumberTokens(NumPlayers(Opponent), TokenWithPT({{PT[0]}}, {{CreatureToken[0]}}, []))], [])])",
     "For each player, destroy up to one target creature that player controls. For each creature destroyed this way, its controller creates {{a}} {{PT}} {{CreatureToken}} with {{Hasable}}":
@@ -24938,8 +24946,8 @@
       "Targeted([TargetPermanent(And([IsCardtype(Creature), ControlledByAPlayer({{SpellDefendingPlayer}})]))], ActionList([CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AdjustPT({{PTMod[0]}})], UntilEndOfTurn), CreatePermanentRuleEffectUntil(Ref_TargetPermanent, [CanBlockAnAdditionalNumberCreatures({{Number[0]}})], UntilEndOfTurn)]))"
   },
   "{{SpellActions(ThatPlayer)}}": {
-    "Tap target {{Creature}} that player controls. That creature deals damage equal to its power to the player. Prevent all combat damage that would be dealt to and dealt by the creature this turn":
-      "Targeted([TargetPermanent(And([{{Creature[0]}}, ControlledByAPlayer(SinglePlayer({{ThatPlayer}}))]))], ActionList([TapPermanent(Ref_TargetPermanent), PermanentDealsDamage(Ref_TargetPermanent, PowerOfPermanent(Ref_TargetPermanent), Player({{ThatPlayer}})), CreatePreventDamageUntil(Or([CombatDamageWouldBeDealtToRecipient(Permanent(Ref_TargetPermanent)), CombatDamageWouldBeDealtByCreature(Ref_TargetPermanent)]), [PreventThatDamage], UntilEndOfTurn)]))",
+    "Tap target creature that player controls. That creature deals damage equal to its power to the player. Prevent all combat damage that would be dealt to and dealt by the creature this turn":
+      "Targeted([TargetPermanent(And([IsCardtype(Creature), ControlledByAPlayer(SinglePlayer({{ThatPlayer}}))]))], ActionList([TapPermanent(Ref_TargetPermanent), PermanentDealsDamage(Ref_TargetPermanent, PowerOfPermanent(Ref_TargetPermanent), Player({{ThatPlayer}})), CreatePreventDamageUntil(Or([CombatDamageWouldBeDealtToRecipient(Permanent(Ref_TargetPermanent)), CombatDamageWouldBeDealtByCreature(Ref_TargetPermanent)]), [PreventThatDamage], UntilEndOfTurn)]))",
     "You destroy up to {{Number}} target {{Permanents}} that player controls. They can't be regenerated. That player draws up to {{Number}} cards":
       "Targeted([UptoNumberTargetPermanents({{Number[0]}}, And([{{Permanents[0]}}, ControlledByAPlayer(SinglePlayer({{ThatPlayer}}))]))], ActionList([DestroyEachPermanentNoRegen(Ref_TargetPermanents), PlayerAction({{ThatPlayer}}, DrawUptoNumberCards({{Number[1]}}))]))"
   },
@@ -24950,8 +24958,8 @@
       "ActionList([Amass({{X}}, Orc), CreateEachPermanentLayerEffectUntil({{Permanents[0]}}, [AddAbility([{{Hasable[0]}}]), AddAbility([{{Hasable[1]}}])], UntilEndOfTurn)])",
     "Amass Orcs X. Mill X cards. You may cast an instant or sorcery spell with mana value X or less from among them without paying its mana cost":
       "ActionList([Amass({{X}}, Orc), MillNumberCards({{X}}), MayAction(CastASpellFromMilledCardsWithoutPaying(And([Or([IsCardtype(Instant), IsCardtype(Sorcery)]), ManaValueIs(LessThanOrEqualTo({{X}}))])))])",
-    "Choose X target {{Creatures}}. For each of those creatures, its controller may pay {1} or {2}. If that player doesn't, destroy that creature at end of combat. If that player pays only {1}, prevent all combat damage that would be dealt to and dealt by that creature this combat":
-      "Targeted([NumberTargetPermanents({{X}}, {{Creatures[0]}})], ActionList([PlayerChoosesCostActionForEachPermanent(ControllerOfPermanent(EachablePermanent), Ref_TargetPermanents, [ActionOption(PayMana([ManaCostGeneric(1)]), [CreatePreventDamageUntil(Or([CombatDamageWouldBeDealtToRecipient(Permanent(EachablePermanent)), CombatDamageWouldBeDealtByCreature(EachablePermanent)]), [PreventThatDamage], UntilEndOfCombat)]), ActionOption(PayMana([ManaCostGeneric(2)]), [DoNothing]), DoNothingOption([CreateFutureTrigger(AtTheNextEndOfCombat, ActionList([DestroyPermanent(EachablePermanent)]))])])]))",
+    "Choose X target attacking creatures. For each of those creatures, its controller may pay {1} or {2}. If that player doesn't, destroy that creature at end of combat. If that player pays only {1}, prevent all combat damage that would be dealt to and dealt by that creature this combat":
+      "Targeted([NumberTargetPermanents({{X}}, And([IsAttacking, IsCardtype(Creature)]))], ActionList([PlayerChoosesCostActionForEachPermanent(ControllerOfPermanent(EachablePermanent), Ref_TargetPermanents, [ActionOption(PayMana([ManaCostGeneric(1)]), [CreatePreventDamageUntil(Or([CombatDamageWouldBeDealtToRecipient(Permanent(EachablePermanent)), CombatDamageWouldBeDealtByCreature(EachablePermanent)]), [PreventThatDamage], UntilEndOfCombat)]), ActionOption(PayMana([ManaCostGeneric(2)]), [DoNothing]), DoNothingOption([CreateFutureTrigger(AtTheNextEndOfCombat, ActionList([DestroyPermanent(EachablePermanent)]))])])]))",
     "Choose a color. X target {{Permanents}} gain protection from the chosen color until end of turn":
       "Targeted([NumberTargetPermanents({{X}}, {{Permanents[0]}})], ActionList([ChooseAColor(AnyColor), CreateEachPermanentLayerEffectUntil(Ref_TargetPermanents, [AddAbility([Protection(FromColor(TheChosenColor))])], UntilEndOfTurn)]))",
     "Choose an opponent. You and that player each create {{a}} {{PTX}} {{CreatureToken}}.\nChoose an opponent. You and that player each create X {{PT}} {{CreatureTokens}}":
@@ -25408,10 +25416,10 @@
       "Targeted([TargetPermanent({{Creature[0]}})], ActionList([CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AdjustPTX({{PTModX[0]}}, {{X}})], UntilEndOfTurn), GainLife({{X}})]))",
     "Target {{Spell}}'s controller exiles it with X {{CounterType}} counters on it.\nAt the beginning of each of that player's upkeeps, if that card is exiled, remove {{a}} {{CounterType}} counter from it. If the card has no {{CounterType}} counters on it, the player puts it onto the stack as a copy of the original spell":
       "Targeted([TargetSpell({{Spell[0]}})], ActionList([PlayerAction(ControllerOfSpell(Ref_TargetSpell), Exile([Spell(Ref_TargetSpell)], [ExilesWithNumberCounters({{X}}, {{CounterType[0]}})])), CreateTriggerUntilI(AtTheBeginningOfAPlayersUpkeep(SinglePlayer(ControllerOfSpell(Ref_TargetSpell))), CardIsExiled(TheCardExiledThisWay), ActionList([RemoveCounters([ACounterOfTypeFromCardInExile({{CounterType[1]}}, TheCardExiledThisWay)]), If(ExiledCardPassesFilter(TheCardExiledThisWay, HasNoCountersOfType({{CounterType[2]}})), [PutExiledCardOnStackAsCopyOfSpell(TheCardExiledThisWay, Ref_TargetSpell, NoSpellCopyEffects)])]), UntilCardIsNoLongerExiled(TheCardExiledThisWay))]))",
+    "The next X damage that a source of your choice would deal to you and/or {{Creatures}} this turn is dealt to any target instead":
+      "Targeted([AnyTarget], ActionList([ChooseADamageSource(AnyDamageSource), CreateFutureReplaceWouldDealDamage(NextAmountOfDamageThatWouldBeDealtThisTurnBySourceToARecipient({{X}}, TheChosenDamageSource, APlayerOrAPermanent(SinglePlayer(You), {{Creatures[0]}})), [DealToAnyTargetInstead(Ref_AnyTarget)])]))",
     "The next X damage that would be dealt to target creature, planeswalker, or player this turn is dealt to another target creature, planeswalker, or player instead":
       "Targeted([TargetPlayerOrPermanent(AnyPlayer, Or([IsCardtype(Creature), IsCardtype(Planeswalker)])), AnotherTargetPlayerOrPermanent(Ref_TargetPlayerOrPermanent1, AnyPlayer, Or([IsCardtype(Creature), IsCardtype(Planeswalker)]))], ActionList([CreateFutureReplaceWouldDealDamage(NextAmountOfDamageThatWouldBeDealtThisTurnToRecipient({{X}}, Ref_TargetPlayerOrPermanent1), [DealToPlayerOrPermanentInstead(Ref_TargetPlayerOrPermanent2)])]))",
-    "The next X damage that {{a}} {{DamageSource}} of your choice would deal to you and/or {{Creatures}} this turn is dealt to any target instead":
-      "Targeted([AnyTarget], ActionList([ChooseADamageSource({{DamageSource[0]}}), CreateFutureReplaceWouldDealDamage(NextAmountOfDamageThatWouldBeDealtThisTurnBySourceToARecipient({{X}}, TheChosenDamageSource, APlayerOrAPermanent(SinglePlayer(You), {{Creatures[0]}})), [DealToAnyTargetInstead(Ref_AnyTarget)])]))",
     "This spell deals X damage to target {{Creature}}":
       "Targeted([TargetPermanent({{Creature[0]}})], ActionList([SpellDealsDamage(ThisSpell, {{X}}, Permanent(Ref_TargetPermanent))]))",
     "This spell deals X damage to target {{Planeswalker}}":
@@ -25772,8 +25780,8 @@
       "ActionList([CreatePreventDamageUntil(DamageWouldBeDealtByASourceToARecipient({{DamageSources[0]}}, APlayerOrAPermanent(SinglePlayer(You), {{Planeswalkers[0]}})), [PreventThatDamage, IfElse(DamageFromAPermanentSourceWasPreventedThisWay(IsCardtype(Creature)), [SpellDealsDamage({{~Spell}}, TheAmountOfDamagePreventedThisWay, Permanent(WouldDealDamage_DamageSourceAsPermanent))], [SpellDealsDamage({{~Spell}}, TheAmountOfDamagePreventedThisWay, Player(WouldDealDamage_ControllerOfDamageSource))])], UntilEndOfTurn)])",
     "Prevent the next X damage that would be dealt to target {{Creature}} this turn, where X is {{GameNumber}}. If damage is prevented this way, {{~Spell}} deals that much damage to any target":
       "Targeted([TargetPermanent({{Creature[0]}}), AnyTarget], ActionList([CreateFuturePreventDamage(NextAmountOfDamageThatWouldBeDealtThisTurnToRecipient({{GameNumber[0]}}, Permanent(Ref_TargetPermanent)), [PreventThatDamage, If(DamageWasPreventedThisWay, [SpellDealsDamage({{~Spell}}, TheAmountOfDamagePreventedThisWay, Ref_AnyTarget)])])]))",
-    "Prevent the next {{Digits}} damage that {{a}} {{DamageSource}} of your choice would deal to you and/or permanents you control this turn. If damage is prevented this way, {{~Spell}} deals that much damage to any target":
-      "Targeted([AnyTarget], ActionList([ChooseADamageSource({{DamageSource[0]}}), CreateFuturePreventDamage(NextAmountOfDamageThatWouldBeDealtThisTurnBySourceToARecipient({{Digits[0]}}, TheChosenDamageSource, APlayerOrAPermanent(SinglePlayer(You), ControlledByAPlayer(SinglePlayer(You)))), [PreventThatDamage, If(DamageWasPreventedThisWay, [SpellDealsDamage({{~Spell}}, TheAmountOfDamagePreventedThisWay, Ref_AnyTarget)])])]))",
+    "Prevent the next {{Digits}} damage that a source of your choice would deal to you and/or permanents you control this turn. If damage is prevented this way, {{~Spell}} deals that much damage to any target":
+      "Targeted([AnyTarget], ActionList([ChooseADamageSource(AnyDamageSource), CreateFuturePreventDamage(NextAmountOfDamageThatWouldBeDealtThisTurnBySourceToARecipient({{Digits[0]}}, TheChosenDamageSource, APlayerOrAPermanent(SinglePlayer(You), ControlledByAPlayer(SinglePlayer(You)))), [PreventThatDamage, If(DamageWasPreventedThisWay, [SpellDealsDamage({{~Spell}}, TheAmountOfDamagePreventedThisWay, Ref_AnyTarget)])])]))",
     "Put target {{SpecificCard}} from a graveyard onto the battlefield under your control. Shuffle {{~Spell}} into its owner's library":
       "Targeted([TargetGraveyardCard({{SpecificCard[0]}})], ActionList([PutGraveyardCardOntoBattlefield(Ref_TargetGraveyardCard, [EntersUnderPlayersControl(You)]), ShuffleSpellIntoLibrary({{~Spell}})]))",
     "Put up to one target {{SpecificCard}} from a graveyard onto the battlefield under your control. Destroy up to one target {{Permanent}}. Exile {{~Spell}}":
@@ -25879,7 +25887,7 @@
     "Search your library for {{a}} {{SpecificCard}}, reveal it, put it into your hand, shuffle, then discard a card at random. If an {{SpecificCard}} was discarded this way, {{~Spell}} deals {{Digits}} damage to each opponent":
       "ActionList([SearchLibrary([FindACardOfType({{SpecificCard[0]}}), RevealFoundCards, PutFoundCardsIntoHand, Shuffle]), DiscardACardAtRandom, If(ACardWasDiscardedThisWay({{SpecificCard[1]}}), [SpellDealsDamage({{~Spell}}, {{Digits[0]}}, EachPlayer(Opponent))])])",
     "Shuffle your library, then reveal the top card. If it's a nonland card, you may cast it without paying its mana cost. If it's a land card, you may put it onto the battlefield and return {{~Spell}} to its owner's hand":
-      "ActionList([Shuffle, RevealTopCardOfLibrary, IfElse(ACardWasRevealedThisWay(IsNonCardtype(Land)), [MayAction(CastTopCardOfLibraryWithoutPaying)], [MayAction(PutTopCardOfLibraryOfTypeOnBattlefield(IsCardtype(Land), [EntersNormally])), ReturnSpellToOwnersHand({{~Spell}})])])",
+      "ActionList([Shuffle, RevealTopCardOfLibrary, If(ACardWasRevealedThisWay(IsNonCardtype(Land)), [MayAction(CastTopCardOfLibraryWithoutPaying)]), If(ACardWasRevealedThisWay(IsCardtype(Land)), [MayAction(PutTopCardOfLibraryOfTypeOnBattlefield(IsCardtype(Land), [EntersNormally])), If(APermanentWasPutOntoBattlefieldThisWay, [ReturnSpellToOwnersHand({{~Spell}})])])])",
     "Shuffle {{~Spell}} and up to {{Number}} target cards from a single graveyard into their owners' libraries":
       "Targeted([UptoNumberTargetGroupGraveyardCards({{Number[0]}}, AnyCardInAnyGraveyard, ShareAGraveyard)], ActionList([ShuffleSpellAndGraveyardCardsIntoLibraries({{~Spell}}, Ref_TargetGraveyardCards)]))",
     "Starting with you, each player votes for Redhorn Pass or Mines of Moria. For each Redhorn Pass vote, search your library for {{a}} {{SpecificCard}} and put it onto the battlefield tapped. If you search your library this way, shuffle. For each Mines of Moria vote, return a card from your graveyard to your hand.\nExile {{~Spell}}":
@@ -25966,16 +25974,16 @@
       "Targeted([TargetPermanent({{Creature[0]}})], ActionList([PlayerAction(ControllerOfPermanent(Ref_TargetPermanent), RevealACardFromHandAtRandom), SpellDealsDamage({{~Spell}}, ManaValueOfTheCardRevealedThisWay, MultipleRecipients([Permanent(Ref_TargetPermanent), Player(ControllerOfPermanent(Ref_TargetPermanent))]))]))",
     "Target {{Permanent}} gets {{PTMod}} until end of turn if {{Condition[OtherSpellThisTurn]}}. Then it deals damage equal to its power to up to one target {{Permanent}}":
       "Targeted([TargetPermanent({{Permanent[0]}}), UptoOneTargetPermanent({{Permanent[1]}})], ActionList([If({{Condition[OtherSpellThisTurn][0]}}, [CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AdjustPT({{PTMod[0]}})], UntilEndOfTurn)]), PermanentDealsDamage(Ref_TargetPermanent1, PowerOfPermanent(Ref_TargetPermanent1), Permanent(Ref_TargetPermanent2))]))",
+    "The next time a source of your choice would deal damage to any target this turn, prevent that damage. If damage from {{a}} {{Black}} source is prevented this way, {{~Spell}} deals that much damage to the source's controller":
+      "Targeted([AnyTarget], ActionList([ChooseADamageSource(AnyDamageSource), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Ref_AnyTarget), [PreventThatDamage, If(DamageFromASourceWasPreventedThisWay(IsColor({{Black[0]}})), [SpellDealsDamage({{~Spell}}, TheAmountOfDamagePreventedThisWay, Player(WouldDealDamage_ControllerOfDamageSource))])])]))",
+    "The next time a source of your choice would deal damage to you this turn, instead that source deals that much damage to you and {{~Spell}} deals that much damage to that source's controller":
+      "ActionList([ChooseADamageSource(AnyDamageSource), CreateFutureReplaceWouldDealDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Player(You)), [ContinueDealingDamage, SpellDealsDamage({{~Spell}}, WouldDealDamage_ThatMuchDamage, Player(WouldDealDamage_ControllerOfDamageSource))])])",
+    "The next time a source of your choice would deal damage to you this turn, prevent that damage. If damage is prevented this way, {{~Spell}} deals that much damage to that source's controller":
+      "ActionList([ChooseADamageSource(AnyDamageSource), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Player(You)), [PreventThatDamage, SpellDealsDamage({{~Spell}}, TheAmountOfDamagePreventedThisWay, Player(WouldDealDamage_ControllerOfDamageSource))])])",
+    "The next time a source of your choice would deal damage to you this turn, prevent that damage. When damage is prevented this way, {{~Spell}} deals that much damage to that source's controller and you draw that many cards":
+      "ActionList([ChooseADamageSource(AnyDamageSource), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Player(You)), [Reflexive_PreventThatDamage_WhenDamageIsPreventedThisWay(ActionList([SpellDealsDamage({{~Spell}}, TheAmountOfDamagePreventedThisWay, Player(WouldDealDamage_ControllerOfDamageSource)), DrawNumberCards(TheAmountOfDamagePreventedThisWay)]))])])",
     "The next time you would lose the game this turn, instead draw {{Number}} cards and your life total becomes {{Digits}}.\nExile {{~Spell}}":
       "ActionList([CreateFutureReplaceWouldLoseTheGame(NextTimePlayerWouldLoseTheGameThisTurn(You), [DrawNumberCards({{Number[0]}}), SetLifeTotal({{Digits[0]}})]), Exile([Spell(ThisSpell)], [])])",
-    "The next time {{a}} {{DamageSource}} of your choice would deal damage to any target this turn, prevent that damage. If damage from {{a}} {{DamageSource}} is prevented this way, {{~Spell}} deals that much damage to the source's controller":
-      "Targeted([AnyTarget], ActionList([ChooseADamageSource({{DamageSource[0]}}), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Ref_AnyTarget), [PreventThatDamage, If(DamageFromASourceWasPreventedThisWay({{DamageSource[1]}}), [SpellDealsDamage({{~Spell}}, TheAmountOfDamagePreventedThisWay, Player(WouldDealDamage_ControllerOfDamageSource))])])]))",
-    "The next time {{a}} {{DamageSource}} of your choice would deal damage to you this turn, instead that source deals that much damage to you and {{~Spell}} deals that much damage to that source's controller":
-      "ActionList([ChooseADamageSource({{DamageSource[0]}}), CreateFutureReplaceWouldDealDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Player(You)), [ContinueDealingDamage, SpellDealsDamage({{~Spell}}, WouldDealDamage_ThatMuchDamage, Player(WouldDealDamage_ControllerOfDamageSource))])])",
-    "The next time {{a}} {{DamageSource}} of your choice would deal damage to you this turn, prevent that damage. If damage is prevented this way, {{~Spell}} deals that much damage to that source's controller":
-      "ActionList([ChooseADamageSource({{DamageSource[0]}}), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Player(You)), [PreventThatDamage, SpellDealsDamage({{~Spell}}, TheAmountOfDamagePreventedThisWay, Player(WouldDealDamage_ControllerOfDamageSource))])])",
-    "The next time {{a}} {{DamageSource}} of your choice would deal damage to you this turn, prevent that damage. When damage is prevented this way, {{~Spell}} deals that much damage to that source's controller and you draw that many cards":
-      "ActionList([ChooseADamageSource({{DamageSource[0]}}), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Player(You)), [Reflexive_PreventThatDamage_WhenDamageIsPreventedThisWay(ActionList([SpellDealsDamage({{~Spell}}, TheAmountOfDamagePreventedThisWay, Player(WouldDealDamage_ControllerOfDamageSource)), DrawNumberCards(TheAmountOfDamagePreventedThisWay)]))])])",
     "Until end of turn, whenever {{a}} {{Creature}} dies, it perpetually gains unearth {{ManaCost}}.\n{{~Spell}} deals {{Digits}} damage to each {{Permanent}}":
       "ActionList([CreateTriggerUntil(WhenAPermanentDies({{Creature[0]}}), ActionList([CreatePerpetualGraveyardCardEffect(Trigger_ThatGraveyardCard, [AddAbility([Unearth(PayMana({{ManaCost[0]}}))])])]), UntilEndOfTurn), SpellDealsDamage(ThisSpell, {{Digits[0]}}, EachPermanent({{Permanent[0]}}))])",
     "Until end of turn, you may cast target {{SpecificCard}} from your graveyard without paying its mana cost. If that spell would be put into your graveyard, exile it instead. Exile {{~Spell}}":
@@ -26813,7 +26821,7 @@
     "Look at the top {{Number}} cards of your library. If this spell was bargained, look at the top {{Number}} cards of your library instead. Put {{Number}} of them into your hand and the rest on the bottom of your library in a random order":
       "ActionList([IfElse(SpellPassesFilter(ThisSpell, WasBargained), [LookAtTheTopNumberCardsOfLibrary({{Number[1]}}, [PutNumberGenericCardsIntoHand({{Number[2]}}), PutTheRemainingCardsOnTheBottomOfLibraryInARandomOrder])], [LookAtTheTopNumberCardsOfLibrary({{Number[0]}}, [PutNumberGenericCardsIntoHand({{Number[2]}}), PutTheRemainingCardsOnTheBottomOfLibraryInARandomOrder])])])",
     "Look at the top {{Number}} cards of your library. You may reveal up to {{Number}} {{SpecificCards}} from among them. If this spell was bargained, put the revealed cards onto the battlefield. Otherwise, put the revealed cards into your hand. Then shuffle":
-      "ActionList([IfElse(SpellPassesFilter(ThisSpell, WasBargained), [LookAtTheTopNumberCardsOfLibrary({{Number[0]}}, [MayPutUptoNumberCardsOntoTheBattlefield({{Number[1]}}, {{SpecificCards[0]}}, [EntersNormally]), PutTheRemainingCardsBackIntoLibraryAndShuffle])], [LookAtTheTopNumberCardsOfLibrary({{Number[0]}}, [MayRevealUptoNumberCardsOfTypeAndPutIntoHand({{Number[1]}}, {{SpecificCards[0]}}), PutTheRemainingCardsBackIntoLibraryAndShuffle])])])",
+      "ActionList([IfElse(SpellPassesFilter(ThisSpell, WasBargained), [LookAtTheTopNumberCardsOfLibrary({{Number[0]}}, [MayRevealUptoNumberCards({{Number[1]}}, {{SpecificCards[0]}}), PutFoundCardsOntoBattlefield([EntersNormally]), PutFoundCardsIntoHand, PutTheRemainingCardsBackIntoLibraryAndShuffle])], [LookAtTheTopNumberCardsOfLibrary({{Number[0]}}, [MayRevealUptoNumberCardsOfTypeAndPutIntoHand({{Number[1]}}, {{SpecificCards[0]}}), PutTheRemainingCardsBackIntoLibraryAndShuffle])])])",
     "Return up to {{Number}} target {{SpecificCards}} from your graveyard to your hand. If this spell was bargained, you may put one of those cards with mana value {{Digits}} or less onto the battlefield instead of putting it into your hand":
       "Targeted([UptoNumberTargetGraveyardCards({{Number[0]}}, And([{{SpecificCards[0]}}, InAPlayersGraveyard(SinglePlayer(You))]))], ActionList([If(SpellPassesFilter(ThisSpell, WasBargained), [MayAction(PutOnBattlefield([ACardInGraveyards(And([Ref_TargetGraveyardCards, ManaValueIs(LessThanOrEqualTo({{Digits[0]}}))]))], [EntersNormally]))]), PutEachGraveyardCardIntoHand(Ref_TargetGraveyardCards)]))",
     "Search your library for a card, exile it face down, then shuffle. If this spell was bargained, you may cast the exiled card without paying its mana cost if that spell's mana value is {{Digits}} or less. Put the exiled card into your hand if it wasn't cast this way":
@@ -26866,8 +26874,8 @@
       "ActionList([DrawNumberCards({{Number[0]}}), If(CastSpellPassesFilter(ManaAmountOfTypeWasSpentToCastIt(GreaterThanOrEqualTo({{Number[1]}}), {{Black[0]}})), [Scry({{Digits[0]}})])])",
     "If this spell was cast from your hand and you've cast another spell named {{NamedCard}} this game, you win the game. Otherwise, put {{~Spell}} into its owner's library {{Nth}} from the top and you gain {{Digits}} life":
       "ActionList([IfElse(And([CastSpellPassesFilter(WasCastFromTheirHand), PlayerPassesFilter(You, CastASpellThisGame(And([Other(ThisSpell), IsNamed(NamedCard({{NamedCard[0]}}))])))]), [WinTheGame], [PutSpellInOwnersLibraryNthFromTheTop({{~Spell}}, {{Nth[0]}}), GainLife({{Digits[0]}})])])",
-    "Prevent all combat damage that would be dealt by target {{Creature}} this turn. If {{ManaProduceSymbol}} was spent to cast this spell, {{~Spell}} deals damage to that creature's controller equal to {{GameNumber(ThatCreature)}}":
-      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([CreatePreventDamageUntil(CombatDamageWouldBeDealtByCreature(Ref_TargetPermanent), [PreventThatDamage], UntilEndOfTurn), If(CastSpellPassesFilter(ManaWasSpentToCastIt([{{ManaProduceSymbol[0]}}])), [SpellDealsDamage({{~Spell}}, {{GameNumber(ThatCreature=Ref_TargetPermanent)[0]}}, Player(ControllerOfPermanent(Ref_TargetPermanent)))])]))",
+    "Prevent all combat damage that would be dealt by target attacking or blocking creature this turn. If {{ManaProduceSymbol}} was spent to cast this spell, {{~Spell}} deals damage to that creature's controller equal to the creature's power":
+      "Targeted([TargetPermanent(And([Or([IsAttacking, IsBlocking]), IsCardtype(Creature)]))], ActionList([CreatePreventDamageUntil(CombatDamageWouldBeDealtByCreature(Ref_TargetPermanent), [PreventThatDamage], UntilEndOfTurn), If(CastSpellPassesFilter(ManaWasSpentToCastIt([{{ManaProduceSymbol[0]}}])), [SpellDealsDamage({{~Spell}}, PowerOfPermanent(Ref_TargetPermanent), Player(ControllerOfPermanent(Ref_TargetPermanent)))])]))",
     "Return target card from your graveyard to your hand. Put up to one other target card from your graveyard on top of your library. Exile {{~Spell}}.\n{{AbilityWord}} - If at least {{Number}} {{Black}} mana was spent to cast this spell, instead return those cards to your hand and exile {{~Spell}}":
       "Targeted([TargetGraveyardCard(InAPlayersGraveyard(SinglePlayer(You))), UptoOneTargetGraveyardCard(And([Other(Ref_TargetGraveyardCard1), InAPlayersGraveyard(SinglePlayer(You))]))], ActionList([IfElse(CastSpellPassesFilter(ManaAmountOfTypeWasSpentToCastIt(GreaterThanOrEqualTo({{Number[0]}}), {{Black[0]}})), [PutEachGraveyardCardIntoHand(Or([SingleGraveyardCard(Ref_TargetGraveyardCard1), SingleGraveyardCard(Ref_TargetGraveyardCard2)])), Exile([Spell(ThisSpell)], [])], [ReturnGraveyardCardToHand(Ref_TargetGraveyardCard1), PutGraveyardCardOnTopOfLibrary(Ref_TargetGraveyardCard2), Exile([Spell(ThisSpell)], [])])]))",
     "Return target {{Permanent}} to its owner's hand. Draw a card.\n{{AbilityWord}} - If at least {{Number}} {{Black}} mana was spent to cast this spell, create a Food token":
@@ -27506,8 +27514,8 @@
       "Targeted([TargetPermanent({{Creature[0]}})], ActionList([CreateEachPermanentRuleEffectUntil(IsCardtype(Creature), [MustBlockAttacker(Ref_TargetPermanent)], UntilEndOfTurn), If({{Condition[0]}}, [CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AddAbility([{{Hasable[0]}}])], UntilEndOfTurn)])]))",
     "All damage that would be dealt this turn by target {{Spell}} is dealt to that spell's controller instead":
       "Targeted([TargetSpell({{Spell[0]}})], ActionList([CreateReplaceWouldDealDamageUntil(DamageWouldBeDealtBySpell(Ref_TargetSpell), [DealToPlayerInstead(WouldDealDamage_ControllerOfDamageSource)], UntilEndOfTurn)]))",
-    "All damage that would be dealt this turn to target creature you control by {{a}} {{DamageSource}} of your choice is dealt to another target creature instead":
-      "Targeted([TargetPermanent(And([IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(You))])), TargetPermanent(And([Other(Ref_TargetPermanent1), IsCardtype(Creature)]))], ActionList([ChooseADamageSource({{DamageSource[0]}}), CreateReplaceWouldDealDamageUntil(DamageWouldBeDealtBySourceToRecipient(TheChosenDamageSource, Permanent(Ref_TargetPermanent1)), [DealToCreatureOrPlaneswalkerInstead(Ref_TargetPermanent2)], UntilEndOfTurn)]))",
+    "All damage that would be dealt this turn to target creature you control by a source of your choice is dealt to another target creature instead":
+      "Targeted([TargetPermanent(And([IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(You))])), TargetPermanent(And([Other(Ref_TargetPermanent1), IsCardtype(Creature)]))], ActionList([ChooseADamageSource(AnyDamageSource), CreateReplaceWouldDealDamageUntil(DamageWouldBeDealtBySourceToRecipient(TheChosenDamageSource, Permanent(Ref_TargetPermanent1)), [DealToCreatureOrPlaneswalkerInstead(Ref_TargetPermanent2)], UntilEndOfTurn)]))",
     "All damage that would be dealt to target {{Creature}} this turn is dealt to you instead":
       "Targeted([TargetPermanent({{Creature[0]}})], ActionList([CreateReplaceWouldDealDamageUntil(DamageWouldBeDealtToRecipient(Permanent(Ref_TargetPermanent)), [DealToPlayerInstead(You)], UntilEndOfTurn)]))",
     "All {{Creatures}} able to block target {{Creature}} this turn do so":
@@ -27750,6 +27758,8 @@
       "ActionList([ChooseANumber, FlipACoinNumberTimesOrUntilLose(TheChosenNumber), If(NumCoinFlipsLostIs(EqualTo(Integer(0))), [DrawNumberCardsForEach({{Number[0]}}, NumCoinFlipsWon)])])",
     "Choose a permanent type. Return all cards of the chosen type from your graveyard to your hand":
       "ActionList([ChooseAPermanentType, ReturnEachCardFromGraveyardToHand(IsCardtypeVariable(TheChosenCardtype))])",
+    "Choose a source you control and flip a coin. If you win the flip, the next time that source would deal damage this turn, it deals double that damage instead. If you lose the flip, the next time it would deal damage this turn, prevent that damage":
+      "ActionList([ChooseADamageSource(ControlledByAPlayer(SinglePlayer(You))), FlipACoin_OnWinAndLose([CreateFutureReplaceWouldDealDamage(NextTimeDamageWouldBeDealtThisTurnBySource(CheckedDamageSource(TheChosenDamageSource, ControlledByAPlayer(SinglePlayer(You)))), [DealDamageInstead(Twice(WouldDealDamage_ThatMuchDamage))])], [CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySource(CheckedDamageSource(TheChosenDamageSource, ControlledByAPlayer(SinglePlayer(You)))), [PreventThatDamage])])])",
     "Choose an artifact card name. Search target opponent's graveyard, hand, and library for any number of cards with the chosen name and exile them. Then that player shuffles":
       "Targeted([TargetPlayer(Opponent)], ActionList([ChooseACardName(IsCardtype(Artifact)), SearchPlayersLibraryAndGraveyardAndHand(Ref_TargetPlayer, [FindAnyNumberOfCardsOfType(IsNamed(TheChosenName)), ExileFoundCards, Shuffle])]))",
     "Choose an opponent. They look at the top {{Number}} cards of your library and separate them into a face-down pile and a face-up pile. Put one pile into your hand and the other into your graveyard. The Ring tempts you":
@@ -27984,8 +27994,6 @@
       "ActionList([ChooseAPermanent({{Creature[0]}}), CreateEachPermanentLayerEffectUntil(And([Other(TheChosenPermanent), {{Permanent[0]}}]), [IsACopyOfPermanent(TheChosenPermanent, NoCopyEffects)], UntilEndOfTurn)])",
     "Choose {{a}} {{Creature}}. It deals damage equal to {{GameNumber(ThatCreature)}} to target {{Creature}}":
       "Targeted([TargetPermanent({{Creature[1]}})], ActionList([ChooseAPermanent({{Creature[0]}}), PermanentDealsDamage(TheChosenPermanent, {{GameNumber(ThatCreature=TheChosenPermanent)[0]}}, Permanent(Ref_TargetPermanent))]))",
-    "Choose {{a}} {{DamageSource}} and flip a coin. If you win the flip, the next time that source would deal damage this turn, it deals double that damage instead. If you lose the flip, the next time it would deal damage this turn, prevent that damage":
-      "ActionList([ChooseADamageSource({{DamageSource[0]}}), FlipACoin_OnWinAndLose([CreateFutureReplaceWouldDealDamage(NextTimeDamageWouldBeDealtThisTurnBySource(TheChosenDamageSource), [DealDamageInstead(Twice(WouldDealDamage_ThatMuchDamage))])], [CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySource(TheChosenDamageSource), [PreventThatDamage])])])",
     "Choose {{a}} {{Permanent}}, then destroy all other {{Permanents}}":
       "ActionList([ChooseAPermanent({{Permanent[0]}}), DestroyEachPermanent(And([Other(ThePermanentChosenThisWay), {{Permanents[0]}}]))])",
     "Choose {{a}} {{Permanent}}. Create a token that's a copy of it":
@@ -28741,7 +28749,7 @@
     "Destroy target {{Creature}}. It can't be regenerated. That creature's controller creates {{a}} {{PT}} {{CreatureToken}}":
       "Targeted([TargetPermanent({{Creature[0]}})], ActionList([DestroyPermanentNoRegen(Ref_TargetPermanent), PlayerAction(ControllerOfPermanent(Ref_TargetPermanent), CreateTokens([TokenWithPT({{PT[0]}}, {{CreatureToken[0]}}, [])], []))]))",
     "Destroy target {{Creature}}. It can't be regenerated. You gain control of all {{Permanents}} that were attached to it":
-      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([DestroyPermanentNoRegen(Ref_TargetPermanent), GainControlOfEachPermanent(And([{{Permanents[0]}}, AttachedToPermanent(Ref_TargetPermanent)]))]))",
+      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([DestroyPermanentNoRegen(Ref_TargetPermanent), GainControlOfEachPermanent(And([{{Permanents[0]}}, WasAttachedToPermanent(Ref_TargetPermanent)]))]))",
     "Destroy target {{Creature}}. It can't be regenerated. You gain life equal to {{GameNumber(ThatCreature)}}":
       "Targeted([TargetPermanent({{Creature[0]}})], ActionList([DestroyPermanentNoRegen(Ref_TargetPermanent), GainLife({{GameNumber(ThatCreature=Ref_TargetPermanent)[0]}})]))",
     "Destroy target {{Creature}}. It can't be regenerated. You lose life equal to {{GameNumber(ThatCreature)}}":
@@ -29586,8 +29594,8 @@
       "ActionList([EachPlayerAction(AnyPlayer, SetLifeTotal({{GameNumber(ThatPlayer=EachablePlayer)[0]}}))])",
     "Each player's life total becomes {{GameNumber}}":
       "ActionList([EachPlayerAction(AnyPlayer, SetLifeTotal({{GameNumber[0]}}))])",
-    "Each time target {{Permanent}} would deal damage to a permanent or player this turn, it deals double that damage to that permanent or player instead":
-      "Targeted([TargetPermanent({{Permanent[0]}})], ActionList([CreateReplaceWouldDealDamageUntil(DamageWouldBeDealtByPermanentToARecipient(Ref_TargetPermanent, APlayerOrAPermanent(AnyPlayer, AnyPermanent)), [DealDamageInstead(Twice(WouldDealDamage_ThatMuchDamage))], UntilEndOfTurn)]))",
+    "Each time target permanent would deal damage to a permanent or player this turn, it deals double that damage to that permanent or player instead":
+      "Targeted([TargetPermanent(IsPermanent)], ActionList([CreateReplaceWouldDealDamageUntil(DamageWouldBeDealtByPermanentToARecipient(Ref_TargetPermanent, APlayerOrAPermanent(AnyPlayer, AnyPermanent)), [DealDamageInstead(Twice(WouldDealDamage_ThatMuchDamage))], UntilEndOfTurn)]))",
     "Each {{Creature}} blocks this turn if able":
       "ActionList([CreateEachPermanentRuleEffectUntil({{Creature[0]}}, [MustBlock], UntilEndOfTurn)])",
     "Each {{Creature}} deals damage to itself equal to its power":
@@ -29753,7 +29761,7 @@
     "Exile target card from a graveyard. You gain {{Digits}} life":
       "Targeted([TargetGraveyardCard(AnyCardInAnyGraveyard)], ActionList([Exile([CardInGraveyards(Ref_TargetGraveyardCard)], []), GainLife({{Digits[0]}})]))",
     "Exile target creature an opponent controls with mana value {{Digits}} or less and all other creatures that player controls with the same name as that creature. Then that player reveals their hand and exiles all cards with that name from their hand and graveyard":
-      "Targeted([TargetPermanent(And([IsCardtype(Creature), ControlledByAPlayer(Opponent), ManaValueIs(LessThanOrEqualTo({{Digits[0]}}))]))], ActionList([Exile([Permanent(Ref_TargetPermanent), EachPermanent(And([Other(Ref_TargetPermanent), IsCardtype(Creature), ControlledByPlayer(ControllerOfPermanent(Ref_TargetPermanent))]))], []), PlayerActions(ControllerOfPermanent(Ref_TargetPermanent), [RevealHand, Exile([EachCardInHand(SharesANameWithPermanent(Ref_TargetPermanent)), EachCardInGraveyards(And([SharesANameWithPermanent(Ref_TargetPermanent), InAPlayersGraveyard(SinglePlayer(ControllerOfPermanent(Ref_TargetPermanent)))]))], [])])]))",
+      "Targeted([TargetPermanent(And([IsCardtype(Creature), ControlledByAPlayer(Opponent), ManaValueIs(LessThanOrEqualTo({{Digits[0]}}))]))], ActionList([Exile([Permanent(Ref_TargetPermanent), EachPermanent(And([Other(Ref_TargetPermanent), IsCardtype(Creature), ControlledByPlayer(ControllerOfPermanent(Ref_TargetPermanent)), SharesANameWithPermanent(Ref_TargetPermanent)]))], []), PlayerActions(ControllerOfPermanent(Ref_TargetPermanent), [RevealHand, Exile([EachCardInHand(SharesANameWithPermanent(Ref_TargetPermanent)), EachCardInGraveyards(And([SharesANameWithPermanent(Ref_TargetPermanent), InAPlayersGraveyard(SinglePlayer(ControllerOfPermanent(Ref_TargetPermanent)))]))], [])])]))",
     "Exile target creature an opponent controls. That player reveals cards from the top of their library until {{a}} {{SpecificCard}} is revealed. The player puts that card onto the battlefield, then shuffles the rest into their library":
       "Targeted([TargetPermanent(And([IsCardtype(Creature), ControlledByAPlayer(Opponent)]))], ActionList([Exile([Permanent(Ref_TargetPermanent)], []), PlayerAction(ControllerOfPermanent(Ref_TargetPermanent), RevealCardsFromTheTopOfLibraryUntilACardOfTypeIsRevealed({{SpecificCard[0]}}, [PutTheCardFoundThisWayOntoTheBattlefield([EntersNormally]), PutTheRemainingCardsBackIntoLibraryAndShuffle]))]))",
     "Exile target creature and all other creatures its controller controls with the same name as that creature. That player investigates for each nontoken creature exiled this way":
@@ -30245,7 +30253,7 @@
     "Gain control of target {{Permanent}} until end of turn. Untap it. It gains {{Hasable}} until end of turn. You may discard a card. If you do, draw a card":
       "Targeted([TargetPermanent({{Permanent[0]}})], ActionList([GainControlOfPermanentUntil(Ref_TargetPermanent, UntilEndOfTurn), UntapPermanent(Ref_TargetPermanent), CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AddAbility([{{Hasable[0]}}])], UntilEndOfTurn), MayCost(DiscardACard), If(CostWasPaid, [DrawACard])]))",
     "Gain control of target {{Permanent}} until end of turn. Untap that permanent. It gains {{Hasable}} until end of turn. If it's a Spacecraft, put {{Number}} {{CounterType}} counters on it. If you do, remove {{Number}} {{CounterType}} counters from it at the beginning of the next end step":
-      "Targeted([TargetPermanent({{Permanent[0]}})], ActionList([GainControlOfPermanentUntil(Ref_TargetPermanent, UntilEndOfTurn), UntapPermanent(Ref_TargetPermanent), CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AddAbility([{{Hasable[0]}}])], UntilEndOfTurn), If(PermanentPassesFilter(Ref_TargetPermanent, IsArtifactType(Spacecraft)), [PutCounters([NumberCountersOfTypeOnPermanent({{Number[0]}}, {{CounterType[0]}}, Ref_TargetPermanent)]), CreateFutureTrigger(AtTheBeginningOfTheNextEndStep, ActionList([RemoveCounters([NumberCountersOfTypeFromPermanent({{Number[1]}}, {{CounterType[1]}}, Ref_TargetPermanent)])]))])]))",
+      "Targeted([TargetPermanent({{Permanent[0]}})], ActionList([GainControlOfPermanentUntil(Ref_TargetPermanent, UntilEndOfTurn), UntapPermanent(Ref_TargetPermanent), CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AddAbility([{{Hasable[0]}}])], UntilEndOfTurn), If(PermanentPassesFilter(Ref_TargetPermanent, IsArtifactType(Spacecraft)), [MustCost(PutCounters([NumberCountersOfTypeOnPermanent({{Number[0]}}, {{CounterType[0]}}, Ref_TargetPermanent)])), If(CostWasPaid, [CreateFutureTrigger(AtTheBeginningOfTheNextEndStep, ActionList([RemoveCounters([NumberCountersOfTypeFromPermanent({{Number[1]}}, {{CounterType[1]}}, Ref_TargetPermanent)])]))])])]))",
     "Gain control of target {{Permanent}}. Untap it":
       "Targeted([TargetPermanent({{Permanent[0]}})], ActionList([GainControlOfPermanent(Ref_TargetPermanent), UntapPermanent(Ref_TargetPermanent)]))",
     "Gain control of target {{Permanent}}. Untap it. It gains {{Hasable}}. At the beginning of the next end step, sacrifice it":
@@ -30626,14 +30634,16 @@
       "ActionList([Populate])",
     "Populate. {{Permanents}} gain {{Hasable}} until end of turn":
       "ActionList([Populate, CreateEachPermanentLayerEffectUntil({{Permanents[0]}}, [AddAbility([{{Hasable[0]}}])], UntilEndOfTurn)])",
-    "Prevent all combat damage target {{Creature}} would deal this turn.\nPrevent all combat damage that would be dealt to target {{Creature}} this turn":
-      "Targeted([TargetPermanent({{Creature[0]}}), TargetPermanent({{Creature[1]}})], ActionList([CreatePreventDamageUntil(CombatDamageWouldBeDealtByCreature(Ref_TargetPermanent1), [PreventThatDamage], UntilEndOfTurn), CreatePreventDamageUntil(CombatDamageWouldBeDealtToRecipient(Permanent(Ref_TargetPermanent2)), [PreventThatDamage], UntilEndOfTurn)]))",
-    "Prevent all combat damage that would be dealt by target {{Creature}} this turn":
-      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([CreatePreventDamageUntil(CombatDamageWouldBeDealtByCreature(Ref_TargetPermanent), [PreventThatDamage], UntilEndOfTurn)]))",
-    "Prevent all combat damage that would be dealt by target {{Creature}} this turn.\nDraw a card":
-      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([CreatePreventDamageUntil(CombatDamageWouldBeDealtByCreature(Ref_TargetPermanent), [PreventThatDamage], UntilEndOfTurn), DrawACard]))",
-    "Prevent all combat damage that would be dealt by target {{Creature}} this turn. That creature gets {{PTModX}} until end of turn, where X is {{GameNumber(ThatPermanent)}}":
-      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([CreatePreventDamageUntil(CombatDamageWouldBeDealtByCreature(Ref_TargetPermanent), [PreventThatDamage], UntilEndOfTurn), CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AdjustPTX({{PTModX[0]}}, {{GameNumber(ThatPermanent=ActionPermanent)[0]}})], UntilEndOfTurn)]))",
+    "Prevent all combat damage target creature would deal this turn.\nPrevent all combat damage that would be dealt to target creature this turn":
+      "Targeted([TargetPermanent(IsCardtype(Creature)), TargetPermanent(IsCardtype(Creature))], ActionList([CreatePreventDamageUntil(CombatDamageWouldBeDealtByCreature(Ref_TargetPermanent1), [PreventThatDamage], UntilEndOfTurn), CreatePreventDamageUntil(CombatDamageWouldBeDealtToRecipient(Permanent(Ref_TargetPermanent2)), [PreventThatDamage], UntilEndOfTurn)]))",
+    "Prevent all combat damage that would be dealt by target attacking creature this turn":
+      "Targeted([TargetPermanent(And([IsAttacking, IsCardtype(Creature)]))], ActionList([CreatePreventDamageUntil(CombatDamageWouldBeDealtByCreature(Ref_TargetPermanent), [PreventThatDamage], UntilEndOfTurn)]))",
+    "Prevent all combat damage that would be dealt by target attacking creature this turn.\nDraw a card":
+      "Targeted([TargetPermanent(And([IsAttacking, IsCardtype(Creature)]))], ActionList([CreatePreventDamageUntil(CombatDamageWouldBeDealtByCreature(Ref_TargetPermanent), [PreventThatDamage], UntilEndOfTurn), DrawACard]))",
+    "Prevent all combat damage that would be dealt by target creature this turn":
+      "Targeted([TargetPermanent(IsCardtype(Creature))], ActionList([CreatePreventDamageUntil(CombatDamageWouldBeDealtByCreature(Ref_TargetPermanent), [PreventThatDamage], UntilEndOfTurn)]))",
+    "Prevent all combat damage that would be dealt by target creature this turn. That creature gets {{PTModX}} until end of turn, where X is its mana value":
+      "Targeted([TargetPermanent(IsCardtype(Creature))], ActionList([CreatePreventDamageUntil(CombatDamageWouldBeDealtByCreature(Ref_TargetPermanent), [PreventThatDamage], UntilEndOfTurn), CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AdjustPTX({{PTModX[0]}}, ManaValueOfPermanent(Ref_TargetPermanent))], UntilEndOfTurn)]))",
     "Prevent all combat damage that would be dealt by {{Creatures}} other than target {{Creature}} this turn":
       "Targeted([TargetPermanent({{Creature[0]}})], ActionList([CreatePreventDamageUntil(CombatDamageWouldBeDealtByACreature(And([{{Creatures[0]}}, Other(Ref_TargetPermanent)])), [PreventThatDamage], UntilEndOfTurn)]))",
     "Prevent all combat damage that would be dealt by {{Creatures}} this turn":
@@ -30666,10 +30676,12 @@
       "ActionList([CreatePreventDamageUntil(CombatDamageWouldBeDealtToRecipient(Player(You)), [PreventThatDamage, CreateTokens([NumberTokens(TheAmountOfDamagePreventedThisWay, TokenWithPT({{PT[0]}}, {{CreatureToken[0]}}, [{{Hasable[0]}}]))], [])], UntilEndOfTurn)])",
     "Prevent all combat damage that would be dealt to you this turn. Populate":
       "ActionList([CreatePreventDamageUntil(CombatDamageWouldBeDealtToRecipient(Player(You)), [PreventThatDamage], UntilEndOfTurn), Populate])",
+    "Prevent all damage a source of your choice would deal this turn":
+      "ActionList([ChooseADamageSource(AnyDamageSource), CreatePreventDamageUntil(DamageWouldBeDealtBySource(TheChosenDamageSource), [PreventThatDamage], UntilEndOfTurn)])",
     "Prevent all damage one or two target {{Creatures}} would deal this turn":
       "Targeted([OneOrTwoTargetPermanents({{Creatures[0]}})], ActionList([CreatePreventDamageUntil(DamageWouldBeDealtByAPermanent(Ref_TargetPermanents), [PreventThatDamage], UntilEndOfTurn)]))",
-    "Prevent all damage target {{Creature}} would deal this turn. If {{Condition(ThatPermanent)}}, destroy it":
-      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([CreatePreventDamageUntil(DamageWouldBeDealtByPermanent(Ref_TargetPermanent), [PreventThatDamage], UntilEndOfTurn), If({{Condition(ThatPermanent=Ref_TargetPermanent)[0]}}, [DestroyPermanent(Ref_TargetPermanent)])]))",
+    "Prevent all damage target attacking or blocking creature would deal this turn. If that creature is {{Black}} or {{Black}}, destroy it":
+      "Targeted([TargetPermanent(And([Or([IsAttacking, IsBlocking]), IsCardtype(Creature)]))], ActionList([CreatePreventDamageUntil(DamageWouldBeDealtByPermanent(Ref_TargetPermanent), [PreventThatDamage], UntilEndOfTurn), If(PermanentPassesFilter(Ref_TargetPermanent, Or([IsColor({{Black[0]}}), IsColor({{Black[1]}})])), [DestroyPermanent(Ref_TargetPermanent)])]))",
     "Prevent all damage target {{Creature}} would deal this turn. That creature's controller may sacrifice {{a}} {{Permanent}} of their choice. If the player does, they may copy this spell and may choose a new target for that copy":
       "Targeted([TargetPermanent({{Creature[0]}})], ActionList([CreatePreventDamageUntil(DamageWouldBeDealtByPermanent(Ref_TargetPermanent), [PreventThatDamage], UntilEndOfTurn), PlayerMayCost(ControllerOfPermanent(Ref_TargetPermanent), SacrificeAPermanent({{Permanent[0]}})), If(CostWasPaid, [PlayerMayAction(ControllerOfPermanent(Ref_TargetPermanent), CopySpellAndMayChooseNewTargets(ThisSpell))])]))",
     "Prevent all damage target {{Spell}} would deal this turn":
@@ -30698,8 +30710,8 @@
       "ActionList([CreatePreventDamageUntil(DamageWouldBeDealtToARecipient(APlayerOrAPermanent(SinglePlayer(You), {{Permanents[0]}})), [PreventThatDamage], UntilEndOfTurn)])",
     "Prevent all damage that would be dealt to you and {{Permanents}} this turn by {{Permanents}}":
       "ActionList([CreatePreventDamageUntil(DamageWouldBeDealtByAPermanentToARecipient({{Permanents[1]}}, APlayerOrAPermanent(SinglePlayer(You), {{Permanents[0]}})), [PreventThatDamage], UntilEndOfTurn)])",
-    "Prevent all damage that would be dealt to you this turn by a source of your choice. Whenever damage from {{a}} {{DamageSource}} is prevented this way this turn, you gain that much life":
-      "ActionList([ChooseADamageSource(AnyDamageSource), CreatePreventDamageUntil(DamageWouldBeDealtBySourceToRecipient(TheChosenDamageSource, Player(You)), [Reflexive_PreventThatDamage_WhenDamageFromASourceIsPreventedThisWay({{DamageSource[0]}}, ActionList([GainLife(TheAmountOfDamagePreventedThisWay)]))], UntilEndOfTurn)])",
+    "Prevent all damage that would be dealt to you this turn by a source of your choice. Whenever damage from {{a}} {{Black}} or {{Black}} source is prevented this way this turn, you gain that much life":
+      "ActionList([ChooseADamageSource(AnyDamageSource), CreatePreventDamageUntil(DamageWouldBeDealtBySourceToRecipient(TheChosenDamageSource, Player(You)), [Reflexive_PreventThatDamage_WhenDamageFromASourceIsPreventedThisWay(Or([IsColor({{Black[0]}}), IsColor({{Black[1]}})]), ActionList([GainLife(TheAmountOfDamagePreventedThisWay)]))], UntilEndOfTurn)])",
     "Prevent all damage that would be dealt to you this turn by sources your opponents control. Whenever damage from a creature is prevented this way, each commander creature you control deals damage equal to its power to that creature":
       "ActionList([CreatePreventDamageUntil(DamageWouldBeDealtByASourceToRecipient(ControlledByAPlayer(Opponent), Player(You)), [Reflexive_PreventThatDamage_WhenDamageFromAPermanentSourceIsPreventedThisWay(IsCardtype(Creature), ActionList([EachPermanentDealsDamage(And([IsACommander, IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(You))]), PowerOfPermanent(EachablePermanent), Permanent(Trigger_ThatPermanent))]))], UntilEndOfTurn)])",
     "Prevent all damage that would be dealt to you this turn by {{Permanents}}":
@@ -30712,8 +30724,6 @@
       "ActionList([CreatePreventDamageUntil(DamageWouldBeDealtByASource(Or([{{DamageSources[0]}}, {{DamageSources[1]}}])), [PreventThatDamage], UntilEndOfTurn)])",
     "Prevent all damage that {{Permanents}} would deal to players this turn":
       "ActionList([CreatePreventDamageUntil(DamageWouldBeDealtByAPermanentToARecipient({{Permanents[0]}}, APlayer(AnyPlayer)), [PreventThatDamage], UntilEndOfTurn)])",
-    "Prevent all damage {{a}} {{DamageSource}} of your choice would deal this turn":
-      "ActionList([ChooseADamageSource({{DamageSource[0]}}), CreatePreventDamageUntil(DamageWouldBeDealtBySource(TheChosenDamageSource), [PreventThatDamage], UntilEndOfTurn)])",
     "Prevent the next {{Digits}} damage that would be dealt this turn to any number of targets, divided as you choose":
       "TargetedDistributed([UptoNumberAnyTargets({{Digits[0]}})], DistributeNumberAmongTargets({{Digits[0]}}), ActionList([ActionForEachDistributedAnyTarget([CreateFuturePreventDamage(NextAmountOfDamageThatWouldBeDealtThisTurnToRecipient(DistributedNumber, DistributedAnyTarget), [PreventThatDamage])])]))",
     "Prevent the next {{Digits}} damage that would be dealt to any target this turn":
@@ -30937,7 +30947,7 @@
     "Put {{a}} {{CounterType}} counter on target {{Creature}} if {{Condition(ThatPermanent)}}. Then it fights target {{Creature}}":
       "Targeted([TargetPermanent({{Creature[0]}}), TargetPermanent({{Creature[1]}})], ActionList([If({{Condition(ThatPermanent=Ref_TargetPermanent1)[0]}}, [PutCounters([ACounterOfTypeOnPermanent({{CounterType[0]}}, Ref_TargetPermanent1)])]), Fight(Ref_TargetPermanent1, Ref_TargetPermanent2)]))",
     "Put {{a}} {{CounterType}} counter on target {{Creature}} if {{Condition(ThatPermanent)}}. Then that creature gets {{PTMod}} until end of turn and fights target {{Creature}}":
-      "Targeted([TargetPermanent({{Creature[0]}}), TargetPermanent({{Creature[1]}})], ActionList([If({{Condition(ThatPermanent=Ref_TargetPermanent1)[0]}}, [PutCounters([ACounterOfTypeOnPermanent({{CounterType[0]}}, Ref_TargetPermanent1)])]), CreatePermanentLayerEffectUntil(Ref_TargetPermanent2, [AdjustPT({{PTMod[0]}})], UntilEndOfTurn), Fight(Ref_TargetPermanent1, Ref_TargetPermanent2)]))",
+      "Targeted([TargetPermanent({{Creature[0]}}), TargetPermanent({{Creature[1]}})], ActionList([If({{Condition(ThatPermanent=Ref_TargetPermanent1)[0]}}, [PutCounters([ACounterOfTypeOnPermanent({{CounterType[0]}}, Ref_TargetPermanent1)])]), CreatePermanentLayerEffectUntil(Ref_TargetPermanent1, [AdjustPT({{PTMod[0]}})], UntilEndOfTurn), Fight(Ref_TargetPermanent1, Ref_TargetPermanent2)]))",
     "Put {{a}} {{CounterType}} counter on target {{Creature}} if {{Condition}}. Then that creature deals damage equal to its power to target {{Creature}}":
       "Targeted([TargetPermanent({{Creature[0]}}), TargetPermanent({{Creature[1]}})], ActionList([If({{Condition[0]}}, [PutCounters([ACounterOfTypeOnPermanent({{CounterType[0]}}, Ref_TargetPermanent1)])]), PermanentDealsDamage(Ref_TargetPermanent1, PowerOfPermanent(Ref_TargetPermanent1), Permanent(Ref_TargetPermanent2))]))",
     "Put {{a}} {{CounterType}} counter on target {{Creature}}, then double the number of {{CounterType}} counters on that creature":
@@ -31185,7 +31195,7 @@
     "Return target creature card from your graveyard to the battlefield. That creature gains {{Hasable}}. Return it to your hand at the beginning of the next end step.\nYou may put a creature card from your hand onto the battlefield. That creature gains {{Hasable}}. Its controller sacrifices it at the beginning of the next end step":
       "Targeted([TargetGraveyardCard(And([IsCardtype(Creature), InAPlayersGraveyard(SinglePlayer(You))]))], ActionList([PutGraveyardCardOntoBattlefield(Ref_TargetGraveyardCard, [EntersNormally]), CreatePermanentLayerEffect(ThePermanentPutOnTheBattlefieldThisWay, [AddAbility([{{Hasable[0]}}])]), CreateFutureTrigger(AtTheBeginningOfTheNextEndStep, ActionList([PutPermanentIntoItsOwnersHand(ThePermanentPutOnTheBattlefieldThisWay)])), MayActions([PutACardFromHandOnBattlefield(IsCardtype(Creature), [EntersNormally]), CreatePermanentLayerEffect(ThePermanentPutOnTheBattlefieldThisWay, [AddAbility([{{Hasable[1]}}])]), CreateFutureTrigger(AtTheBeginningOfTheNextEndStep, ActionList([PlayerAction(ControllerOfPermanent(ThePermanentPutOnTheBattlefieldThisWay), SacrificePermanent(ThePermanentPutOnTheBattlefieldThisWay))]))])]))",
     "Return target creature to its owner's hand. Gain control of all Auras and Equipment that were attached to it, then attach them to another creature":
-      "Targeted([TargetPermanent(IsCardtype(Creature))], ActionList([PutPermanentIntoItsOwnersHand(Ref_TargetPermanent), GainControlOfEachPermanent(And([Or([IsEnchantmentType(Aura), IsArtifactType(Equipment)]), AttachedToPermanent(Ref_TargetPermanent)])), AttachEachPermanentToAPermanent(ThePermanentsGainedControlOfThisWay, IsCardtype(Creature))]))",
+      "Targeted([TargetPermanent(IsCardtype(Creature))], ActionList([PutPermanentIntoItsOwnersHand(Ref_TargetPermanent), GainControlOfEachPermanent(And([Or([IsEnchantmentType(Aura), IsArtifactType(Equipment)]), WasAttachedToPermanent(Ref_TargetPermanent)])), AttachEachPermanentToAPermanent(ThePermanentsGainedControlOfThisWay, IsCardtype(Creature))]))",
     "Return target creature to its owner's hand. Then that creature's controller may pay {{ManaCost}}. If the player does, they may copy this spell and may choose a new target for that copy":
       "Targeted([TargetPermanent(IsCardtype(Creature))], ActionList([PutPermanentIntoItsOwnersHand(Ref_TargetPermanent), PlayerMayCost(ControllerOfPermanent(Ref_TargetPermanent), PayMana({{ManaCost[0]}})), If(CostWasPaid, [PlayerMayAction(ControllerOfPermanent(Ref_TargetPermanent), CopySpellAndMayChooseNewTargets(ThisSpell))])]))",
     "Return target exiled {{SpecificCard}} you own to your hand":
@@ -31619,7 +31629,7 @@
     "Roll two d10 and choose one result. Return {{a}} {{SpecificCard}} from your graveyard to the battlefield with a number of {{CounterType}} counters on it equal to that result. Then each opponent loses X life and you gain X life, where X is the other result":
       "ActionList([RollTwoD10AndChooseAnOrder, ReturnACardFromGraveyardToBattlefield({{SpecificCard[0]}}, [EntersWithNumberCounters(TheFirstDiceResult, {{CounterType[0]}})]), EachPlayerAction(Opponent, LoseLife(TheSecondDiceResult)), GainLife(TheSecondDiceResult)])",
     "Roll two d20 and ignore the lower roll.\n{{RawDigits}}-{{RawDigits}} | Choose any number of creatures. They block this turn if able.\n{{RawDigits}}-{{RawDigits}} | You choose which creatures block this turn and how those creatures block":
-      "ActionList([RollNumberD20AndIgnoreAllButHighest(Integer(2)), ValueActions(TheDiceResult, [ValueAction(BetweenValues({{RawDigits[0]}}, {{RawDigits[1]}}), [ChooseAnyNumberOfPermanents(IsCardtype(Creature)), CreateEachPermanentRuleEffectUntil(ThePermanentsChosenThisWay, [MustBlock], UntilEndOfTurn)]), ValueAction(BetweenValues({{RawDigits[2]}}, {{RawDigits[3]}}), [CreatePlayerEffectUntil(You, [ChoosesHowCreaturesBlock(IsCardtype(Creature))], UntilEndOfTurn)])])])",
+      "ActionList([RollNumberD20AndIgnoreAllButHighest(Integer(2)), ValueActions(TheDiceResult, [ValueAction(BetweenValues({{RawDigits[0]}}, {{RawDigits[1]}}), [ChooseAnyNumberOfPermanents(IsCardtype(Creature)), CreateEachPermanentRuleEffectUntil(ThePermanentsChosenThisWay, [MustBlock], UntilEndOfTurn)]), ValueAction(BetweenValues({{RawDigits[2]}}, {{RawDigits[3]}}), [CreatePlayerEffectUntil(You, [ChoosesWhichCreaturesBlockAndHowTheyBlock], UntilEndOfTurn)])])])",
     "Roll two d4 and choose one result. Create a number of {{PT}} {{CreatureTokens}} equal to that result. Then search your library for a number of {{SpecificCards}} equal to the other result, put them onto the battlefield tapped, then shuffle":
       "ActionList([RollTwoD4AndChooseAnOrder, CreateTokens([NumberTokens(TheFirstDiceResult, TokenWithPT({{PT[0]}}, {{CreatureTokens[0]}}, []))], []), SearchLibrary([FindNumberCardsOfType(TheSecondDiceResult, {{SpecificCards[0]}}), PutFoundCardsOntoBattlefield([EntersTapped]), Shuffle])])",
     "Roll two d6 and choose one result. Destroy each creature with power greater than or equal to that result. Then create a number of {{PT}} {{CreatureTokens}} with {{Hasable}} equal to the other result":
@@ -31661,7 +31671,7 @@
     "Sacrifice {{a}} {{Permanent}}. If you do, create {{a}} {{PT}} {{CreatureToken}} with {{Hasable}}":
       "ActionList([MustCost(SacrificeAPermanent({{Permanent[0]}})), If(CostWasPaid, [CreateTokens([TokenWithPT({{PT[0]}}, {{CreatureToken[0]}}, [{{Hasable[0]}}])], [])])])",
     "Sacrifice {{a}} {{Permanent}}. If you do, draw a card, then you may put {{a}} {{SpecificCard}} and/or {{a}} {{SpecificCard}} from your hand onto the battlefield":
-      "ActionList([MustCost(SacrificeAPermanent({{Permanent[0]}})), If(CostWasPaid, [DrawACard, MayAction(PutACardFromHandOnBattlefield(Or([{{SpecificCard[0]}}, {{SpecificCard[1]}}]), [EntersNormally]))])])",
+      "ActionList([MustCost(SacrificeAPermanent({{Permanent[0]}})), If(CostWasPaid, [DrawACard, MayAction(PutOnBattlefield([ACardInHand({{SpecificCard[0]}}), ACardInHand({{SpecificCard[1]}})], [EntersNormally]))])])",
     "Sacrifice {{a}} {{Permanent}}. If you do, target opponent loses {{Digits}} life unless that player sacrifices {{a}} {{Permanent}} of their choice or discards a card. You may repeat this process any number of times":
       "Targeted([TargetPlayer(Opponent)], ActionList([RepeatableActions([SacrificeAPermanent({{Permanent[0]}}), If(APermanentWasSacrificedThisWay(AnyPermanent), [PlayerMayCost(Ref_TargetPlayer, Or([SacrificeAPermanent({{Permanent[1]}}), DiscardACard])), Unless(CostWasPaid, [PlayerAction(Ref_TargetPlayer, LoseLife({{Digits[0]}}))]), MayAction(RepeatThisProcess)])])]))",
     "Sacrifice {{a}} {{Permanent}}. Search your library for up to {{Number}} {{SpecificCards}}, put them onto the battlefield tapped, then shuffle":
@@ -32102,8 +32112,10 @@
       "Targeted([OneOrTwoTargetPermanents({{Permanents[0]}})], ActionList([TapEachPermanent(Ref_TargetPermanents), PutCounters([ACounterOfTypeOnEachPermanent({{CounterType[0]}}, ThePermanentsTappedThisWay)])]))",
     "Tap target creature. It deals damage equal to its power to another target creature":
       "Targeted([TargetPermanent(IsCardtype(Creature)), TargetPermanent(And([Other(Ref_TargetPermanent1), IsCardtype(Creature)]))], ActionList([TapPermanent(Ref_TargetPermanent1), PermanentDealsDamage(Ref_TargetPermanent1, PowerOfPermanent(Ref_TargetPermanent1), Permanent(Ref_TargetPermanent2))]))",
+    "Tap target creature. Prevent all combat damage that would be dealt by that creature this turn. It doesn't untap during its controller's next {{Number}} untap steps":
+      "Targeted([TargetPermanent(IsCardtype(Creature))], ActionList([TapPermanent(Ref_TargetPermanent), CreatePreventDamageUntil(CombatDamageWouldBeDealtByCreature(Ref_TargetPermanent), [PreventThatDamage], UntilEndOfTurn), PermanentDoesntUntapDuringControllersNextNumberUntaps(Ref_TargetPermanent, {{Number[0]}})]))",
     "Tap target {{Creature}}.\n{{AbilityWord}} - If {{Condition}}, exile that creature":
-      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([IfElse({{Condition[0]}}, [Exile([Permanent(Ref_TargetPermanent)], [])], [TapPermanent(Ref_TargetPermanent)])]))",
+      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([TapPermanent(Ref_TargetPermanent), If({{Condition[0]}}, [Exile([Permanent(Ref_TargetPermanent)], [])])]))",
     "Tap target {{Creature}}. If you do, add an amount of {{ManaProduceSymbol}} equal to {{GameNumber(ThatCreature)}}":
       "Targeted([TargetPermanent({{Creature[0]}})], ActionList([MustCost(TapPermanent(Ref_TargetPermanent)), If(CostWasPaid, [AddManaRepeated({{ManaProduceSymbol[0]}}, {{GameNumber(ThatCreature=Ref_TargetPermanent)[0]}})])]))",
     "Tap target {{Creature}}. If you do, it deals damage equal to {{GameNumber(ThatCreature)}} to target {{Creature}}":
@@ -32112,8 +32124,6 @@
       "Targeted([TargetPermanent({{Creature[0]}})], ActionList([TapPermanent(Ref_TargetPermanent), PermanentDealsDamage(Ref_TargetPermanent, {{GameNumber(ThatCreature=Ref_TargetPermanent)[0]}}, Player(ControllerOfPermanent(Ref_TargetPermanent)))]))",
     "Tap target {{Creature}}. Its controller mills {{Number}} cards. That creature doesn't untap during its controller's next untap step. {{Reminder}}\nDraw a card":
       "Targeted([TargetPermanent({{Creature[0]}})], ActionList([TapPermanent(Ref_TargetPermanent), PlayerAction(ControllerOfPermanent(Ref_TargetPermanent), MillNumberCards({{Number[0]}})), PermanentDoesntUntapDuringControllersNextUntap(Ref_TargetPermanent), DrawACard]))",
-    "Tap target {{Creature}}. Prevent all combat damage that would be dealt by that creature this turn. It doesn't untap during its controller's next {{Number}} untap steps":
-      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([TapPermanent(Ref_TargetPermanent), CreatePreventDamageUntil(CombatDamageWouldBeDealtByCreature(Ref_TargetPermanent), [PreventThatDamage], UntilEndOfTurn), PermanentDoesntUntapDuringControllersNextNumberUntaps(Ref_TargetPermanent, {{Number[0]}})]))",
     "Tap target {{Creature}}. That creature deals damage equal to {{GameNumber(ThatCreature)}} to its controller":
       "Targeted([TargetPermanent({{Creature[0]}})], ActionList([TapPermanent(Ref_TargetPermanent), PermanentDealsDamage(Ref_TargetPermanent, {{GameNumber(ThatCreature=Ref_TargetPermanent)[0]}}, Player(ControllerOfPermanent(Ref_TargetPermanent)))]))",
     "Tap target {{Creature}}. That creature perpetually gains \"{{PerpetualQuotedAbility}}\" and \"{{PerpetualQuotedAbility}}\"":
@@ -33263,7 +33273,7 @@
     "Target {{Permanent}} gains protection from colorless or from the color of your choice until end of turn. If it's a creature, put {{a}} {{CounterType}} counter on it":
       "Targeted([TargetPermanent({{Permanent[0]}})], ActionList([ChooseAColorOrColorless(AnyColor), CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AddAbility([Protection(FromColor(TheChosenColor))])], UntilEndOfTurn), If(PermanentPassesFilter(Ref_TargetPermanent, IsCardtype(Creature)), [PutCounters([ACounterOfTypeOnPermanent({{CounterType[0]}}, Ref_TargetPermanent)])])]))",
     "Target {{Permanent}} gains protection from the color of your choice until end of turn.\n{{AbilityWord}} - If {{Condition}}, instead you and each {{Permanent}} gain protection from the color of your choice until end of turn":
-      "Targeted([TargetPermanent({{Permanent[0]}})], ActionList([ChooseAColor(AnyColor), IfElse({{Condition[0]}}, [CreateEachPermanentLayerEffectUntil({{Permanent[1]}}, [AddAbility([Protection(FromColor(TheChosenColor))])], UntilEndOfTurn)], [CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AddAbility([Protection(FromColor(TheChosenColor))])], UntilEndOfTurn)])]))",
+      "Targeted([TargetPermanent({{Permanent[0]}})], ActionList([ChooseAColor(AnyColor), IfElse({{Condition[0]}}, [CreatePlayerEffectUntil(You, [Protection(FromColor(TheChosenColor))], UntilEndOfTurn), CreateEachPermanentLayerEffectUntil({{Permanent[1]}}, [AddAbility([Protection(FromColor(TheChosenColor))])], UntilEndOfTurn)], [CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AddAbility([Protection(FromColor(TheChosenColor))])], UntilEndOfTurn)])]))",
     "Target {{Permanent}} gains your choice of {{Hasable}} or {{Hasable}} until end of turn.\nAmass {{Zombies}} {{Digits}}":
       "Targeted([TargetPermanent({{Permanent[0]}})], ActionList([ChooseAnAbility([{{Hasable[0]}}, {{Hasable[1]}}]), CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AddAbilityVariable(TheChosenAbility)], UntilEndOfTurn), Amass({{Digits[0]}}, {{Zombies[0]}})]))",
     "Target {{Permanent}} gains {{Hasable}} and {{Hasable}} until end of turn":
@@ -33340,24 +33350,24 @@
       "ActionList([TemptWithRing, RevealCardsFromTheTopOfLibraryUntilANumberOfCardsOfTypeAreRevealed({{GameNumber[0]}}, IsCardtype(Land), [PutTheCardsFoundThisWayOntoTheBattlefield([EntersTapped]), PutTheRemainingCardsOnTheBottomOfLibraryInARandomOrder])])",
     "The controller of target {{Permanent}} sacrifices it, then reveals cards from the top of their library until they reveal {{a}} {{SpecificCard}}. That player puts that card onto the battlefield, then shuffles all other cards revealed this way into their library":
       "Targeted([TargetPermanent({{Permanent[0]}})], ActionList([PlayerActions(ControllerOfPermanent(Ref_TargetPermanent), [SacrificePermanent(Ref_TargetPermanent), RevealCardsFromTheTopOfLibraryUntilACardOfTypeIsRevealed({{SpecificCard[0]}}, [PutTheCardFoundThisWayOntoTheBattlefield([EntersNormally]), PutTheRemainingCardsBackIntoLibraryAndShuffle])])]))",
-    "The next time target {{Creature}} would deal damage this turn, prevent that damage. You gain life equal to the damage prevented this way":
-      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnByPermanent(Ref_TargetPermanent), [PreventThatDamage, GainLife(TheAmountOfDamagePreventedThisWay)])]))",
-    "The next time {{a}} {{DamageSource}} of your choice would deal damage this turn, that damage is dealt to that source's controller instead":
-      "ActionList([ChooseADamageSource({{DamageSource[0]}}), CreateFutureReplaceWouldDealDamage(NextTimeDamageWouldBeDealtThisTurnBySource(TheChosenDamageSource), [DealToPlayerInstead(WouldDealDamage_ControllerOfDamageSource)])])",
-    "The next time {{a}} {{DamageSource}} of your choice would deal damage to you and/or creatures you control this turn, prevent that damage. If damage from {{a}} {{DamageSource}} is prevented this way, you gain that much life":
-      "ActionList([ChooseADamageSource({{DamageSource[0]}}), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToARecipient(TheChosenDamageSource, APlayerOrAPermanent(SinglePlayer(You), And([IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(You))]))), [PreventThatDamage, If(DamageFromASourceWasPreventedThisWay({{DamageSource[1]}}), [GainLife(TheAmountOfDamagePreventedThisWay)])])])",
-    "The next time {{a}} {{DamageSource}} of your choice would deal damage to you this turn, prevent that damage":
-      "ActionList([ChooseADamageSource({{DamageSource[0]}}), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Player(You)), [PreventThatDamage])])",
-    "The next time {{a}} {{DamageSource}} of your choice would deal damage to you this turn, prevent that damage. You gain life equal to the damage prevented this way":
-      "ActionList([ChooseADamageSource({{DamageSource[0]}}), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Player(You)), [PreventThatDamage, GainLife(TheAmountOfDamagePreventedThisWay)])])",
-    "The next time {{a}} {{DamageSource}} of your choice would deal damage to you this turn, prevent that damage. You gain life equal to the damage prevented this way.\nAt the beginning of your next upkeep, pay {{ManaCost}}. If you don't, you lose the game":
-      "ActionList([ChooseADamageSource({{DamageSource[0]}}), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Player(You)), [PreventThatDamage, GainLife(TheAmountOfDamagePreventedThisWay)]), CreateFutureTrigger(AtTheBeginningOfPlayersNextUpkeep(You), ActionList([MustCost(PayMana({{ManaCost[0]}})), Unless(CostWasPaid, [LoseTheGame])]))])",
+    "The next time a source of your choice would deal damage this turn, that damage is dealt to that source's controller instead":
+      "ActionList([ChooseADamageSource(AnyDamageSource), CreateFutureReplaceWouldDealDamage(NextTimeDamageWouldBeDealtThisTurnBySource(TheChosenDamageSource), [DealToPlayerInstead(WouldDealDamage_ControllerOfDamageSource)])])",
+    "The next time a source of your choice would deal damage to you and/or creatures you control this turn, prevent that damage. If damage from {{a}} {{Black}} source is prevented this way, you gain that much life":
+      "ActionList([ChooseADamageSource(AnyDamageSource), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToARecipient(TheChosenDamageSource, APlayerOrAPermanent(SinglePlayer(You), And([IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(You))]))), [PreventThatDamage, If(DamageFromASourceWasPreventedThisWay(IsColor({{Black[0]}})), [GainLife(TheAmountOfDamagePreventedThisWay)])])])",
+    "The next time a source of your choice would deal damage to you this turn, prevent that damage":
+      "ActionList([ChooseADamageSource(AnyDamageSource), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Player(You)), [PreventThatDamage])])",
+    "The next time a source of your choice would deal damage to you this turn, prevent that damage. You gain life equal to the damage prevented this way":
+      "ActionList([ChooseADamageSource(AnyDamageSource), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Player(You)), [PreventThatDamage, GainLife(TheAmountOfDamagePreventedThisWay)])])",
+    "The next time a source of your choice would deal damage to you this turn, prevent that damage. You gain life equal to the damage prevented this way.\nAt the beginning of your next upkeep, pay {{ManaCost}}. If you don't, you lose the game":
+      "ActionList([ChooseADamageSource(AnyDamageSource), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnBySourceToRecipient(TheChosenDamageSource, Player(You)), [PreventThatDamage, GainLife(TheAmountOfDamagePreventedThisWay)]), CreateFutureTrigger(AtTheBeginningOfPlayersNextUpkeep(You), ActionList([MustCost(PayMana({{ManaCost[0]}})), Unless(CostWasPaid, [LoseTheGame])]))])",
+    "The next time target creature would deal damage this turn, prevent that damage. You gain life equal to the damage prevented this way":
+      "Targeted([TargetPermanent(IsCardtype(Creature))], ActionList([CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnByPermanent(Ref_TargetPermanent), [PreventThatDamage, GainLife(TheAmountOfDamagePreventedThisWay)])]))",
     "The next {{CreatureSpell}} you cast this turn can be cast as though it had flash. That spell can't be countered. That creature enters with an additional {{CounterType}} counter on it":
       "ActionList([CreateFuturePlayerEffect(You, MayCastTheirNextSpellThisTurnAsThoughItHadFlashWithEffects({{CreatureSpell[0]}}, [CantBeCountered, EntersWithACounter({{CounterType[0]}})]))])",
+    "The next {{Digits}} damage that a source of your choice would deal to you and/or permanents you control this turn is dealt to any target instead":
+      "Targeted([AnyTarget], ActionList([ChooseADamageSource(AnyDamageSource), CreateFutureReplaceWouldDealDamage(NextAmountOfDamageThatWouldBeDealtThisTurnBySourceToARecipient({{Digits[0]}}, TheChosenDamageSource, APlayerOrAPermanent(SinglePlayer(You), ControlledByAPlayer(SinglePlayer(You)))), [DealToAnyTargetInstead(Ref_AnyTarget)])]))",
     "The next {{Digits}} damage that would be dealt to target {{Creature}} this turn is dealt to another target {{Creature}} instead.\nDraw a card":
       "Targeted([TargetPermanent({{Creature[0]}}), TargetPermanent(And([Other(Ref_TargetPermanent1), {{Creature[1]}}]))], ActionList([CreateFutureReplaceWouldDealDamage(NextAmountOfDamageThatWouldBeDealtThisTurnToRecipient({{Digits[0]}}, Permanent(Ref_TargetPermanent1)), [DealToCreatureOrPlaneswalkerInstead(Ref_TargetPermanent2)]), DrawACard]))",
-    "The next {{Digits}} damage that {{a}} {{DamageSource}} of your choice would deal to you and/or permanents you control this turn is dealt to any target instead":
-      "Targeted([AnyTarget], ActionList([ChooseADamageSource({{DamageSource[0]}}), CreateFutureReplaceWouldDealDamage(NextAmountOfDamageThatWouldBeDealtThisTurnBySourceToARecipient({{Digits[0]}}, TheChosenDamageSource, APlayerOrAPermanent(SinglePlayer(You), ControlledByAPlayer(SinglePlayer(You)))), [DealToAnyTargetInstead(Ref_AnyTarget)])]))",
     "The next {{PotentialSpell}} you cast this turn can be cast as though it had flash. When you next cast {{a}} {{Spell}} this turn, put X {{CounterType}} counters on up to one target {{Creature}}, where X is {{GameNumber(ThatSpell)}}":
       "ActionList([CreateFuturePlayerEffect(You, MayCastTheirNextSpellThisTurnAsThoughItHadFlash({{PotentialSpell[0]}})), CreateFutureTrigger(WhenPlayerCastsTheirNextSpellThisTurn(You, {{Spell[0]}}), Targeted([UptoOneTargetPermanent({{Creature[0]}})], ActionList([PutCounters([NumberCountersOfTypeOnPermanent({{GameNumber(ThatSpell=Trigger_ThatSpell)[0]}}, {{CounterType[0]}}, Ref_TargetPermanent)])])))])",
     "The next {{PotentialSpell}} you cast this turn can be cast as though it had flash. {{Reminder}}\nDraw a card":
@@ -33452,6 +33462,8 @@
       "Targeted([AnyNumberOfTargetPermanents({{Creatures[0]}})], ActionList([UntapEachPermanent(Ref_TargetPermanents), CreatePreventDamageUntil(Or([CombatDamageWouldBeDealtByACreature(Ref_TargetPermanents), CombatDamageWouldBeDealtToARecipient(APermanent(Ref_TargetPermanents))]), [PreventThatDamage], UntilEndOfTurn)]))",
     "Untap one or two target {{Permanents}}. They each get {{PTMod}} until end of turn":
       "Targeted([OneOrTwoTargetPermanents({{Permanents[0]}})], ActionList([UntapEachPermanent(Ref_TargetPermanents), CreateEachPermanentLayerEffectUntil(Ref_TargetPermanents, [AdjustPT({{PTMod[0]}})], UntilEndOfTurn)]))",
+    "Untap target attacking creature. Prevent all combat damage that would be dealt to and dealt by that creature this turn.\nDraw a card at the beginning of the next turn's upkeep":
+      "Targeted([TargetPermanent(And([IsAttacking, IsCardtype(Creature)]))], ActionList([UntapPermanent(Ref_TargetPermanent), CreatePreventDamageUntil(Or([CombatDamageWouldBeDealtToRecipient(Permanent(Ref_TargetPermanent)), CombatDamageWouldBeDealtByCreature(Ref_TargetPermanent)]), [PreventThatDamage], UntilEndOfTurn), CreateFutureTrigger(AtTheBeginningOfTheNextTurnsUpkeep, ActionList([DrawACard]))]))",
     "Untap target {{Creature}} and each other {{Creature}} that shares a color with it. Those creatures get {{PTMod}} until end of turn":
       "Targeted([TargetPermanent({{Creature[0]}})], ActionList([UntapEachPermanent(Or([SinglePermanent(Ref_TargetPermanent), And([Other(Ref_TargetPermanent), {{Creature[1]}}, SharesAColorWithPermanent(Ref_TargetPermanent)])])), CreateEachPermanentLayerEffectUntil(WasUntappedThisWay, [AdjustPT({{PTMod[0]}})], UntilEndOfTurn)]))",
     "Untap target {{Creature}} and gain control of it until end of turn. That creature gains {{Hasable}} until end of turn":
@@ -33468,8 +33480,6 @@
       "Targeted([TargetPermanent({{Creature[0]}})], ActionList([UntapPermanent(Ref_TargetPermanent), CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AdjustPT({{PTMod[0]}})], UntilEndOfTurn)]))",
     "Untap target {{Creature}}. It gets {{PTMod}} until end of turn and can block an additional creature this turn":
       "Targeted([TargetPermanent({{Creature[0]}})], ActionList([UntapPermanent(Ref_TargetPermanent), CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AdjustPT({{PTMod[0]}})], UntilEndOfTurn), CreatePermanentRuleEffectUntil(Ref_TargetPermanent, [CanBlockAnAdditionalCreature], UntilEndOfTurn)]))",
-    "Untap target {{Creature}}. Prevent all combat damage that would be dealt to and dealt by that creature this turn.\nDraw a card at the beginning of the next turn's upkeep":
-      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([UntapPermanent(Ref_TargetPermanent), CreatePreventDamageUntil(Or([CombatDamageWouldBeDealtToRecipient(Permanent(Ref_TargetPermanent)), CombatDamageWouldBeDealtByCreature(Ref_TargetPermanent)]), [PreventThatDamage], UntilEndOfTurn), CreateFutureTrigger(AtTheBeginningOfTheNextTurnsUpkeep, ActionList([DrawACard]))]))",
     "Untap target {{Creature}}. Prevent all damage that would be dealt to it this turn":
       "Targeted([TargetPermanent({{Creature[0]}})], ActionList([UntapPermanent(Ref_TargetPermanent), CreatePreventDamageUntil(DamageWouldBeDealtToRecipient(Permanent(Ref_TargetPermanent)), [PreventThatDamage], UntilEndOfTurn)]))",
     "Untap target {{Creature}}. That creature blocks this turn if able.\nDraw a card":
@@ -33824,10 +33834,10 @@
       "ActionList([GainLife(Plus({{GameNumber[0]}}, {{Digits[0]}}))])",
     "You gain hexproof until your next turn. You gain {{Digits}} life":
       "ActionList([CreatePlayerEffectUntil(You, [Hexproof], UntilPlayersNextTurn(You)), GainLife({{Digits[0]}})])",
+    "You gain life equal to target creature's power. The next time that creature would deal damage this turn, prevent that damage":
+      "Targeted([TargetPermanent(IsCardtype(Creature))], ActionList([GainLife(PowerOfPermanent(Ref_TargetPermanent)), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnByPermanent(Ref_TargetPermanent), [PreventThatDamage])]))",
     "You gain life equal to target {{Creature}}'s power":
       "Targeted([TargetPermanent({{Creature[0]}})], ActionList([GainLife(PowerOfPermanent(Ref_TargetPermanent))]))",
-    "You gain life equal to target {{Creature}}'s power. The next time that creature would deal damage this turn, prevent that damage":
-      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([GainLife(PowerOfPermanent(Ref_TargetPermanent)), CreateFuturePreventDamage(NextTimeDamageWouldBeDealtThisTurnByPermanent(Ref_TargetPermanent), [PreventThatDamage])]))",
     "You gain life equal to {{GameNumber}}":
       "ActionList([GainLife({{GameNumber[0]}})])",
     "You gain life equal to {{GameNumber}} plus {{GameNumber}}":
@@ -34978,8 +34988,6 @@
       "If({{Condition(~Permanent=^~Permanent)[0]}}, [EachPlayerEffect(AnyPlayer, [CantUntapMoreThanNumberPermanentsDuringTheirUntapStep(Integer(1), IsCardtype(Land))])])",
     "As long as {{Condition(~Permanent)}}, players can't untap more than {{Number}} permanents during their untap steps":
       "If({{Condition(~Permanent=^~Permanent)[0]}}, [EachPlayerEffect(AnyPlayer, [CantUntapMoreThanNumberPermanentsDuringTheirUntapStep({{Number[0]}}, AnyPermanent)])])",
-    "As long as {{Condition(~Permanent)}}, prevent all combat damage it would deal and it has {{Hasable}}":
-      "If({{Condition(~Permanent=^~Permanent)[0]}}, [PreventDamage(CombatDamageWouldBeDealtByCreature(ThisPermanent), [PreventThatDamage]), PermanentLayerEffect(ThisPermanent, [AddAbility([{{Hasable[0]}}])])])",
     "As long as {{Condition(~Permanent)}}, untap all {{Permanents}} during each other player's untap step":
       "If({{Condition(~Permanent=^~Permanent)[0]}}, [EachPermanentRuleEffect({{Permanents[0]}}, [UntapsDuringOtherPlayersUntapSteps(Other(You))])])",
     "As long as {{Condition(~Permanent)}}, you and other {{Permanents}} have hexproof":
@@ -35100,6 +35108,8 @@
       "If({{Condition[0]}}, [PermanentLayerEffect(ThisPermanent, [SetCreatureType({{Zombie[0]}}), SetPT({{PT[0]}}), AddAbility([{{Hasable[0]}}]), AddAbility([{{QuotedAbility[0]}}])])])",
     "As long as {{Condition}}, {{~Permanent}} isn't a creature":
       "If({{Condition[0]}}, [PermanentLayerEffect(ThisPermanent, [RemoveCardtype(Creature)])])",
+    "As long as {{ThisPermanent}} has {{a}} {{CounterType}} counter on it, prevent all combat damage it would deal and it has {{Hasable}}":
+      "If(PermanentPassesFilter(ThisPermanent, HasACounterOfType({{CounterType[0]}})), [PreventDamage(CombatDamageWouldBeDealtByCreature(ThisPermanent), [PreventThatDamage]), PermanentLayerEffect(ThisPermanent, [AddAbility([{{Hasable[0]}}])])])",
     "As long as {{ThisPermanent}} is attached to a creature, the first time you would create one or more tokens each turn, you may instead create that many tokens that are copies of equipped creature":
       "If(PermanentPassesFilter(ThisPermanent, AttachedToAPermanent(IsCardtype(Creature))), [ReplaceAPlayerWouldCreateTokens(APlayerWouldCreateTokensForTheFirstTimeEachTurn(SinglePlayer(You), AnyPermanent), [ChooseAnAction([[CreateTokensInstead([NumberTokens(WouldCreateTokens_NumberTokens, TokenCopyOfPermanent(HostPermanent, NoTokenCopyEffects))])], [CreateTokensInstead([ThoseTokens])]])])])",
     "As long as {{a}} {{SpecificCard}} with {{CheckHasable}} is in a graveyard, this creature has {{Hasable}}. The same is true for {{CheckHasable}}, {{CheckHasable}}, {{CheckHasable}}, {{CheckHasable}}, {{CheckHasable}}, {{CheckHasable}}, {{CheckHasable}}, {{CheckHasable}}, {{CheckHasable}}, {{CheckHasable}}, {{CheckHasable}}, and {{CheckHasable}}":
@@ -35913,7 +35923,7 @@
     "If {{EnchantedLand}} would be destroyed, instead sacrifice this Aura and that land gains {{Hasable}} until end of turn":
       "ReplaceWouldDestroy(PermanentWouldBeDestroyed(HostPermanent), [SacrificePermanent(ThisPermanent), CreatePermanentLayerEffectUntil(WouldBeDestroyed_ThatPermanent, [AddAbility([{{Hasable[0]}}])], UntilEndOfTurn)])",
     "{{EnchantedCreature}} can't attack or block and has \"{{ManaCost}}: {{~Guest}}'s controller sacrifices it and draws a card. Activate only as a sorcery\"":
-      "PermanentRuleEffect(HostPermanent, [CantAttack, CantBlock]), PermanentLayerEffect(HostPermanent, [AddAbility([ActivatedWithModifiers(PayMana({{ManaCost[0]}}), ActionList([PlayerAction(ControllerOfPermanent(ThePermanentThatGrantedThisAbility), SacrificePermanent(ThePermanentThatGrantedThisAbility)), DrawACard]), ActivateOnlyAsASorcery)])])",
+      "PermanentRuleEffect(HostPermanent, [CantAttack, CantBlock]), PermanentLayerEffect(HostPermanent, [AddAbility([ActivatedWithModifiers(PayMana({{ManaCost[0]}}), ActionList([PlayerAction(ControllerOfPermanent(ThePermanentThatGrantedThisAbility), SacrificePermanent(ThePermanentThatGrantedThisAbility)), PlayerAction(ControllerOfPermanent(ThePermanentThatGrantedThisAbility), DrawACard)]), ActivateOnlyAsASorcery)])])",
     "{{EnchantedCreature}} gets {{PTMod}} and has protection from enchantments. This effect doesn't remove this Aura":
       "PermanentLayerEffect(HostPermanent, [AdjustPT({{PTMod[0]}}), AddAbility([ProtectionAndDoesntRemovePermanents(FromTypes(IsCardtype(Enchantment)), SinglePermanent(ThisPermanent))])])",
     "{{EnchantedCreature}} gets {{PTMod}} for each {{Eachable(~Permanent)}}":
@@ -36480,7 +36490,7 @@
       "If({{Condition[0]}}, [PreventDamage(DamageWouldBeDealtToRecipient(Permanent(HostPermanent)), [PreventThatDamage])])",
     "As long as {{Condition}}, {{EquippedCreature}} gets {{PTMod}} and has {{Hasable}} and \"{{QuotedAbility}}\"":
       "If({{Condition[0]}}, [PermanentLayerEffect(HostPermanent, [AdjustPT({{PTMod[0]}}), AddAbility([{{Hasable[0]}}]), AddAbility([{{QuotedAbility[0]}}])])])",
-    "Double all damage {{EquippedCreature}} would deal":
+    "Double all damage equipped creature would deal":
       "ReplaceWouldDealDamage(DamageWouldBeDealtByPermanent(HostPermanent), [DealDamageInstead(Twice(WouldDealDamage_ThatMuchDamage))])",
     "During your turn, {{EquippedCreature}} gets {{PTMod}} and has {{Hasable}}":
       "If(IsPlayersTurn(You), [PermanentLayerEffect(HostPermanent, [AdjustPT({{PTMod[0]}}), AddAbility([{{Hasable[0]}}])])])",
@@ -37020,10 +37030,10 @@
       "PreventDamage(NoncombatDamageWouldBeDealtToRecipient(Permanent(ThisPermanent)), [PreventThatDamage, PutCounters([NumberCountersOfTypeOnPermanent(WouldDealDamage_ThatMuchDamage, {{CounterType[0]}}, ThisPermanent)])])",
     "If this creature would be dealt damage, prevent that damage and remove {{a}} {{CounterType}} counter from it":
       "PreventDamage(DamageWouldBeDealtToRecipient(Permanent(ThisPermanent)), [PreventThatDamage, RemoveCounters([ACounterOfTypeFromPermanent({{CounterType[0]}}, WouldDealDamage_ThatPermanent)])])",
+    "If this creature would deal combat damage to a creature, prevent that damage and that creature's owner shuffles it into their library":
+      "PreventDamage(CombatDamageWouldBeDealtByCreatureToARecipient(ThisPermanent, APermanent(IsCardtype(Creature))), [PreventThatDamage, ShufflePermanentIntoLibrary(WouldDealDamage_DamageRecipientPermanent)])",
     "If this creature would deal combat damage to a player, it deals double that damage to that player instead":
       "ReplaceWouldDealDamage(CombatDamageWouldBeDealtByCreatureToARecipient(ThisPermanent, APlayer(AnyPlayer)), [DealDamageInstead(Twice(WouldDealDamage_ThatMuchDamage))])",
-    "If this creature would deal combat damage to {{a}} {{Creature}}, prevent that damage and that creature's owner shuffles it into their library":
-      "PreventDamage(CombatDamageWouldBeDealtByCreatureToARecipient(ThisPermanent, APermanent({{Creature[0]}})), [PreventThatDamage, ShufflePermanentIntoLibrary(WouldDealDamage_DamageRecipientPermanent)])",
     "If {{a}} {{Creature}} would deal combat damage to this creature, prevent that damage and put {{a}} {{CounterType}} counter on this creature":
       "PreventDamage(CombatDamageWouldBeDealtByACreatureToRecipient({{Creature[0]}}, Permanent(ThisPermanent)), [PreventThatDamage, PutCounters([ACounterOfTypeOnPermanent({{CounterType[0]}}, ThisPermanent)])])",
     "If {{a}} {{Creature}} would deal combat damage to you and/or one or more {{Creatures}}, prevent X of that damage, where X is {{GameNumber(~Permanent)}}":
@@ -37046,7 +37056,7 @@
       "ReplaceWouldDealDamage(CombatDamageWouldBeDealtByCreatureToARecipient(ThisPermanent, APlayer(AnyPlayer)), [CancelThatDamage, PutCounters([NumberCountersOfTypeOnPermanent(WouldDealDamage_ThatMuchDamage, {{CounterType[0]}}, ThisPermanent)]), PlayerAction(WouldDealDamage_DamageRecipientPlayer, MillNumberCards(WouldDealDamage_ThatMuchDamage))])"
   },
   "{{StaticEffect[WouldDealDamage][EquippedCreature]}}": {
-    "If {{EquippedCreature}} would deal combat damage, it deals double that damage instead":
+    "If equipped creature would deal combat damage, it deals double that damage instead":
       "ReplaceWouldDealDamage(CombatDamageWouldBeDealtByCreature(HostPermanent), [DealDamageInstead(Twice(WouldDealDamage_ThatMuchDamage))])",
     "If {{a}} {{DamageSource}} would deal damage to {{EquippedCreature}}, prevent X of that damage, where X is {{GameNumber}}":
       "PreventDamage(DamageWouldBeDealtByASourceToRecipient({{DamageSource[0]}}, Permanent(HostPermanent)), [PreventSomeOfThatDamage({{GameNumber[0]}})])",
@@ -38869,7 +38879,7 @@
     "{{SpecificCards}} in graveyards can't enter the battlefield":
       "CardsInEachPlayersGraveyardsCantEnterTheBattlefield({{SpecificCards[0]}}, AnyPlayer)",
     "{{SpecificCards}} in graveyards have flashback. The flashback cost is equal to the card's mana cost":
-      "EachCardInGraveyardEffect({{SpecificCards[0]}}, You, [AddAbility([Flashback(ItsManaCost)])])",
+      "EachCardInAGraveyardEffect({{SpecificCards[0]}}, AnyPlayer, [AddAbility([Flashback(ItsManaCost)])])",
     "{{SpecificCards}} in your graveyard have dredge {{Digits}}":
       "EachCardInGraveyardEffect({{SpecificCards[0]}}, You, [AddAbility([Dredge({{Digits[0]}})])])",
     "{{SpecificCards}} in your graveyard have retrace":
@@ -42357,7 +42367,7 @@
     "choose up to one -\n* {{TriggerActions_Modal}}.\n* {{TriggerActions_Modal[ThisPermanent]}}":
       "Modal_ChooseUptoOne([{{TriggerActions_Modal[0]}}, {{TriggerActions_Modal[ThisPermanent][0]}}])",
     "choose up to one other target {{Permanent}}. If {{Condition}}, you may create a token that's a copy of it. If {{Condition}}, you may have this enchantment become a copy of it, except it has this ability":
-      "Targeted([UptoOneTargetPermanent(And([Other(ThisPermanent), {{Permanent[0]}}]))], ActionList([If({{Condition[0]}}, [MayAction(CreateTokens([TokenCopyOfPermanent(Ref_TargetPermanent, NoTokenCopyEffects)], []))]), If({{Condition[1]}}, [MayAction(CreatePermanentLayerEffect(ThisPermanent, [IsACopyOfPermanent(Ref_TargetPermanent, NoCopyEffects)]))])]))",
+      "Targeted([UptoOneTargetPermanent(And([Other(ThisPermanent), {{Permanent[0]}}]))], ActionList([If({{Condition[0]}}, [MayAction(CreateTokens([TokenCopyOfPermanent(Ref_TargetPermanent, NoTokenCopyEffects)], []))]), If({{Condition[1]}}, [MayAction(CreatePermanentLayerEffect(ThisPermanent, [IsACopyOfPermanent(Ref_TargetPermanent, CopyEffects([AddAbilityVariable(ThisAbility)]))]))])]))",
     "choose up to one target {{Permanent}}. Its controller may sacrifice it. If they don't, this creature deals {{Digits}} damage to that player":
       "Targeted([UptoOneTargetPermanent({{Permanent[0]}})], ActionList([PlayerMayCost(ControllerOfPermanent(Ref_TargetPermanent), SacrificePermanent(Ref_TargetPermanent)), If(CostWasntPaid, [PermanentDealsDamage(ThisPermanent, {{Digits[0]}}, Player(ControllerOfPermanent(Ref_TargetPermanent)))])]))",
     "choose up to one target {{Permanent}}. This creature gets {{PTModX}} until end of turn, where X is {{GameNumber}}, then you may have this creature fight that creature":
@@ -42821,7 +42831,7 @@
     "gain control of all {{Permanents(~Permanent)}} for as long as you control this creature":
       "ActionList([GainControlOfEachPermanentUntil({{Permanents(~Permanent=^~Permanent)[0]}}, UntilPermanentChangesControl(You, {{~Permanent}}))])",
     "gain control of target Equipment an opponent controls until end of turn. Attach it to this creature. When you lose control of that Equipment, unattach it":
-      "Targeted([TargetPermanent(And([IsArtifactType(Equipment), ControlledByAPlayer(Opponent)]))], ActionList([GainControlOfPermanentUntil(Ref_TargetPermanent, UntilEndOfTurn), AttachPermanentToPermanent(ThisPermanent, Ref_TargetPermanent), CreateFutureTrigger(WhenPlayerLosesControlOfPermanent(You, Ref_TargetPermanent), ActionList([UnattachPermanent(Ref_TargetPermanent)]))]))",
+      "Targeted([TargetPermanent(And([IsArtifactType(Equipment), ControlledByAPlayer(Opponent)]))], ActionList([GainControlOfPermanentUntil(Ref_TargetPermanent, UntilEndOfTurn), AttachPermanentToPermanent(Ref_TargetPermanent, ThisPermanent), CreateFutureTrigger(WhenPlayerLosesControlOfPermanent(You, Ref_TargetPermanent), ActionList([UnattachPermanent(Ref_TargetPermanent)]))]))",
     "gain control of target creature an opponent controls for as long as you control this Vehicle. That creature can't attack or block for as long as you control this Vehicle":
       "Targeted([TargetPermanent(And([IsCardtype(Creature), ControlledByAPlayer(Opponent)]))], ActionList([GainControlOfPermanentUntil(Ref_TargetPermanent, UntilPermanentChangesControl(You, ThisPermanent)), CreatePermanentRuleEffectUntil(Ref_TargetPermanent, [CantAttack, CantBlock], UntilPermanentChangesControl(You, ThisPermanent))]))",
     "gain control of target creature with power less than this creature's power for as long as you control this creature":
@@ -42880,8 +42890,8 @@
       "ActionList([MillACard, ChooseAPlayerAtRandom(Opponent), CreatePermanentRuleEffectUntil(ThisPermanent, [MustAttackPlayer(ThePlayerChosenThisWay)], UntilEndOfCombat), CreatePermanentLayerEffectUntil(ThisPermanent, [AddAbility([{{Hasable[0]}}]), AdjustPTForEach({{PTMod[0]}}, {{Eachable[0]}})], UntilEndOfTurn)])",
     "mill a card and put {{a}} {{CounterType}} counter on this enchantment. Then sacrifice it if {{Condition(ThatPermanent)}}. When you do, return target {{SpecificCard}} from your graveyard to your hand":
       "ActionList([MillACard, PutCounters([ACounterOfTypeOnPermanent({{CounterType[0]}}, ThisPermanent)]), If({{Condition(ThatPermanent=^~Permanent)[0]}}, [Reflexive_Sacrifice_WhenYouDo([Permanent(ThisPermanent)], Targeted([TargetGraveyardCard(And([{{SpecificCard[0]}}, InAPlayersGraveyard(SinglePlayer(You))]))], ActionList([PutGraveyardCardIntoHand(Ref_TargetGraveyardCard)])))])])",
-    "mill a card. If {{a}} {{SpecificCard}} was milled this way, prevent all combat damage this creature would deal this turn":
-      "ActionList([MillACard, If(ACardWasMilledThisWay({{SpecificCard[0]}}), [CreatePreventDamageUntil(CombatDamageWouldBeDealtByCreature(ThisPermanent), [PreventThatDamage], UntilEndOfTurn)])])",
+    "mill a card. If a land card was milled this way, prevent all combat damage this creature would deal this turn":
+      "ActionList([MillACard, If(ACardWasMilledThisWay(IsCardtype(Land)), [CreatePreventDamageUntil(CombatDamageWouldBeDealtByCreature(ThisPermanent), [PreventThatDamage], UntilEndOfTurn)])])",
     "mill a card. If {{a}} {{SpecificCard}} was milled this way, transform this creature":
       "ActionList([MillACard, If(ACardWasMilledThisWay({{SpecificCard[0]}}), [TransformPermanent(ThisPermanent)])])",
     "mill a card. If {{a}} {{SpecificCard}} was milled this way, you gain {{Digits}} life. Otherwise, this enchantment deals {{Digits}} damage to each opponent":
@@ -44663,7 +44673,7 @@
     "another target {{Creature}} gets {{PTModX}} until end of turn, where X is {{GameNumber(~Permanent)}}":
       "Targeted([TargetPermanent(And([Other({{ThatPermanent}}), {{Creature[0]}}]))], ActionList([CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AdjustPTX({{PTModX[0]}}, {{GameNumber(~Permanent=^~Permanent)[0]}})], UntilEndOfTurn)]))",
     "another target {{Permanent}} gains {{Hasable}} for as long as you control {{~Permanent}}":
-      "Targeted([TargetPermanent(And([Other({{ThatPermanent}}), {{Permanent[0]}}]))], ActionList([CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AddAbility([{{Hasable[0]}}])], UntilPermanentLeavesBattlefield(ThisPermanent))]))",
+      "Targeted([TargetPermanent(And([Other({{ThatPermanent}}), {{Permanent[0]}}]))], ActionList([CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AddAbility([{{Hasable[0]}}])], ForAsLongAsPlayerControlsPermanent(You, ThisPermanent))]))",
     "create a tapped and attacking token that's a copy of it. Put {{a}} {{CounterType}} counter on that token for each {{Eachable(~Permanent)}}. Sacrifice that token at the beginning of the next end step":
       "ActionList([CreateTokens([TokenCopyOfPermanent({{ThatPermanent}}, NoTokenCopyEffects)], [EntersTapped, EntersAttacking]), PutCounters([NumberCountersOfTypeOnEachPermanent({{Eachable(~Permanent=^~Permanent)[0]}}, {{CounterType[0]}}, TheTokensCreatedThisWay)]), CreateFutureTrigger(AtTheBeginningOfTheNextEndStep, ActionList([SacrificeEachPermanent(TheTokensCreatedThisWay)]))])",
     "exile cards from the top of your library until you exile a nonland card, then put that card into your hand. If the card's mana value is {{Digits}} or greater, repeat this process. {{~Permanent}} deals {{Digits}} damage to you for each card put into your hand this way":
@@ -44724,8 +44734,8 @@
       "Targeted([TargetPermanent(And([Other({{ThatPermanent}}), {{Permanent[0]}}]))], ActionList([MayAction(Exile([Permanent(Ref_TargetPermanent)], [Limited(UntilPermanentLeavesBattlefield(ThisPermanent))]))]))",
     "you may have it deal damage equal to its power to target creature. If you do, this creature assigns no combat damage this turn":
       "Targeted([TargetPermanent(IsCardtype(Creature))], ActionList([MayCost(HavePermanentDealDamage({{ThatPermanent}}, PowerOfPermanent({{ThatPermanent}}), Permanent(Ref_TargetPermanent))), If(CostWasPaid, [CreatePermanentRuleEffectUntil(ThisPermanent, [AssignsNoCombatDamage], UntilEndOfTurn)])]))",
-    "you may have it deal {{Digits}} damage to target {{Creature}}. If you do, prevent all combat damage this creature would deal this turn":
-      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([MayCost(HavePermanentDealDamage(ThisPermanent, {{Digits[0]}}, Permanent(Ref_TargetPermanent))), If(CostWasPaid, [CreatePreventDamageUntil(CombatDamageWouldBeDealtByCreature(ThisPermanent), [PreventThatDamage], UntilEndOfTurn)])]))",
+    "you may have it deal {{Digits}} damage to target creature. If you do, prevent all combat damage this creature would deal this turn":
+      "Targeted([TargetPermanent(IsCardtype(Creature))], ActionList([MayCost(HavePermanentDealDamage(ThisPermanent, {{Digits[0]}}, Permanent(Ref_TargetPermanent))), If(CostWasPaid, [CreatePreventDamageUntil(CombatDamageWouldBeDealtByCreature(ThisPermanent), [PreventThatDamage], UntilEndOfTurn)])]))",
     "you may have it deal {{Digits}} damage to target {{Creature}}. If you do, this creature assigns no combat damage this turn":
       "Targeted([TargetPermanent({{Creature[0]}})], ActionList([MayCost(HavePermanentDealDamage(ThisPermanent, {{Digits[0]}}, Permanent(Ref_TargetPermanent))), If(CostWasPaid, [CreatePermanentRuleEffectUntil(ThisPermanent, [AssignsNoCombatDamage], UntilEndOfTurn)])]))",
     "you may have {{~Permanent}} become a copy of it until end of turn, except its name is {{NamedCard}} and it's legendary in addition to its other types":
@@ -44945,7 +44955,7 @@
     "you may remove {{Number}} {{CounterType}} counters from {{~Permanent}}. If you do, copy that spell. You may choose new targets for the copy":
       "ActionList([MayCost(RemoveCounters([NumberCountersOfTypeFromPermanent({{Number[0]}}, {{CounterType[0]}}, ThisPermanent)])), If(CostWasPaid, [CopySpellAndMayChooseNewTargets({{ThatSpell}})])])",
     "you may sacrifice {{a}} {{Permanent}}. If you do, flip a coin. When you win the flip, copy that spell. You may choose new targets for the copy. When you lose the flip, {{~Permanent}} deals damage equal to that spell's mana value to any target":
-      "ActionList([MayCost(SacrificeAPermanent({{Permanent[0]}})), Reflexive_FlipACoin_WhenYouWin_WhenYouLose(ActionList([CopySpellAndMayChooseNewTargets(Trigger_ThatSpell)]), Targeted([AnyTarget], ActionList([PermanentDealsDamage(ThisPermanent, ManaValueOfSpell(Trigger_ThatSpell), Ref_AnyTarget)])))])",
+      "ActionList([MayCost(SacrificeAPermanent({{Permanent[0]}})), If(CostWasPaid, [Reflexive_FlipACoin_WhenYouWin_WhenYouLose(ActionList([CopySpellAndMayChooseNewTargets(Trigger_ThatSpell)]), Targeted([AnyTarget], ActionList([PermanentDealsDamage(ThisPermanent, ManaValueOfSpell(Trigger_ThatSpell), Ref_AnyTarget)])))])])",
     "{{ThisPermanent}} deals {{Digits}} damage to each opponent. If {{Number}} or more mana was spent to cast that spell, {{ThisPermanent}} deals {{Digits}} damage to each opponent instead":
       "ActionList([IfElse(SpellPassesFilter(Trigger_ThatSpell, AnAmountOfManaWasSpentToCastIt(GreaterThanOrEqualTo({{Number[0]}}))), [PermanentDealsDamage(ThisPermanent, {{Digits[1]}}, EachPlayer(Opponent))], [PermanentDealsDamage(ThisPermanent, {{Digits[0]}}, EachPlayer(Opponent))])])",
     "{{ThisPermanent}} gets {{PTMod}} until end of turn for each of that spell's colors":
@@ -45117,9 +45127,9 @@
     "it becomes an Aura with \"enchant creature put onto the battlefield with {{~Permanent}}\". Put target {{SpecificCard}} from a graveyard onto the battlefield under your control and attach this enchantment to it. When this enchantment leaves the battlefield, that creature's controller sacrifices it":
       "Targeted([TargetGraveyardCard({{SpecificCard[0]}})], ActionList([CreatePermanentLayerEffect(ThisPermanent, [AddEnchantmentType(Aura), AddAbility([EnchantPermanent(And([IsCardtype(Creature), PutOntoBattlefieldByPermanent(ThisPermanent)]))])]), PutGraveyardCardOntoBattlefield(Ref_TargetGraveyardCard, [EntersUnderPlayersControl(You)]), AttachPermanentToPermanent(ThisPermanent, ThePermanentPutOnTheBattlefieldThisWay), CreateFutureTrigger(WhenPermanentLeavesTheBattlefield(ThisPermanent), ActionList([PlayerAction(ControllerOfPermanent(ThePermanentPutOnTheBattlefieldThisWay), SacrificePermanent(ThePermanentPutOnTheBattlefieldThisWay))]))]))",
     "it loses \"enchant creature card in a graveyard\" and gains \"enchant creature put onto the battlefield with this Aura\". Put enchanted creature card onto the battlefield tapped under your control and attach this Aura to it. When this Aura leaves the battlefield, that creature's controller sacrifices it":
-      "ActionList([CreatePermanentLayerEffect(ThisPermanent, [LosesAbility(Enchant(IsCardtype(Creature))), AddAbility([EnchantPermanent(And([IsCardtype(Creature), PutOntoBattlefieldByPermanent(ThisPermanent)]))])]), PutGraveyardCardOntoBattlefield(EnchantedGraveyardCard, [EntersTapped, EntersUnderPlayersControl(You)]), AttachPermanentToPermanent(ThisPermanent, ThePermanentPutOnTheBattlefieldThisWay), CreateFutureTrigger(WhenPermanentLeavesTheBattlefield(ThisPermanent), ActionList([PlayerAction(ControllerOfPermanent(ThePermanentPutOnTheBattlefieldThisWay), SacrificePermanent(ThePermanentPutOnTheBattlefieldThisWay))]))])",
+      "ActionList([CreatePermanentLayerEffect(ThisPermanent, [LosesAbility(EnchantGraveyardCard(IsCardtype(Creature), AnyPlayer)), AddAbility([EnchantPermanent(And([IsCardtype(Creature), PutOntoBattlefieldByPermanent(ThisPermanent)]))])]), PutGraveyardCardOntoBattlefield(EnchantedGraveyardCard, [EntersTapped, EntersUnderPlayersControl(You)]), AttachPermanentToPermanent(ThisPermanent, ThePermanentPutOnTheBattlefieldThisWay), CreateFutureTrigger(WhenPermanentLeavesTheBattlefield(ThisPermanent), ActionList([PlayerAction(ControllerOfPermanent(ThePermanentPutOnTheBattlefieldThisWay), SacrificePermanent(ThePermanentPutOnTheBattlefieldThisWay))]))])",
     "it loses \"enchant creature card in a graveyard\" and gains \"enchant creature put onto the battlefield with this Aura\". Return enchanted creature card to the battlefield under your control and attach this Aura to it. When this Aura leaves the battlefield, that creature's controller sacrifices it":
-      "ActionList([CreatePermanentLayerEffect(ThisPermanent, [LosesAbility(Enchant(IsCardtype(Creature))), AddAbility([EnchantPermanent(And([IsCardtype(Creature), PutOntoBattlefieldByPermanent(ThisPermanent)]))])]), PutGraveyardCardOntoBattlefield(EnchantedGraveyardCard, [EntersUnderPlayersControl(You)]), AttachPermanentToPermanent(ThisPermanent, ThePermanentPutOnTheBattlefieldThisWay), CreateFutureTrigger(WhenPermanentLeavesTheBattlefield(ThisPermanent), ActionList([PlayerAction(ControllerOfPermanent(ThePermanentPutOnTheBattlefieldThisWay), SacrificePermanent(ThePermanentPutOnTheBattlefieldThisWay))]))])"
+      "ActionList([CreatePermanentLayerEffect(ThisPermanent, [LosesAbility(EnchantGraveyardCard(IsCardtype(Creature), AnyPlayer)), AddAbility([EnchantPermanent(And([IsCardtype(Creature), PutOntoBattlefieldByPermanent(ThisPermanent)]))])]), PutGraveyardCardOntoBattlefield(EnchantedGraveyardCard, [EntersUnderPlayersControl(You)]), AttachPermanentToPermanent(ThisPermanent, ThePermanentPutOnTheBattlefieldThisWay), CreateFutureTrigger(WhenPermanentLeavesTheBattlefield(ThisPermanent), ActionList([PlayerAction(ControllerOfPermanent(ThePermanentPutOnTheBattlefieldThisWay), SacrificePermanent(ThePermanentPutOnTheBattlefieldThisWay))]))])"
   },
   "{{TriggerActions[EnchantedPermanent](ThatPermanent)}}": {
     "it deals {{Digits}} damage to {{EnchantedCreature}}":
@@ -45134,8 +45144,8 @@
       "ActionList([TapPermanent(HostPermanent), PutCounters([NumberCountersOfTypeOnPermanent({{X}}, {{CounterType[0]}}, HostPermanent)])])"
   },
   "{{TriggerActions[EnchantedPermanent](~Permanent)}}": {
-    "destroy {{EnchantedLand}} and this Aura deals {{Digits}} damage to that land's controller":
-      "ActionList([DestroyPermanent(HostPermanent), PermanentDealsDamage(ThisPermanent, {{Digits[0]}}, Player(ControllerOfDestroyedPermanent))])",
+    "destroy enchanted land and this Aura deals {{Digits}} damage to that land's controller":
+      "ActionList([DestroyPermanent(HostPermanent), PermanentDealsDamage(ThisPermanent, {{Digits[0]}}, Player(ControllerOfPermanent(HostPermanent)))])",
     "exile up to one target creature other than enchanted creature until {{ThisPermanent}} leaves the battlefield. Enchanted creature becomes a copy of that creature until {{ThisPermanent}} leaves the battlefield":
       "Targeted([UptoOneTargetPermanent(And([IsCardtype(Creature), Other(HostPermanent)]))], ActionList([Exile([Permanent(Ref_TargetPermanent)], [Limited(UntilPermanentLeavesBattlefield(ThisPermanent))]), CreatePermanentLayerEffectUntil(HostPermanent, [IsACopyOfPermanent(Ref_TargetPermanent, NoCopyEffects)], UntilPermanentLeavesBattlefield(ThisPermanent))]))"
   },
@@ -45843,7 +45853,7 @@
     "return another target {{SpecificCard}} from your graveyard to your hand":
       "Targeted([TargetGraveyardCard(And([Other(Trigger_ThatGraveyardCard), {{SpecificCard[0]}}, InAPlayersGraveyard(SinglePlayer(You))]))], ActionList([PutGraveyardCardIntoHand(Ref_TargetGraveyardCard)]))",
     "return any number of Aura cards that were attached to it from your graveyard to the battlefield attached to target creature, then attach any number of Equipment that were attached to it to that creature":
-      "Targeted([TargetPermanent(IsCardtype(Creature))], ActionList([ReturnAnyNumberOfCardsFromGraveyardToBattlefield(And([IsEnchantmentType(Aura), WasAttachedToDeadPermanent]), You, [EntersAttachedToPermanent(Ref_TargetPermanent)]), AttachAnyNumberOfPermanentsToPermanent(And([IsArtifactType(Equipment), WasAttachedToDeadPermanent]), Ref_TargetPermanent)]))",
+      "Targeted([TargetPermanent(IsCardtype(Creature))], ActionList([ReturnAnyNumberOfCardsFromGraveyardToBattlefield(And([IsEnchantmentType(Aura), WasAttachedToPermanent(Trigger_ThatPermanent)]), You, [EntersAttachedToPermanent(Ref_TargetPermanent)]), AttachAnyNumberOfPermanentsToPermanent(And([IsArtifactType(Equipment), WasAttachedToPermanent(Trigger_ThatPermanent)]), Ref_TargetPermanent)]))",
     "return her to the battlefield under her owner's control with {{a}} {{CounterType}} counter on her. She loses all abilities and gains {{Hasable}}":
       "ActionList([PutGraveyardCardOntoBattlefield(Trigger_ThatGraveyardCard, [EntersUnderOwnersControl, EntersWithACounter({{CounterType[0]}}), EntersWithLayerEffect([LosesAllAbilities, AddAbility([{{Hasable[0]}}])])])])",
     "return it to its owner's hand":
@@ -46301,7 +46311,7 @@
     "Create a Sorcerer Role token attached to that creature":
       "ActionList([CreateTokens([SorcererRoleToken], [EntersAttachedToPermanent({{ThatPermanent}})])])",
     "Destroy another target creature or planeswalker. Its controller draws a card":
-      "Targeted([TargetPermanent(And([Other({{ThatPermanent}}), Or([IsCardtype(Creature), IsCardtype(Planeswalker)])]))], ActionList([DestroyPermanent(Ref_TargetPermanent), PlayerAction(ControllerOfDestroyedPermanent, DrawACard)]))",
+      "Targeted([TargetPermanent(And([Other({{ThatPermanent}}), Or([IsCardtype(Creature), IsCardtype(Planeswalker)])]))], ActionList([DestroyPermanent(Ref_TargetPermanent), PlayerAction(ControllerOfPermanent(Ref_TargetPermanent), DrawACard)]))",
     "Exile another target creature you control. Return that card to the battlefield under its owner's control at the beginning of the next end step":
       "Targeted([TargetPermanent(And([Other({{ThatPermanent}}), IsCardtype(Creature), ControlledByAPlayer(SinglePlayer(You))]))], ActionList([Exile([Permanent(Ref_TargetPermanent)], []), CreateFutureTrigger(AtTheBeginningOfTheNextEndStep, ActionList([PutExiledCardOntoBattlefield(TheCardExiledThisWay, [EntersUnderOwnersControl])]))]))",
     "It fights target {{Creature}}":
@@ -47321,7 +47331,7 @@
     "counter all abilities your opponents control":
       "ActionList([CounterEachAbility(ControlledByAPlayer(Opponent))])",
     "counter target spell an opponent controls unless they pay {{ManaCost}}":
-      "Targeted([TargetSpell(ControlledByAPlayer(Opponent))], ActionList([PlayerMayCost(ControllerOfSpell(Ref_TargetSpell), PayMana({{ManaCost[0]}})), CounterSpell(Ref_TargetSpell)]))",
+      "Targeted([TargetSpell(ControlledByAPlayer(Opponent))], ActionList([PlayerMayCost(ControllerOfSpell(Ref_TargetSpell), PayMana({{ManaCost[0]}})), Unless(CostWasPaid, [CounterSpell(Ref_TargetSpell)])]))",
     "counter target spell with mana value X or less, where X is {{GameNumber}}":
       "Targeted([TargetSpell(ManaValueIs(LessThanOrEqualTo({{GameNumber[0]}})))], ActionList([CounterSpell(Ref_TargetSpell)]))",
     "counter target {{Ability}}":
@@ -50680,8 +50690,8 @@
       "ActionList([CreateFutureSpellEffect(TheNextSpellPlayerCastsThisTurn(AnySpell, You), [DecreaseManaCost({{CostReduce[0]}})])])",
     "the next spell you cast this turn has cascade and you may planeswalk":
       "ActionList([CreateFutureSpellEffect(TheNextSpellPlayerCastsThisTurn(AnySpell, You), [Cascade]), MayAction(Planeswalk)])",
-    "the next time target {{Creature}} would deal combat damage to one or more players this combat, prevent that damage. If damage is prevented this way, create that many {{PT}} {{CreatureTokens}} with {{Hasable}} and \"{{TokenQuotedAbility}}\"":
-      "Targeted([TargetPermanent({{Creature[0]}})], ActionList([CreateFuturePreventDamage(NextTimeCombatDamageWouldBeDealtThisCombatByCreatureToAnyNumberOfRecipients(Ref_TargetPermanent, APlayer(AnyPlayer)), [PreventThatDamage, If(DamageWasPreventedThisWay, [CreateTokens([NumberTokens(TheAmountOfDamagePreventedThisWay, TokenWithPT({{PT[0]}}, {{CreatureTokens[0]}}, [{{Hasable[0]}}, {{TokenQuotedAbility[0]}}]))], [])])])]))",
+    "the next time target creature would deal combat damage to one or more players this combat, prevent that damage. If damage is prevented this way, create that many {{PT}} {{CreatureTokens}} with {{Hasable}} and \"{{TokenQuotedAbility}}\"":
+      "Targeted([TargetPermanent(IsCardtype(Creature))], ActionList([CreateFuturePreventDamage(NextTimeCombatDamageWouldBeDealtThisCombatByCreatureToAnyNumberOfRecipients(Ref_TargetPermanent, APlayer(AnyPlayer)), [PreventThatDamage, If(DamageWasPreventedThisWay, [CreateTokens([NumberTokens(TheAmountOfDamagePreventedThisWay, TokenWithPT({{PT[0]}}, {{CreatureTokens[0]}}, [{{Hasable[0]}}, {{TokenQuotedAbility[0]}}]))], [])])])]))",
     "the next time you would set a scheme in motion, set {{Number}} schemes in motion instead":
       "ActionList([CreateFutureReplaceWouldSetASchemeInMotion(NextTimePlayerWouldSetASchemeInMotion(You), [WouldSetASchemeInMotion_SetNumberSchemesInMotionInstead({{Number[0]}})])])",
     "the next {{Spell}} you cast costs {{CostReduce}} less to cast":
@@ -51789,7 +51799,7 @@
     "you may pay {{ManaCost}}. When you do, target {{Permanent}} gets {{PTMod}} until end of turn for each {{Eachable}} and can't be blocked this turn":
       "ActionList([MayAction(Reflexive_PayMana_WhenYouDo({{ManaCost[0]}}, Targeted([TargetPermanent({{Permanent[0]}})], ActionList([CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AdjustPTForEach({{PTMod[0]}}, {{Eachable[0]}})], UntilEndOfTurn), CreatePermanentRuleEffectUntil(Ref_TargetPermanent, [CantBeBlocked], UntilEndOfTurn)]))))])",
     "you may pay {{ManaCost}}. When you do, target {{SpecificCard}} in your graveyard perpetually gains \"{{PerpetualQuotedAbility}}\". If it's a creature or Vehicle card, it perpetually gets {{PTMod}}. Put it into your library second from the top":
-      "Targeted([TargetGraveyardCard(And([{{SpecificCard[0]}}, InAPlayersGraveyard(SinglePlayer(You))]))], ActionList([MayCost(PayMana({{ManaCost[0]}})), If(CostWasPaid, [CreatePerpetualGraveyardCardEffect(Ref_TargetGraveyardCard, [AddAbility([{{PerpetualQuotedAbility[0]}}])]), If(GraveyardCardPassesFilter(Ref_TargetGraveyardCard, Or([IsCardtype(Creature), IsArtifactType(Vehicle)])), [CreatePerpetualGraveyardCardEffect(Ref_TargetGraveyardCard, [AdjustPT({{PTMod[0]}})])]), PutGraveyardCardInOwnersLibraryNthFromTheTop(Ref_TargetGraveyardCard, Integer(2))])]))",
+      "ActionList([MayAction(Reflexive_PayMana_WhenYouDo({{ManaCost[0]}}, Targeted([TargetGraveyardCard(And([{{SpecificCard[0]}}, InAPlayersGraveyard(SinglePlayer(You))]))], ActionList([CreatePerpetualGraveyardCardEffect(Ref_TargetGraveyardCard, [AddAbility([{{PerpetualQuotedAbility[0]}}])]), If(GraveyardCardPassesFilter(Ref_TargetGraveyardCard, Or([IsCardtype(Creature), IsArtifactType(Vehicle)])), [CreatePerpetualGraveyardCardEffect(Ref_TargetGraveyardCard, [AdjustPT({{PTMod[0]}})])]), PutGraveyardCardInOwnersLibraryNthFromTheTop(Ref_TargetGraveyardCard, Integer(2))]))))])",
     "you may pay {{ManaCost}}. When you do, you may tap or untap target {{Permanent}}":
       "ActionList([MayAction(Reflexive_PayMana_WhenYouDo({{ManaCost[0]}}, Targeted([TargetPermanent({{Permanent[0]}})], ActionList([MayAction(TapOrUntapPermanent(Ref_TargetPermanent))]))))])",
     "you may prevent the next {{Digits}} damage that would be dealt to any target this turn":
@@ -52027,7 +52037,7 @@
     "you may search your library for up to {{Number}} {{SpecificCards}}, reveal them, put them into your hand, then shuffle":
       "ActionList([MayAction(SearchLibrary([FindNumberCardsOfType({{Number[0]}}, {{SpecificCards[0]}}), RevealFoundCards, PutFoundCardsIntoHand, Shuffle]))])",
     "you may search your library for {{a}} {{SpecificCard}} and put it onto the battlefield tapped. If you search your library this way, put {{ThisPermanent}} on the bottom of its owner's library, then shuffle":
-      "ActionList([MayAction(SearchLibrary([FindACardOfType({{SpecificCard[0]}}), PutFoundCardsOntoBattlefield([EntersTapped]), DontShuffle])), PutPermanentOnBottomOfOwnersLibrary(ThisPermanent), Shuffle])",
+      "ActionList([MayAction(SearchLibrary([FindACardOfType({{SpecificCard[0]}}), PutFoundCardsOntoBattlefield([EntersTapped]), PutPermanentOnBottomOfOwnersLibrary(ThisPermanent), Shuffle]))])",
     "you may search your library for {{a}} {{SpecificCard}} and put it onto the battlefield tapped. Then if {{Condition}}, repeat this process once. If you search your library this way, shuffle":
       "ActionList([RepeatableActions([MayAction(SearchLibrary([FindACardOfType({{SpecificCard[0]}}), PutFoundCardsOntoBattlefield([EntersTapped]), DontShuffle])), If({{Condition[0]}}, [RepeatThisProcess])]), ShuffleLibraryIfSearched])",
     "you may search your library for {{a}} {{SpecificCard}} and reveal it. Put it onto the battlefield if its mana value is {{Digits}} or less. Otherwise, put it into your hand. If you search your library this way, shuffle":
@@ -52285,7 +52295,7 @@
     "Whenever you cast {{a}} {{Spell}} from exile, if this card is in exile with {{a}} {{CounterType}} counter on it, put it onto the battlefield":
       "FromExile(TriggerI(WhenAPlayerCastsASpell(SinglePlayer(You), And([{{Spell[0]}}, WasCastFromExile])), ExiledCardPassesFilter({{~Exiled}}, HasACounterOfType({{CounterType[0]}})), ActionList([PutExiledCardOntoBattlefield(ThisExiledCard, [EntersNormally])])))",
     "Whenever you cast {{a}} {{Spell}}, if {{~Card}} is on the battlefield or in exile, it perpetually gets {{PTMod}}. Then if it's on the battlefield, exile it with {{a}} {{CounterType}} counter on it":
-      "FromExileOrBattlefield(TriggerI(WhenAPlayerCastsASpell(SinglePlayer(You), {{Spell[0]}}), ThisCardIsInExileOrOnTheBattlefield, ActionList([IfElse(PermanentPassesFilter(ThisPermanent, OnTheBattlefield), [CreatePerpetualPermanentEffect(ThisPermanent, [AdjustPT({{PTMod[0]}})])], [CreatePerpetualExiledCardEffect(ThisExiledCard, [AdjustPT({{PTMod[0]}})]), If(PermanentPassesFilter(ThisPermanent, OnTheBattlefield), [Exile([Permanent(ThisPermanent)], [ExilesWithACounter({{CounterType[0]}})])])])])))",
+      "FromExileOrBattlefield(TriggerI(WhenAPlayerCastsASpell(SinglePlayer(You), {{Spell[0]}}), ThisCardIsInExileOrOnTheBattlefield, ActionList([IfElse(PermanentPassesFilter(ThisPermanent, OnTheBattlefield), [CreatePerpetualPermanentEffect(ThisPermanent, [AdjustPT({{PTMod[0]}})])], [CreatePerpetualExiledCardEffect(ThisExiledCard, [AdjustPT({{PTMod[0]}})])]), If(PermanentPassesFilter(ThisPermanent, OnTheBattlefield), [Exile([Permanent(ThisPermanent)], [ExilesWithACounter({{CounterType[0]}})])])])))",
     "Whenever you cast {{a}} {{Spell}}, {{~Card}} perpetually gets {{PTMod}}. This ability also triggers if this card is in exile":
       "TriggerA(WhenAPlayerCastsASpell(SinglePlayer(You), {{Spell[0]}}), ActionList([CreatePerpetualPermanentEffect(ThisPermanent, [AdjustPT({{PTMod[0]}})])])), FromExile(TriggerA(WhenAPlayerCastsASpell(SinglePlayer(You), {{Spell[0]}}), ActionList([CreatePerpetualExiledCardEffect(ThisExiledCard, [AdjustPT({{PTMod[0]}})])])))",
     "Whenever you remove {{a}} {{CounterType}} counter from this card while it's exiled, {{TriggerActions}}":
@@ -52883,7 +52893,7 @@
     "When {{ThisPermanent}} enters, amass {{Zombies}} {{Digits}}, then attach {{ThisPermanent}} to the amassed Army":
       "TriggerA(WhenAPermanentEntersTheBattlefield(SinglePermanent(ThisPermanent)), ActionList([Amass({{Digits[0]}}, {{Zombies[0]}}), AttachPermanentToPermanent(ThisPermanent, TheArmyAmassedThisWay)]))",
     "When {{ThisPermanent}} enters, another target {{Permanent}} gains {{Hasable}} for as long as you control {{ThisPermanent}}":
-      "TriggerA(WhenAPermanentEntersTheBattlefield(SinglePermanent(ThisPermanent)), Targeted([TargetPermanent(And([Other(ThisPermanent), {{Permanent[0]}}]))], ActionList([CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AddAbility([{{Hasable[0]}}])], UntilPermanentLeavesBattlefield(ThisPermanent))])))",
+      "TriggerA(WhenAPermanentEntersTheBattlefield(SinglePermanent(ThisPermanent)), Targeted([TargetPermanent(And([Other(ThisPermanent), {{Permanent[0]}}]))], ActionList([CreatePermanentLayerEffectUntil(Ref_TargetPermanent, [AddAbility([{{Hasable[0]}}])], ForAsLongAsPlayerControlsPermanent(You, ThisPermanent))])))",
     "When {{ThisPermanent}} enters, any opponent may have it deal {{Digits}} damage to them. If a player does, sacrifice {{ThisPermanent}}":
       "TriggerA(WhenAPermanentEntersTheBattlefield(SinglePermanent(ThisPermanent)), ActionList([AnyPlayerMayCost(Opponent, HavePermanentDealDamage(ThisPermanent, {{Digits[0]}}, Player(ActionPlayer))), If(CostWasPaid, [SacrificePermanent(ThisPermanent)])]))",
     "When {{ThisPermanent}} enters, choose a creature type. Other permanents you control of that type gain {{Hasable}} and {{Hasable}} until end of turn":
@@ -53373,7 +53383,7 @@
     "Whenever a player taps {{a}} {{Permanent}} for mana, {{TriggerActions[WhenAPlayerTapsAPermanentForMana](~Permanent)}}":
       "TriggerA(WhenAPlayerTapsAPermanentForMana(AnyPlayer, {{Permanent[0]}}), {{TriggerActions[WhenAPlayerTapsAPermanentForMana](~Permanent=^~Permanent)[0]}})",
     "Whenever a player wins a coin flip, {{TriggerActions(~Permanent)}}":
-      "TriggerA(WhenAPlayerWinsACoinFlip(SinglePlayer(You)), {{TriggerActions(~Permanent=^~Permanent)[0]}})",
+      "TriggerA(WhenAPlayerWinsACoinFlip(AnyPlayer), {{TriggerActions(~Permanent=^~Permanent)[0]}})",
     "Whenever a spell or ability causes a player to shuffle their library, {{TriggerActions(~Permanent,ThatPlayer)}}":
       "TriggerA(WhenASpellOrAbilityCausesAPlayerToShuffleTheirLibrary(AnySpellOrAbility, AnyPlayer), {{TriggerActions(~Permanent=^~Permanent,ThatPlayer=Trigger_ThatPlayer)[0]}})",
     "Whenever a spell or ability you control causes one or more cards to be exiled from an opponent's library, you may play those cards until the end of your next turn. Mana of any type can be spent to cast spells this way":
@@ -54636,6 +54646,8 @@
       "TriggerA(Or([WhenAPermanentDies(SinglePermanent(ThisPermanent)), WhenAPermanentDies(And([Other(ThisPermanent), Or([IsCardtype(Creature), IsCardtype(Artifact)]), ControlledByAPlayer(SinglePlayer(You))]))]), {{TriggerActions[0]}})",
     "Whenever {{ThisPermanent}} or another permanent enters from a graveyard, {{TriggerActions}}":
       "TriggerA(Or([WhenAPermanentEntersTheBattlefieldFromAPlayersGraveyard(SinglePermanent(ThisPermanent), AnyPlayer), WhenAPermanentEntersTheBattlefieldFromAPlayersGraveyard(And([Other(ThisPermanent), IsPermanent]), AnyPlayer)]), {{TriggerActions[0]}})",
+    "Whenever {{ThisPermanent}} or another permanent you control is turned face up, {{TriggerActions}}. This ability triggers only once":
+      "TriggerOnce(Or([WhenAPermanentIsTurnedFaceUp(SinglePermanent(ThisPermanent)), WhenAPermanentIsTurnedFaceUp(And([Other(ThisPermanent), IsPermanent, ControlledByAPlayer(SinglePlayer(You))]))]), {{TriggerActions[0]}})",
     "Whenever {{ThisPermanent}} or another permanent you control is turned face up, {{TriggerActions}}. This ability triggers only once each turn":
       "TriggerOnceEachTurn(WhenAPermanentIsTurnedFaceUp(Or([SinglePermanent(ThisPermanent), And([Other(ThisPermanent), IsPermanent, ControlledByAPlayer(SinglePlayer(You))])])), {{TriggerActions[0]}})",
     "Whenever {{ThisPermanent}} or another {{CreatureOrPlaneswalker}} dies, {{TriggerActions}}":
@@ -54682,8 +54694,6 @@
       "TriggerA(Or([WhenAPermanentIsTurnedFaceUp(SinglePermanent(ThisPermanent)), WhenAPermanentIsTurnedFaceUp(And([Other(ThisPermanent), {{Permanent[0]}}]))]), {{TriggerActions(ThatPermanent=Trigger_ThatPermanent)[0]}})",
     "Whenever {{ThisPermanent}} or another {{Permanent}} is turned face up, {{TriggerActions}}":
       "TriggerA(Or([WhenAPermanentIsTurnedFaceUp(SinglePermanent(ThisPermanent)), WhenAPermanentIsTurnedFaceUp(And([Other(ThisPermanent), {{Permanent[0]}}]))]), {{TriggerActions[0]}})",
-    "Whenever {{ThisPermanent}} or another {{Permanent}} is turned face up, {{TriggerActions}}. This ability triggers only once":
-      "TriggerOnce(WhenAPermanentIsTurnedFaceUp(SinglePermanent(ThisPermanent)), {{TriggerActions[0]}}), TriggerA(WhenAPermanentIsTurnedFaceUp(And([Other(ThisPermanent), {{Permanent[0]}}])), {{TriggerActions[0]}})",
     "Whenever {{ThisPermanent}} or another {{Permanent}} leaves the battlefield without dying, {{TriggerActions}}":
       "TriggerA(Or([WhenAPermanentLeavesTheBattlefieldWithoutDying(SinglePermanent(ThisPermanent)), WhenAPermanentLeavesTheBattlefieldWithoutDying(And([Other(ThisPermanent), {{Permanent[0]}}]))]), {{TriggerActions[0]}})",
     "Whenever {{ThisPermanent}} or {{EnchantedCreature}} attacks, {{TriggerActions(DefendingPlayer)}}":
